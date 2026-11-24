@@ -1,0 +1,13 @@
+/* ---- Future -------------------------------------------------------------- */
+.sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.rangefield label{font-size:12px;display:flex;justify-content:space-between;gap:12px}
+.rangefield output{font-weight:700;color:var(--purple)}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{font:11px var(--font);fill:var(--muted)}
+.legend{display:flex;gap:22px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:21px;height:3px;vertical-align:middle;background:var(--purple);margin-right:7px}
+.legend i.dash{background:repeating-linear-gradient(90deg,#8a9188 0 5px,transparent 5px 8px)}
+.futuremetrics{padding:0 0 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.futuremetrics strong{display:block;font:500 26px var(--font);margin-top:8px}
+.scenariobar{background:var(--lilac);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px;font-size:12px}
+

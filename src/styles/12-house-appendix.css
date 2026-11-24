@@ -1,0 +1,17 @@
+/* ---- Appendix ------------------------------------------------------------ */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{border:1px solid var(--ctl-line);background:#fff;padding:8px 13px;font-size:12px;font-weight:500;box-shadow:0 2px 0 var(--ctl-edge)}
+.tabs button:hover{background:#f4ecff}
+.tabs .selected,.tabs .selected:hover{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 2px 0 #000}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;color:var(--muted);font-weight:500;font-size:10px;text-transform:uppercase;letter-spacing:.8px;padding:11px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid #efe9f4;vertical-align:middle}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tools{background:#151318;color:#f0f0e8;border-color:#2a2230}
+.tools a{color:#d5c3f4;text-decoration:none}
+.tool{display:block;border:1px solid #45354e;padding:20px;min-height:100px;font-weight:500}
+.tool:hover{background:#231b2c}
+.tool span{display:block;color:#a9afa7;font-size:11px;font-weight:400;margin-top:8px}
+.tools .tool:nth-child(5n+1){border-top:2px solid #8629ec}.tools .tool:nth-child(5n+2){border-top:2px solid #00e29a}.tools .tool:nth-child(5n+3){border-top:2px solid #ff9e1b}.tools .tool:nth-child(5n+4){border-top:2px solid #00b2d2}.tools .tool:nth-child(5n){border-top:2px solid #ff2782}
+

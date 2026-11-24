@@ -1,0 +1,31 @@
+/* ---- White page; the logo's colours carry meaning only ---- */
+:root{--paper:#fff;--green:#00e29a;--green-ink:#009467;--pink:#ff2782;--pink-ink:#e8006f;--amber:#ff9e1b;--amber-ink:#b86800;--edge:#ebe5f0}
+body{background:#fff}
+.panel,.card{background:#fff;border-color:var(--edge)}
+.positive{color:var(--green-ink)}.negative{color:var(--pink-ink)}.neutral{color:var(--amber-ink)}
+.pill{background:#fff;border-color:#ddd6e4;color:var(--muted)}
+.pill.good{background:#e3fcf3;border-color:#8ef0cc;color:var(--green-ink)}
+.pill.warn{background:#fff4e3;border-color:#ffd08f;color:var(--amber-ink)}
+.pill.bad{background:#fff0f6;border-color:#ffb3d2;color:var(--pink-ink)}
+.notice{background:#fff8ee;border-color:#ffe2b8;border-left-color:var(--amber)}
+.notice.bad{background:#fff3f8;border-color:#ffd1e5;border-left-color:var(--pink)}
+.summary,.pot-summary>section,.invest-box,.tri>div,.health-results>div,.sourcecards>div,.pot-pace,.reviewmessage,.scenariobar,.nextstep{background:#fff;border:1px solid var(--edge)}
+.summary{border-color:var(--edge)}
+.invest-box{border-left:3px solid var(--purple)}
+.invest-breakdown{border-color:var(--edge)}
+.scenariobar{border-left:3px solid var(--amber)}
+.nextstep{border-left:3px solid var(--purple)}
+.account:nth-child(n){background:#fff;border-top:3px solid var(--purple)}
+.account .note{color:var(--muted)}
+.account-detail{border-color:var(--edge)}
+.planstats>div{border-top:3px solid #ddd5e6}
+details.fold .dot{display:none}
+details.fold[open]>summary{background:#fff}
+.pot-card{--pot-color:var(--purple)!important}
+.pot-pace.ok strong{color:var(--green-ink)}.pot-pace.bad strong{color:var(--pink-ink)}
+.step:before{background:#fff;border:1px solid #ddd0ee}
+.reconcile .line{border-color:var(--edge)}
+.reqline{display:grid;grid-template-columns:auto auto 1fr;align-items:baseline;gap:6px 14px;padding:12px 14px;border:1px solid var(--edge);border-left:3px solid var(--purple);margin:4px 0 16px}
+.reqline b{font-size:20px;font-weight:500;font-variant-numeric:tabular-nums}
+@media(max-width:800px){.reqline{grid-template-columns:1fr}}
+

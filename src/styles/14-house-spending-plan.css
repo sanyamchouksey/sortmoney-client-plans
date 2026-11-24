@@ -1,0 +1,22 @@
+/* ---- Spending plan: compact, one screen ---------------------------------- */
+.planhead{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin-bottom:10px}
+.planhead h2{margin:0;font-size:20px}
+.planhead .note{margin:0}
+.planstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.planstats>div{background:#fff;border:1px solid #e9e0f0;border-top:3px solid var(--c,var(--purple));padding:9px 14px}
+.planstats span{display:block;font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.planstats b{font-size:20px;font-weight:500;font-variant-numeric:tabular-nums}
+.planstats b small{font-size:11px;font-weight:400;color:var(--muted)}
+.brows{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) 62px 98px 112px;gap:8px;align-items:center;padding:3px 0;border-bottom:1px solid #f1ebf6;font-size:13px}
+.brow.h{font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);padding:6px 0 4px}
+.brow .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brow .was{text-align:right;color:var(--muted);font-size:11.5px;font-variant-numeric:tabular-nums}
+.brow input,.brow select{width:100%;padding:4px 8px;font-size:12.5px;height:28px}
+.brow input{text-align:right}
+.brow select{padding-right:24px;background-position:right 8px center}
+.foldfoot{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:10px;font-size:12px;color:var(--muted)}
+.prodgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 14px;margin-top:8px}
+.prodgrid label{display:block;font-size:11px;color:var(--muted);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prodgrid input{width:100%;padding:4px 8px;height:28px;font-size:12.5px;text-align:right}
+

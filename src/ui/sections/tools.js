@@ -1,0 +1,6 @@
+/* Appendix → Planning tools: links to the calculator suite. */
+
+import { TOOLS } from '@/config/settings';
+import { link } from '@/ui/parts/basics';
+
+export function toolsView(){let tools=[['income-tax','Income-tax planner','Enter monthly or yearly income. We’ll confirm eligibility and tax together.'],['retire','Retirement calculator','Explore a longer-term retirement scenario.'],['edu','Education goal','Estimate future education costs.'],['loan','Home loan: prepay or invest','Compare two uses of surplus money.'],['term','Term-cover calculator','Estimate the family support gap.'],['room','The room-rent trap','Understand health-policy room limits.'],['cover','Health-cover inflation','Explore rising hospital costs.'],['tax','Capital-gains allowance','Explore tax-free capital-gains planning.'],['leaks','The cost of small recurring spends','See the long-term effect of repeated costs.']];return`<section class="panel tools"><p class="eyebrow" style="color:#a6b09f">Planning tools</p><h2>One place for the what-ifs.</h2><p class="note" style="color:#b4bcb2">Opens the existing calculator suite. These tools don’t write back here. Once we’ve settled the final tax figure, it goes into Your details.</p><div class="grid three">${tools.map(([id,title,d])=>link(TOOLS+'#'+id,title+`<span>${d}</span>`,'tool')).join('')}</div></section>`}

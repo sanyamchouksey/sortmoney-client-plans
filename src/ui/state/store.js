@@ -1,0 +1,28 @@
+/* The plan as it stands now (saved on this device), plus the page's shared state: the open screen and tab,
+   the planning month, which sections are open, and what a dialog or list is editing.
+   Other files read these values directly, but change them only through the setters at the bottom. */
+
+import { clone } from '@/engine/helpers';
+import { SEED, CLIENT } from '@/plan/seed';
+import { validate } from '@/plan/validate';
+import { toast } from '@/ui/utils/dom';
+
+/* ============================ State ============================ */
+export const key='sort.money.plan.v2.'+(SEED.exportId||'karwa');
+export let state=clone(SEED),scenario=null,view=['dash','cash','own','protect','goals','proj','appendix'].includes(location.hash.slice(1))?location.hash.slice(1):'dash',appendix='review',month='2026-11',pending=null;
+export const folds={'ds-setup':!CLIENT,'ds-cash':true,'ds-net':true,'ds-goals':true,'ds-prot':false,'ds-risk':false,pjall:true,pjret:true,setup:!CLIENT,cdetails:false,fill:!CLIENT,monthly:true,yearly:false,transfers:CLIENT,how:false,own:true,owe:true,pem:true,pterm:false,phealth:false,hx:false,pchecks:false,risk:false,alloc:true,gret:false};try{Object.assign(folds,JSON.parse(localStorage.getItem(key+'.folds')||'{}'))}catch(e){}
+try{let saved=localStorage.getItem(key);if(saved)state=validate(JSON.parse(saved))}catch(e){}
+/* editing: the goal or document a dialog is editing; editL: the list in edit mode; gsim: each goal's what-if slider values */
+export let editing=null,editL='',gsim={};
+export function persist(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){toast('We could not save on this device. Please download a backup.')}}
+
+/* Setters: other files change these shared values through these functions */
+export const setState = v => (state = v);
+export const setScenario = v => (scenario = v);
+export const setView = v => (view = v);
+export const setAppendix = v => (appendix = v);
+export const setMonth = v => (month = v);
+export const setPending = v => (pending = v);
+export const setEditing = v => (editing = v);
+export const setEditL = v => (editL = v);
+export const setGsim = v => (gsim = v);

@@ -1,0 +1,13 @@
+/* ---- Yearly pots --------------------------------------------------------- */
+.pot-card{display:flex;flex-direction:column;border-top:3px solid var(--pot-color);min-height:330px}
+.pot-card h3{max-width:85%;margin:0}
+.pot-dot{width:9px;height:9px;flex:0 0 auto;background:var(--pot-color)}
+.pot-card .bar i{background:var(--pot-color)}
+.pot-card footer{margin-top:auto;padding-top:20px}
+.pot-pace{display:grid;gap:3px;padding:13px;background:#f8f4fc;font-size:11px;margin:5px 0}
+.pot-pace strong{font-size:14px;color:var(--pot-color)}
+.pot-pace small{color:var(--muted)}
+.pot-summary>section:first-child{background:#f1e5ff}
+.pot-summary>section:nth-child(2){background:#e4f9f5}
+.pot-summary>section:nth-child(3){background:#fff0f7}
+

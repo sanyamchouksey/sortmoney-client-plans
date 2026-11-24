@@ -1,0 +1,10 @@
+/* Dialogs: the dialog box itself and the fields inside it. */
+
+import { esc } from '@/ui/utils/dom';
+import { fmtIn } from '@/ui/utils/format';
+
+export function modal(title,body,action,label='Save changes'){let root=document.createElement('div');root.className='modalback';root.innerHTML=`<section class="modal" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><form id="dialog-form" data-submit="${action}"><header><div class="row"><h2 id="dialog-title">${title}</h2><button type="button" class="close" data-action="close" aria-label="Close">×</button></div><span class="note"><span class="badge"></span>Lilac boxes are yours to change · amounts in rupees</span></header><div class="body">${body}</div><footer><div id="form-error" class="negative note" role="alert"></div><button type="button" class="btn light" data-action="close">Cancel</button><button class="btn" type="submit">${label}</button></footer></form></section>`;document.body.append(root);root.querySelector('input,select,button')?.focus()}
+export function field(k,l,v,help='',min=0,max=''){return`<div class="field"><label for="f-${k}">${l}</label><input id="f-${k}" name="${k}" inputmode="decimal" autocomplete="off" min="${min}" ${max!==''?'max="'+max+'"':''} step="any" value="${fmtIn(v)}" ${v===null?'placeholder="To confirm"':''}>${help?`<small>${help}</small>`:''}</div>`}
+export function select(k,l,options,val){return`<div class="field"><label for="f-${k}">${l}</label><select id="f-${k}" name="${k}" aria-label="${l}">${options.map(o=>`<option ${o===val?'selected':''}>${esc(o)}</option>`).join('')}</select></div>`}
+export function tfield(k,l,v,help='',ph=''){return`<div class="field"><label for="f-${k}">${l}</label><input id="f-${k}" name="${k}" type="text" maxlength="300" value="${esc(v||'')}" placeholder="${esc(ph)}">${help?`<small>${help}</small>`:''}</div>`}
+export function nfield(k,l,v,help='',min=0,max=''){return`<div class="field"><label for="f-${k}">${l}</label><input id="f-${k}" name="${k}" inputmode="decimal" autocomplete="off" min="${min}" ${max!==''?'max="'+max+'"':''} step="any" value="${fmtIn(v)}">${help?`<small>${help}</small>`:''}</div>`}

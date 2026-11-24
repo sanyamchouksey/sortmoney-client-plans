@@ -1,0 +1,23 @@
+/* standard list rows (same look as the monthly spending list) */
+.lrows{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;margin-top:4px}
+.lrows.one{grid-template-columns:1fr}
+.lrow{display:grid;grid-template-columns:var(--cols);gap:8px;align-items:center;padding:3px 0;border-bottom:1px solid #f1ebf6;font-size:13px;min-height:35px}
+.lrow.h{font-size:11px;color:var(--muted);padding:6px 0 4px;min-height:0}
+.lrow.h .r{text-align:right}
+.lrow .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow .nm small{display:block;color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow input,.lrow select{width:100%;padding:4px 8px;font-size:12.5px;height:28px;min-width:0}
+.lrow input{text-align:right}
+.lrow input[type=text],.lrow input[type=month],.lrow input[type=date]{text-align:left}
+.lrow select{padding-right:24px;background-position:right 8px center}
+.lrow .v{text-align:right;font-variant-numeric:tabular-nums;padding-right:9px}
+.lrow .v small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.lrow .v.l{text-align:left;padding:0}
+.lrow .m{color:var(--muted);font-size:11.5px}
+.lrow .x{width:28px;height:28px;border:1px solid var(--ctl-line);background:#fff;box-shadow:0 2px 0 var(--ctl-edge);color:var(--pink-ink);font-size:16px;line-height:1;cursor:pointer;padding:0}
+.lrow .x:hover{background:#fff0f6}
+.sub3{font-size:14px;margin:16px 0 2px}
+.checks2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;padding-top:6px}
+.checks2 .checkline{margin:4px 0;padding:7px 10px;font-size:12.5px}
+#form-error:empty{display:none}
+.modal footer #form-error{margin:0 auto 0 0;align-self:center;max-width:60%}

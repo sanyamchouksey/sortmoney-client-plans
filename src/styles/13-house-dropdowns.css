@@ -1,0 +1,19 @@
+/* ---- Drop-down sections (used by the spending plan and elsewhere) ------- */
+details.fold{background:#fff;border:1px solid var(--ctl-line);box-shadow:0 2px 0 var(--ctl-edge);margin-top:10px}
+details.fold>summary,.health-details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 16px;font-weight:600;font-size:14px}
+details.fold>summary::-webkit-details-marker,.health-details>summary::-webkit-details-marker{display:none}
+details.fold>summary:hover,.health-details>summary:hover{background:#f4ecff}
+details.fold>summary small{font-weight:400;color:var(--muted);font-size:12px;margin-left:8px}
+details.fold>summary .amt{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+details.fold>summary .amt small{margin:0 0 0 2px}
+details.fold>summary::after,.health-details>summary::after{content:'';width:10px;height:6px;flex:0 0 auto;background:var(--purple);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .15s}
+details.fold[open]>summary::after,.health-details[open]>summary::after{transform:rotate(180deg)}
+details.fold[open]>summary{border-bottom:1px solid var(--line);background:#faf6ff}
+details.fold .foldbody{padding:4px 16px 12px}
+details.fold .dot{display:inline-block;width:9px;height:9px;margin-right:9px}
+.health-details{border:1px solid var(--ctl-line);box-shadow:0 2px 0 var(--ctl-edge);margin-top:16px}
+.health-details>summary{font-size:12px}
+.health-details[open]{padding-bottom:14px}
+.health-details[open]>summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+.health-details>*:not(summary){margin-left:16px;margin-right:16px}
+

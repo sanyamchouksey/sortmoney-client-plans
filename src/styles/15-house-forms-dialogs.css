@@ -1,0 +1,16 @@
+/* ---- Forms & dialogs ----------------------------------------------------- */
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}
+.field input,.field select{width:100%}
+.field small{display:block;font-size:10px;color:var(--muted);margin-top:6px}
+.formsection{grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:8px;margin-top:10px;font-size:12px;font-weight:700}
+.modalback{position:fixed;inset:0;background:#1f292866;backdrop-filter:blur(3px);z-index:30;display:grid;place-items:center;padding:20px}
+.modal{background:var(--paper);width:min(660px,100%);max-height:90vh;overflow:auto;box-shadow:0 24px 100px #15201933;border:1px solid var(--ink)}
+.modal header{padding:24px 28px 16px;position:sticky;top:0;background:var(--paper);z-index:1;border-bottom:1px solid var(--line)}
+.modal h2{font-size:26px}
+.modal .body{padding:24px 28px}
+.modal footer{padding:16px 28px;display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--line);background:var(--paper);position:sticky;bottom:0}
+.close{font-size:22px;line-height:1;padding:2px 10px;border:1px solid var(--ctl-line);background:#fff;box-shadow:0 2px 0 var(--ctl-edge)}
+.close:hover{background:#f4ecff}
+.toast{position:fixed;bottom:25px;left:calc(50% + 100px);transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;z-index:50;font-size:13px}
+

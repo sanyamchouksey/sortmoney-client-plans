@@ -1,0 +1,74 @@
+/* The password gate in front of every client plan (runs on Cloudflare, before any page is sent).
+
+   - Each plan is at /<client> (for example /yashkarwa) and has its own password, kept as a Cloudflare secret
+     named PLAN_PASSWORD_<CLIENT> (for example PLAN_PASSWORD_YASHKARWA). Passwords are never in this code.
+   - Someone opening a plan sees a sort.money password page. The right password sets a cookie for that plan only
+     (30 days, this browser), so they are not asked again on every visit. Changing the password logs everyone out.
+   - A plan with no password set is not shown at all ("not found"): nothing is ever public by mistake.
+   - Only the page code and styles (no client figures) are open to everyone: /_next/static/…, /plan-app.js.
+   - Everything else, including the home page that lists the clients, is "not found" online. */
+
+const PUBLIC = [/^\/_next\/static\//, /^\/plan-app\.js$/, /^\/favicon\.ico$/];
+const DAYS = 30;
+
+const enc = new TextEncoder();
+async function sign(secret, id) {
+  const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const mac = await crypto.subtle.sign('HMAC', key, enc.encode('sort.money plan ' + id));
+  return [...new Uint8Array(mac)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function same(a, b) {   // compares two strings without stopping at the first difference
+  if (a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+function cookieOf(request, name) {
+  const m = (request.headers.get('Cookie') || '').match(new RegExp('(?:^|;\\s*)' + name + '=([a-f0-9]{64})'));
+  return m ? m[1] : '';
+}
+const PRIVATE = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' };
+
+function notFound() {
+  return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found · sort.money</title><body style="font:15px/1.5 system-ui,sans-serif;color:#1b2a35;padding:60px 24px;text-align:center">Nothing here.</body>',
+    { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8', ...PRIVATE } });
+}
+
+function passwordPage(id, wrong) {
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Your plan · sort.money</title>
+<style>*{box-sizing:border-box;border-radius:0}body{margin:0;background:#fff;color:#1b2a35;font:400 15px/1.5 Montserrat,system-ui,-apple-system,'Segoe UI',sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px}
+main{width:min(400px,100%)}.mark{font-weight:600;font-size:22px;letter-spacing:-.3px;margin-bottom:36px}.mark span{color:#8629ec}h1{font-size:24px;font-weight:600;margin:0 0 8px}p{color:#6a6477;font-size:14px;margin:0 0 22px}
+label{display:block;font-size:12px;color:#6a6477;margin-bottom:7px}input{width:100%;font:inherit;padding:11px 12px;background:#f7f2ff;border:1px solid #b594ea;box-shadow:0 2px 0 #d9c5f5;color:#1b2a35}input:focus{outline:none;border-color:#8629ec;background:#fff}
+button{margin-top:16px;width:100%;font:inherit;font-weight:600;font-size:14px;padding:12px;background:#8629ec;color:#fff;border:1px solid #8629ec;box-shadow:0 2px 0 #6417bd;cursor:pointer}button:active{transform:translateY(2px);box-shadow:none}
+.err{color:#e8006f;font-size:13px;margin:12px 0 0}</style></head>
+<body><main><div class="mark">sort<span>.money</span></div><h1>Your financial plan</h1><p>This plan is private. Please enter the password sort.money shared with you.</p>
+<form method="post" action="/${id}"><label for="pw">Password</label><input id="pw" name="password" type="password" autocomplete="current-password" required autofocus>
+${wrong ? '<p class="err" role="alert">That password didn’t match. Please try again.</p>' : ''}<button type="submit">Open my plan</button></form></main></body></html>`;
+  return new Response(html, { status: 401, headers: { 'Content-Type': 'text/html; charset=utf-8', ...PRIVATE } });
+}
+
+export async function gate({ request, env, next }) {
+  const url = new URL(request.url), path = url.pathname;
+  if (PUBLIC.some(r => r.test(path))) return next();
+
+  // /yashkarwa, /yashkarwa.txt, /yashkarwa/… all belong to the plan "yashkarwa"
+  const id = (path.split('/')[1] || '').replace(/\.(html|txt)$/, '').toLowerCase();
+  const password = /^[a-z0-9-]+$/.test(id) ? env['PLAN_PASSWORD_' + id.toUpperCase().replace(/-/g, '_')] : '';
+  if (!password) return notFound();
+
+  const name = 'smp_' + id.replace(/-/g, '_'), token = await sign(password, id);
+  const isPage = path === '/' + id || path === '/' + id + '/';
+
+  if (isPage && request.method === 'POST') {
+    const form = await request.formData().catch(() => null);
+    const typed = String(form?.get('password') ?? '');
+    if (!same(await sign(typed, id), token)) return passwordPage(id, true);
+    return new Response(null, { status: 303, headers: { Location: '/' + id, 'Set-Cookie': `${name}=${token}; Path=/; Max-Age=${DAYS * 86400}; HttpOnly; Secure; SameSite=Lax`, ...PRIVATE } });
+  }
+
+  if (!same(cookieOf(request, name), token)) return isPage ? passwordPage(id, false) : new Response('Password needed', { status: 401, headers: PRIVATE });
+
+  const res = await next(), out = new Response(res.body, res);
+  for (const [k, v] of Object.entries(PRIVATE)) out.headers.set(k, v);
+  return out;
+}

@@ -1,0 +1,8 @@
+/* ---- Buttons: every clickable thing shares this look -------------------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;background:var(--purple);color:#fff;font-size:12px;font-weight:600;text-decoration:none;border:1px solid var(--purple);box-shadow:0 2px 0 var(--purple-deep);cursor:pointer;line-height:1.3;transition:transform .05s,background .12s}
+.btn:hover{background:#7a1fe0}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.light{background:#fff;color:#38264d;border-color:var(--ctl-line);box-shadow:0 2px 0 var(--ctl-edge)}
+.btn.light:hover{background:#f4ecff}
+.btn.sm{padding:6px 11px;font-size:11px}
+.btn:disabled{opacity:.4;cursor:not-allowed}

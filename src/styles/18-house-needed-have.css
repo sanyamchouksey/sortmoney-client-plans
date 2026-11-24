@@ -1,0 +1,12 @@
+/* ---- Needed / have / still to build ---- */
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.tri>div{background:#faf6ff;border:1px solid #eee4f8;padding:11px 14px}
+.tri b{display:block;font-size:22px;font-weight:500;font-variant-numeric:tabular-nums;margin-top:2px}
+.recgrid{display:grid;grid-template-columns:1fr 1.15fr;gap:28px}
+.recnote{font-size:14px;margin:0 0 10px}
+table.picks{margin-top:8px}
+table.picks td:first-child{color:var(--muted);width:22px}
+.pickgrid{display:grid;grid-template-columns:1fr 1.1fr 1.5fr;gap:8px}
+.pickgrid input{width:100%;min-width:0}
+.nextstep{margin-top:12px;padding:9px 12px;background:#f2fbf7;border-left:3px solid #00e29a;font-size:13px}
+.nextstep .note{display:block}

@@ -1,0 +1,35 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "client-plans-dev",
+      "runtimeExecutable": "/Users/sanyamchouksey/.local/node/bin/npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/sanyamchouksey/Desktop/Client Plans",
+        "run",
+        "dev"
+      ],
+      "port": 3001,
+      "env": {
+        "PATH": "/Users/sanyamchouksey/.local/node/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+        "NEXT_TELEMETRY_DISABLED": "1"
+      }
+    },
+    {
+      "name": "client-plans-static",
+      "runtimeExecutable": "/Users/sanyamchouksey/.local/node/bin/npx",
+      "runtimeArgs": [
+        "--yes",
+        "serve@14.2.4",
+        "/Users/sanyamchouksey/Desktop/Client Plans/out",
+        "--listen",
+        "3002"
+      ],
+      "port": 3002,
+      "env": {
+        "PATH": "/Users/sanyamchouksey/.local/node/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+      }
+    }
+  ]
+}

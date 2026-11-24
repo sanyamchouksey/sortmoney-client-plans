@@ -1,0 +1,47 @@
+/* ---- round 6: fill-order layout ---- */
+nav button .stepno{display:inline-grid;place-items:center;width:20px;height:20px;font-size:11px;font-weight:600;border:1px solid currentColor;opacity:.75;flex:0 0 auto}
+nav button{gap:10px}
+.planstats.five{grid-template-columns:repeat(5,1fr)}
+.neutral{color:var(--amber-ink)}
+.foldbody>.panel,.foldbody>section.panel{border:0;box-shadow:none;padding:12px 0 4px;background:none;margin:0}
+.foldbody .sectionhead{margin:18px 0 10px}
+.foldbody .account-system{margin-top:12px}
+.foldfoot .btn{flex:0 0 auto}
+.setup{padding-top:6px}
+.srow{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #f1ebf6;font-size:13px}
+.srow small{display:block;color:var(--muted);font-size:12px}
+.srow .sno{width:26px;height:26px;display:grid;place-items:center;border:1px solid #ddd0ee;color:var(--purple);font-weight:600;font-size:12px}
+.srow.ok .sno{background:#e3fcf3;border-color:#8ef0cc;color:var(--green-ink)}
+.srow.now .sno{background:var(--purple);border-color:var(--purple);color:#fff}
+.alloc{padding-top:6px}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) 170px 170px;gap:12px;align-items:center;padding:5px 0;border-bottom:1px solid #f1ebf6;font-size:13px}
+.arow.h{font-size:11px;color:var(--muted);padding:6px 0 4px}
+.arow.h span+span{text-align:right}
+.arow .nm small,.arow .was small{display:block;color:var(--muted);font-size:11.5px;font-weight:400}
+.arow input{width:100%;height:30px;padding:4px 8px;font-size:13px;text-align:right}
+.arow .was{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.arow .was.calc{color:var(--ink);padding-right:9px}
+.arow .was.calc.negative{color:var(--pink-ink)}
+.arow.total{border-bottom:0;font-weight:600;padding-top:9px}
+.arow.total .was{color:var(--ink);padding-right:9px}
+.leftline{display:grid;grid-template-columns:auto auto 1fr;gap:6px 14px;align-items:baseline;padding:11px 14px;margin:10px 0 4px;border:1px solid var(--edge);border-left:3px solid var(--amber)}
+.leftline b{font-size:19px;font-weight:500;font-variant-numeric:tabular-nums}
+.leftline small{color:var(--muted);font-size:12px}
+.leftline span{font-size:12px;color:var(--muted)}
+.leftline.wait b{color:var(--amber-ink)}
+.leftline.ok{border-left-color:var(--green)}.leftline.ok b{color:var(--green-ink)}
+.leftline.bad{border-left-color:var(--pink)}.leftline.bad b{color:var(--pink-ink)}
+.goalgrid{gap:28px;margin-top:6px}
+.goalgrid h3{margin:0 0 8px;font-size:14px}
+.mixbar{display:flex;height:10px;background:#ede6f4;margin-bottom:10px}
+.mixbar i{display:block;height:100%}
+.mixgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 12px}
+.mixgrid label{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin-bottom:3px}
+.mixgrid label i{width:9px;height:9px;display:inline-block}
+.mixgrid input{width:100%;height:30px;padding:4px 8px;font-size:13px;text-align:right}
+tr.totalrow td{font-weight:600;border-bottom:0}
+.fundbar{height:8px;background:#ede6f4;margin-bottom:4px}
+.fundbar i{display:block;height:100%}
+table.gproj td span{font-size:11.5px}
+@media(max-width:1180px){.planstats.five{grid-template-columns:repeat(3,1fr)}.goalgrid{grid-template-columns:1fr}}
+@media(max-width:600px){.planstats.five{grid-template-columns:1fr 1fr}.arow{grid-template-columns:minmax(0,1fr) 104px 104px;gap:8px}.leftline{grid-template-columns:1fr}.mixgrid{grid-template-columns:1fr 1fr}.srow{grid-template-columns:28px 1fr}.srow .btn{grid-column:2;justify-self:start}nav button .stepno{display:none}}

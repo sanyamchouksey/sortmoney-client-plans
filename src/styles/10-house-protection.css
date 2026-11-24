@@ -1,0 +1,20 @@
+/* ---- Protection ---------------------------------------------------------- */
+.protection{display:flex;flex-direction:column;min-height:350px}
+.protection:nth-child(1){border-top:3px solid #00e29a}
+.protection:nth-child(2){border-top:3px solid #ff2782}
+.protection:nth-child(3){border-top:3px solid #00b2d2}
+.protection footer{margin-top:auto;padding-top:20px}
+.protection .icon{font-size:23px;color:var(--purple);margin-bottom:26px}
+.steps{counter-reset:item}
+.step{display:flex;gap:16px;padding:19px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border:0}
+.step:before{counter-increment:item;content:counter(item);font:600 15px var(--font);background:#f1e7ff;color:var(--purple);min-width:30px;height:30px;display:grid;place-items:center}
+.step p{margin-bottom:4px;font-size:13px;font-weight:500}
+.step small{color:var(--muted)}
+.health-panel{border-top:3px solid #00b2d2}
+.health-panel>.row{align-items:flex-start}
+.health-results{margin-top:25px;border-top:1px solid var(--line);padding-top:20px}
+.health-results>div{background:#f8f4fe;padding:18px}
+.health-results strong{font-size:23px;font-weight:500}
+.sourcecards>div{padding:18px;background:#f9f6fc}
+

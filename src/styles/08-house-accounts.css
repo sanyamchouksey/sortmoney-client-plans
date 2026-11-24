@@ -1,0 +1,18 @@
+/* ---- This month: three accounts ----------------------------------------- */
+.account{min-height:245px;display:flex;flex-direction:column}
+.account-system .account{min-height:350px}
+.account:nth-child(1){background:#f0e5ff;border-top:3px solid #8629ec}
+.account:nth-child(2){background:#e4faf4;border-top:3px solid #00e29a}
+.account:nth-child(3){background:#e5f9fc;border-top:3px solid #00b2d2}
+.account .note{color:#61576e}
+.account footer{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:20px;flex-wrap:wrap}
+.account-role{font-size:9px;letter-spacing:1px;margin-top:15px;margin-bottom:0}
+.account-detail{border-top:1px solid #d8c9e6;padding-top:12px;margin-top:8px;font-size:11px}
+.account-detail .row{padding:6px 0;align-items:flex-start;gap:10px}
+.account-detail .row strong,.account-detail .row>span:last-child{white-space:nowrap}
+.number{font-size:11px;color:var(--muted);border:1px solid currentColor;width:24px;height:24px;display:inline-flex;justify-content:center;align-items:center;margin-right:8px}
+.invest-box{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin-top:20px;background:linear-gradient(110deg,#fff8e9,#fff1f7);border:1px solid #efd5ba;border-left:4px solid #ff9e1b}
+.invest-box .sub{margin-bottom:0;font-size:13px}
+.invest-amount{text-align:right}.invest-amount .money{margin-top:4px}
+.invest-breakdown{grid-column:1/-1;border-top:1px solid #e8d5c3;padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:12px}
+

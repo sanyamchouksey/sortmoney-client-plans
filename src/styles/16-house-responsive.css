@@ -1,0 +1,39 @@
+/* ---- Responsive ---------------------------------------------------------- */
+@media(min-width:1550px){main{padding-left:65px;padding-right:65px}}
+@media(max-width:1180px){.brows{grid-template-columns:1fr}.prodgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1100px){aside{width:195px;padding:30px 14px}main{margin-left:195px;padding:22px}.two{grid-template-columns:1fr 1fr}.three{gap:12px}.panel{padding:20px}.money{font-size:31px}.four{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:800px){aside{width:170px}main{margin-left:170px;padding:20px}.two,.three{grid-template-columns:1fr}.account,.account-system .account{min-height:270px}.sliders{grid-template-columns:1fr;gap:12px}.intro{display:block}.intro>.btn{margin-top:10px}.protection{min-height:280px}.futuremetrics strong{font-size:22px}.planstats{grid-template-columns:1fr 1fr}.planhead{display:block}}
+@media(max-width:600px){
+  aside{inset:auto 0 0;width:100%;height:69px;padding:4px 5px;border:0;border-top:1px solid var(--line);background:#fff}
+  .brand,.sidecaption,.sidebottom{display:none}
+  nav{display:flex;justify-content:space-around;gap:3px}
+  nav button{flex-direction:column;gap:2px;padding:8px 3px;font-size:8px;min-width:49px;box-shadow:none}
+  nav button span{font-size:18px}
+  main{margin-left:0;padding:18px 18px 95px}
+  .mobile-logo{display:block;width:112px;height:auto;background:#fff}
+  .topcaption{display:none}
+  .topbar{margin-bottom:22px;padding:0 0 8px;margin-top:-8px;min-height:50px;font-size:10px}
+  h1{font-size:34px}
+  .two,.three,.four{grid-template-columns:1fr}
+  .money.large{font-size:40px}
+  .sectionhead{align-items:flex-start}
+  .notice{display:block}.notice .btn{margin-top:9px}
+  .formgrid{grid-template-columns:1fr}
+  .modalback{padding:8px}.modal{max-height:94vh}.modal .body{padding:20px}.modal header,.modal footer{padding:16px 20px}
+  .futuremetrics{grid-template-columns:1fr 1fr}.futuremetrics>div:last-child{grid-column:1/-1}
+  .footer-note{display:block}
+  .toast{left:50%;bottom:82px;width:max-content;max-width:90%}
+  .scenariobar{display:block}.scenariobar .inlineactions{margin-top:10px}
+  .progress{gap:8px}.progress div{font-size:9px}
+  .tablewrap{margin:0 -6px}
+  .chart text{font-size:13px}
+  .tabs{gap:6px}.tabs button{padding:8px;font-size:11px}
+  .invest-box{grid-template-columns:1fr}.invest-amount{text-align:left}.invest-breakdown{display:block}.invest-breakdown .btn{margin-top:15px}
+  .pot-card{min-height:300px}
+  .health-panel>.row{display:block}.health-panel>.row .pill{margin:10px 0}
+  .health-panel .futuremetrics{grid-template-columns:1fr}.health-panel .futuremetrics>div:last-child{grid-column:auto}
+  .brow{grid-template-columns:minmax(0,1fr) 88px 104px}.brow .was{display:none}
+  details.fold>summary small{display:none}
+  .planstats b{font-size:17px}.planstats b small{display:block}
+}
+

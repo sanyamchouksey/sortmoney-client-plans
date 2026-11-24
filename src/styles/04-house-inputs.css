@@ -1,0 +1,9 @@
+/* ---- Inputs: clearly "type here" ---------------------------------------- */
+input[type=number],input[type=date],input[type=month],input[type=text],input:not([type]),select,textarea{
+  background:var(--ctl-bg);color:var(--ink);border:1px solid var(--ctl-line);box-shadow:0 2px 0 var(--ctl-edge);padding:9px 10px}
+input:hover:not([type=checkbox]):not([type=range]),select:hover,textarea:hover{background:#fff}
+input:focus,select:focus,textarea:focus{border-color:var(--purple);background:#fff}
+select{appearance:none;-webkit-appearance:none;cursor:pointer;font-weight:500;padding-right:28px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238629ec'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+input[type=checkbox]{accent-color:var(--purple);margin-top:3px;width:15px;height:15px;flex:0 0 auto;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--purple);margin:18px 0 6px;cursor:pointer}

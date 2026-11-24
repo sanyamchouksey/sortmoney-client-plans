@@ -1,0 +1,8 @@
+/* ---- Tick-box rows behave like toggle buttons --------------------------- */
+.checkline,.tick{display:flex;align-items:flex-start;gap:10px;font-size:13px;margin:8px 0;padding:10px 12px;background:#fff;border:1px solid var(--ctl-line);box-shadow:0 2px 0 var(--ctl-edge);cursor:pointer}
+.tick{display:inline-flex;margin:0;padding:6px 10px;font-size:11px;color:var(--ink);align-items:center;gap:7px}
+.tick input{margin:0}
+.checkline:hover,.tick:hover{background:#f4ecff}
+.checkline:has(input:checked),.tick:has(input:checked){background:#f1e7ff;border-color:var(--purple)}
+.checkline:has(input:disabled){opacity:.55;cursor:not-allowed}
+

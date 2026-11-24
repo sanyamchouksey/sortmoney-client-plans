@@ -1,0 +1,30 @@
+/* ==========================================================================
+   sort.money house style — reusable across every client HTML.
+   1. Outfit everywhere.  2. Square corners, no exceptions.
+   3. Anything you can click or type into looks like a button.
+   ========================================================================== */
+:root{
+  --font:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --paper:#fbf9ff;--ink:#1b2a35;--muted:#6a6477;--line:#e7e0ed;
+  --purple:#8629ec;--purple-deep:#6417bd;--sage:#f1e7ff;--lilac:#f0e5ff;--blue:#e2f8fc;--gold:#fff3db;
+  --care:#93601a;               /* gentle amber for "needs attention" — never alarm red */
+  --ctl-bg:#f7f2ff;--ctl-line:#b594ea;--ctl-edge:#d9c5f5;
+}
+*,*::before,*::after{box-sizing:border-box;border-radius:0!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.5 var(--font)}
+button,input,select,textarea{font:inherit}
+button,a,input,select,textarea{outline-offset:3px}
+button,a{touch-action:manipulation}
+button{cursor:pointer;border:0;background:none;color:inherit}
+a{color:var(--purple);text-underline-offset:4px}
+h1,h2,h3,p{margin-top:0}
+h1{font:600 clamp(30px,3.4vw,46px)/1.1 var(--font);letter-spacing:-1px;margin-bottom:12px}
+h2{font:600 24px/1.2 var(--font);letter-spacing:-.3px;margin-bottom:8px}
+h3{font-size:16px;font-weight:600;line-height:1.35;margin-bottom:8px}
+.eyebrow{text-transform:uppercase;font-size:10px;letter-spacing:2px;font-weight:600;color:var(--muted);margin:0 0 10px}
+.sub{color:var(--muted);font-size:14px;max-width:670px}
+.note{font-size:12px;line-height:1.6;color:var(--muted)}
+.tiny{font-size:10px;color:var(--muted)}
+.positive{color:#21795f}.negative{color:var(--care)}
+.hide{display:none!important}
+

@@ -1,0 +1,15 @@
+/* ---- Where you stand ---- */
+.scard{display:flex;flex-direction:column;padding:16px 18px}
+.scard h3{margin:0;font-size:15px}
+.scard .money{margin:8px 0 6px}
+.sline{font-size:12px;padding:5px 0;border-top:1px solid #f1ebf6}
+.from{font-size:11px;color:var(--muted);margin:8px 0 0}
+.scard footer{margin-top:auto;padding-top:12px}
+td select{padding:5px 26px 5px 8px;font-size:12px}
+#prompt{width:100%;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;margin:6px 0 10px;resize:vertical}
+.filllist{margin:8px 0 6px;padding-left:18px;font-size:13px}
+@media(max-width:1100px){.sliders{grid-template-columns:1fr 1fr}.recgrid{grid-template-columns:1fr}}
+@media(max-width:800px){.sliders{grid-template-columns:1fr}.four{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){aside nav{margin-top:0;gap:2px}nav button{font-size:9px;min-width:0;padding:8px 4px;justify-content:center;text-align:center}.tri{grid-template-columns:1fr}.four{grid-template-columns:1fr}.pickgrid{grid-template-columns:1fr}}
+@media print{aside,.topbar select,.btn,.tabs{display:none!important}main{margin:0;padding:0}.panel{break-inside:avoid}}
+

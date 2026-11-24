@@ -1,0 +1,10 @@
+
+/* ---- round 7 ---- */
+.intro{margin-bottom:16px}
+.planstats>div{padding:7px 12px}
+.planstats b{font-size:16px}
+.sectionhead{margin:20px 0 10px}
+.sectionhead.tight{margin:16px 0 4px;align-items:center}
+.foldfoot{margin-top:8px}
+.foldbody>.foldfoot:last-child{margin-bottom:2px}
+.neutral{color:var(--amber-ink)}

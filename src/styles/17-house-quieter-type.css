@@ -1,0 +1,8 @@
+/* ---- Quieter type: sentence case, no letter-spaced labels, flat fills ---- */
+h1{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.5px;margin-bottom:8px}
+.eyebrow,.account-role{text-transform:none;letter-spacing:0;font-size:12px;font-weight:500}
+th,.planstats span,.brow.h{text-transform:none;letter-spacing:0;font-size:11px}
+.summary{background:#f4ecff}
+.invest-box{background:#fff8ea}
+aside nav{margin-top:28px}
+.sliders{grid-template-columns:repeat(4,1fr);gap:24px}

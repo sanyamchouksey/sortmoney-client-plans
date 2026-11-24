@@ -1,0 +1,152 @@
+# sort.money client plans (Next.js)
+
+This is the Next.js version of `sort-money-plan-karwa (Montserrat).html`, set up like the risk profile (risk.sortmoney.co).
+The calculations, screens, dialogs and styles are copied over unchanged, one file per job. The original HTML file is kept in
+this folder for reference. One project holds every client's plan: each client has a file of starting figures, and each
+plan has its own address (Yash & Rashmi Karwa: `/yashkarwa`).
+
+**Online at sortmoney.co**, each plan behind its own password: Yash & Rashmi Karwa's is **sortmoney.co/yashkarwa**.
+A plan can also still go to a client as a single HTML file (Appendix → Records & exports → **Download this HTML**).
+
+## Run it
+```
+npm install
+npm run dev      # http://localhost:3001, for working on it (the list of plans; Karwa is at /yashkarwa)
+npm run build    # builds the site as static files into out/
+npm run preview  # serves out/ at http://localhost:3002 to check the build
+```
+
+## What changed from the original HTML
+- **The monthly cashflow routine** (Cashflow → This month's transfers, and How this works). Income lands in the
+  **Salary account**, and **monthly investing is paid straight from Salary**. Two transfers go out each month:
+  the monthly spending to **account 1, Basic spends**, and the pots to **account 2, Yearly spends**.
+  Tax, work costs and the working buffer stay in Salary. (Before: everything went to Spend-it, with the yearly money in an
+  arbitrage fund inside it, and investing went through a separate Invest-it account. The yearly money can still wait in an
+  arbitrage fund.) The amounts are the same as before;
+  only where the money goes has changed. Imported records may use the new account names; the old ones are still accepted.
+- **Every client in one project**: starting figures in `src/clients/<client>.json`, one page per client.
+- **The logo** is the sort.money pebble logo from risk.sortmoney.co (drawn as shapes, with the same motion), and
+  **Montserrat is built in**, so plans look right offline and in downloaded copies.
+- **Download this HTML** builds a single file that works on its own (styles, page code and the figures as they are now).
+- **Calculation notes** now show the returns used for each part of a mix (equity 12%, debt 7%, gold 8%, cash 4%).
+  The original printed `'+RET.equity+'` there by mistake.
+- Pieces of the original that nothing on the page could open any more (old dialogs for pot settings, insurer suggestions,
+  funds and "Your income & plan", replaced by editing in place) were left out. Everything you could do in the original
+  page still works.
+
+## "I want to change…": where to look
+
+| To change… | Open |
+|---|---|
+| A client's figures (income, spending plan, savings, loans, cover, goals…) or their workbook / statement-folder links | `src/clients/<client>.json` (`links` at the end) |
+| **Add a client** | `src/clients/index.js` (the steps are at the top) |
+| The calculator suite, Monthly Spending Agent or policy-wording links | `src/config/settings.js` |
+| Logo shapes or colours, favicon | `src/config/brand.js` (master files in the Sort.style folder, `logo/`) |
+| How the logo is drawn / its animation | `src/ui/layout/logo.js` / `src/styles/26-pebble-logo.css` |
+| Returns per asset class, the mix a new goal starts with, the "In place / Building" and "Nearly there" thresholds, EMI warning levels | `src/engine/parameters.js` |
+| How a number is worked out | `src/engine/<topic>.js` (below) |
+| **The monthly account routine** (Salary, Basic spends, Yearly spends): wording and layout | `src/ui/sections/accounts.js` (the amounts: `totals()` in `src/engine/totals.js`) |
+| "How this works" and the other Cashflow folds | `src/ui/screens/cashflow.js` |
+| A screen (Dashboard, Cashflow, Savings & loans, Protection, Goals & investing, Projections, Appendix) | `src/ui/screens/<screen>.js` |
+| A part of a screen (spending lists, personal details, health explorer, shortlist, goals, review…) | `src/ui/sections/<part>.js` |
+| A chart | `src/ui/charts/<chart>.js` |
+| A dialog | `src/ui/dialogs/<dialog>.js` |
+| What a button does | `src/ui/flow/action.js` (screen moves and list edits: `planActions.js`) |
+| What happens when a box is changed | `src/ui/events/changes.js` |
+| The side panel, top bar or the months in the month picker | `src/ui/render.js` |
+| Lists: asset types, what savings are for, risk profiles, fund types, document groups, next-step lines, record accounts and flows | `src/plan/lists.js` |
+| What a restored backup may contain | `src/plan/validate.js` |
+| The spending-records CSV (template, import checks, export) | `src/plan/csv.js` |
+| The set-up steps on the dashboard | `src/plan/setupSteps.js` |
+| "Download this HTML" | `src/ui/records/htmlCopy.js` (the page code it includes: `src/app/plan-app.js/route.js`) |
+| The password page, or how long someone stays signed in to a plan | `server/access.js` |
+| Page title (browser tab) | `src/app/[client]/page.js`; the home page list: `src/app/page.js` |
+| Colours, fonts, spacing | `src/styles/<section>.css` |
+
+## Folder map
+
+```
+functions/_middleware.js      Cloudflare: every request passes the password gate first (route only, no logic)
+server/access.js              The password gate: one password per plan, the password page, the 30-day cookie
+wrangler.toml                 Cloudflare settings: the output folder
+src/
+├─ app/                       Next.js routes
+│  ├─ layout.js               <html>, favicon, and all styles in one <style data-sm="1"> tag
+│  ├─ page.js                 The home page: the list of client plans
+│  ├─ [client]/page.js        One client's plan (/yashkarwa), with their figures in <script id="seed">
+│  └─ plan-app.js/route.js    /plan-app.js: the page code as one script, for "Download this HTML"
+├─ clients/
+│  ├─ index.js                The list of clients (how to add one is at the top)
+│  └─ yashkarwa.json          Yash & Rashmi Karwa: starting figures and links
+├─ components/
+│  └─ PlanApp.js              React wrapper: renders <div id="app"> and starts src/ui/main.js in the browser
+├─ config/
+│  ├─ settings.js             Links shared by every plan: calculators, spending agent, policy wordings
+│  └─ brand.js                Logo as vector shapes (pebbles + wordmark) and favicon
+├─ engine/                    The calculations: pure, no page code
+│  ├─ parameters.js           P: the fixed judgement numbers
+│  ├─ helpers.js              Adding up, copying a plan, age, "have vs need" status
+│  ├─ totals.js               Income, tax, spending and the account routine; the plan in a later month
+│  ├─ projection.js           Retirement year by year, and the zero-ending funding goal
+│  ├─ protection.js           Emergency money, term cover, health cover and bonuses
+│  ├─ pots.js                 The yearly pots
+│  ├─ actuals.js              Recorded spending for a month
+│  ├─ standing.js             Net worth, and the savings that can be given a job
+│  └─ goals.js                Each goal's bucket, mix returns, the monthly investing retirement needs
+├─ plan/                      What a plan holds
+│  ├─ seed.js                 Reads the client's figures (and links) from the page
+│  ├─ lists.js                Shared lists
+│  ├─ validate.js             Checks a saved or restored plan
+│  ├─ csv.js                  The spending-records CSV
+│  └─ setupSteps.js           The set-up steps on the dashboard
+├─ ui/                        The page in the browser
+│  ├─ main.js                 Starts everything
+│  ├─ render.js               Side panel, top bar (planning month) and the open screen
+│  ├─ state/store.js          The plan saved on this device; shared page state and its setters
+│  ├─ screens/                dashboard, cashflow, savingsLoans, protection, goals, projections, appendix
+│  ├─ sections/               Parts of screens: accounts (the monthly routine), budgetList, details, spendPrompt,
+│  │                          healthExplorer, shortlist, mix, funds, goalFold, goalsTable, goalSim, retirement,
+│  │                          review, calculations, documents, records, tools, setup
+│  ├─ charts/                 retirement, cover, health, goal, mini (the dashboard's small chart)
+│  ├─ dialogs/                modal (the box and its fields), item (goal or document), nextSteps, risk,
+│  │                          protection (health cover rules), assumptions, cash
+│  ├─ flow/                   action.js (what each button does), planActions.js, navigation.js, lists.js (add/remove rows)
+│  ├─ records/                download, openFile (restore / import), spendFile, monthlySummary, htmlCopy
+│  ├─ events/                 clicks, changes, typing (sliders), submit (dialogs), keys
+│  ├─ layout/                 logo.js (the animated logo), pageHeader.js (screen titles)
+│  ├─ parts/                  basics (buttons, links, notes, pills), folds (drop-down sections), rows (list rows and boxes)
+│  └─ utils/                  dom.js ($, esc, toast), format.js (₹, months, %, reading 15L or 1.2cr)
+└─ styles/                    27 numbered CSS files, joined in number order by loadStyles.js
+   ├─ 01-fonts.css            Montserrat, built in
+   ├─ 02-… to 25-…            The sort.money house style as in the plan (08: accounts, 24: dashboard, 25: goals & projections)
+   ├─ 26-pebble-logo.css      The logo and its motion
+   └─ 27-plans-index.css      The home page list
+```
+
+## Rules worth keeping
+- **Styles:** every `.css` file in `src/styles` is included in file-name order. To add styles, add a numbered file. They must
+  stay in the inline `<style data-sm="1">` tag in `layout.js`, because "Download this HTML" copies its styles from there.
+- **Shared page state** (`state`, `view`, `month`, `scenario`…) lives in `src/ui/state/store.js`. Other files read these
+  values directly, but change them only through the setters at the bottom of that file (`setState(...)`, `setView(...)`…).
+- **Imports** use `@/` for `src/`, e.g. `import { P } from '@/engine/parameters'`.
+- With `npm run dev`, refresh the page after editing anything in `src/ui`, so the plan doesn't start twice.
+- **Saved on the device:** each plan is saved in the browser it is used in, under its `exportId`. "Reset this browser copy"
+  (Appendix → Records & exports) goes back to the client's file. A downloaded copy gets its own `exportId`.
+- **The plan year:** plans start in 2026. Projections count from 2026, ages are worked out on 28 Oct 2026, and the month
+  picker starts at November 2026. These dates are in the calculations (`currentAge` in `src/engine/helpers.js`,
+  `projection.js`, `goals.js`, `effective` in `totals.js`) and in `src/ui/state/store.js` and `src/ui/render.js`.
+  A plan that starts in a later year needs them changed.
+
+## Online (Cloudflare Pages)
+- GitHub: private repository `sanyamchouksey/sortmoney-client-plans`, branch `main`. **Pushing `main` redeploys the site.**
+- Cloudflare Pages project `sortmoney-client-plans`, on the domain **sortmoney.co** (and `sortmoney-client-plans.pages.dev`).
+  Build command `npm run build`, output folder `out`, Node version from `.node-version`.
+- **Passwords:** each plan's password is a Cloudflare secret, never in this code. In the Cloudflare dashboard: Workers & Pages →
+  `sortmoney-client-plans` → Settings → Variables and Secrets → add a **Secret** named `PLAN_PASSWORD_<CLIENT>`
+  (Karwa: `PLAN_PASSWORD_YASHKARWA`), then redeploy (Deployments → latest → Retry deployment).
+  A plan with no password secret is simply "not found". Changing a password signs everyone out of that plan.
+- What is public: only the page code and styles (`/_next/static/…`, `/plan-app.js`), which hold no client figures.
+  The home page list of clients is "not found" online.
+- **Adding a client online:** add their file (see `src/clients/index.js`), push, then add their `PLAN_PASSWORD_<CLIENT>` secret
+  and redeploy. Their plan is at `sortmoney.co/<client>`.
+- Optional: a Cloudflare rate-limiting rule on `POST sortmoney.co/*` slows down anyone guessing passwords.

@@ -1,0 +1,428 @@
+{
+  "name": "Yash & Rashmi Karwa",
+  "dob": "1996-10-24",
+  "start": "2026-11",
+  "salary": 490000,
+  "spouse": 0,
+  "freelance": 137812.5,
+  "other": 0,
+  "tax": 744000,
+  "tds": 0,
+  "work": 4833.33333333333,
+  "incomeGrowth": 0,
+  "inflation": 6,
+  "step": 5,
+  "invest": 290000,
+  "portfolio": 854130.96,
+  "retire": 45,
+  "end": 85,
+  "pre": 12,
+  "post": 8,
+  "spend": 50,
+  "retIncome": 0,
+  "scope": "Essential + Required",
+  "emergencyMonths": 6,
+  "emergencyCash": null,
+  "lifeYears": 20,
+  "survivor": 0,
+  "lifeReturn": 7,
+  "lifeDebts": 0,
+  "lifeGoals": 0,
+  "lifeAssets": 0,
+  "existingTerm": null,
+  "healthClaim": null,
+  "healthClaims": 2,
+  "healthYears": 5,
+  "healthInflation": 8,
+  "healthBase": null,
+  "healthLayer": null,
+  "healthDeductible": null,
+  "budget": [
+    {
+      "name": "Rent",
+      "priority": "Essential",
+      "current": 62500,
+      "amount": 62500,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Groceries",
+      "priority": "Essential",
+      "current": 25000,
+      "amount": 20000,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Household help",
+      "priority": "Essential",
+      "current": 12000,
+      "amount": 12000,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Utilities & internet",
+      "priority": "Essential",
+      "current": 7500,
+      "amount": 7500,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Transport & fuel",
+      "priority": "Essential",
+      "current": 5000,
+      "amount": 5000,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Medical",
+      "priority": "Essential",
+      "current": 0,
+      "amount": 0,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Dining & delivery",
+      "priority": "Additional",
+      "current": 20000,
+      "amount": 15000,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Personal care",
+      "priority": "Required",
+      "current": 7000,
+      "amount": 7000,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Classes & entertainment",
+      "priority": "Additional",
+      "current": 8000,
+      "amount": 8000,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Subscriptions & software",
+      "priority": "Essential",
+      "current": 7000,
+      "amount": 7000,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Miscellaneous",
+      "priority": "Required",
+      "current": 10000,
+      "amount": 10000,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Bank & card charges",
+      "priority": "Required",
+      "current": 1200,
+      "amount": 1200,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "LIC premium",
+      "priority": "Required",
+      "current": 4000,
+      "amount": 4000,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Holidays & travel",
+      "priority": "Additional",
+      "current": 35000,
+      "amount": 35000,
+      "annual": true,
+      "account": "Yearly spends account"
+    },
+    {
+      "name": "Gadgets & upgrades",
+      "priority": "Required",
+      "current": 12500,
+      "amount": 12500,
+      "annual": true,
+      "account": "Yearly spends account"
+    },
+    {
+      "name": "Home upkeep",
+      "priority": "Required",
+      "current": 10000,
+      "amount": 10000,
+      "annual": true,
+      "account": "Yearly spends account"
+    },
+    {
+      "name": "Gifts & festivals",
+      "priority": "Additional",
+      "current": 7500,
+      "amount": 7500,
+      "annual": true,
+      "account": "Yearly spends account"
+    },
+    {
+      "name": "Family support",
+      "priority": "Required",
+      "current": 5000,
+      "amount": 5000,
+      "annual": true,
+      "account": "Yearly spends account"
+    },
+    {
+      "name": "Insurance renewals",
+      "priority": "Essential",
+      "current": 5000,
+      "amount": 5000,
+      "annual": true,
+      "account": "Yearly spends account"
+    },
+    {
+      "name": "Annual fees & contingency",
+      "priority": "Required",
+      "current": 5000,
+      "amount": 5000,
+      "annual": true,
+      "account": "Yearly spends account"
+    },
+    {
+      "name": "Yearly health costs",
+      "priority": "Essential",
+      "current": 5000,
+      "amount": 5000,
+      "annual": true,
+      "account": "Yearly spends account"
+    },
+    {
+      "name": "Clothes & shopping",
+      "priority": "Required",
+      "current": 25000,
+      "amount": 25000,
+      "annual": true,
+      "account": "Yearly spends account"
+    }
+  ],
+  "records": [],
+  "sent": {},
+  "reviewed": {},
+  "done": {},
+  "balances": [
+    {
+      "name": "Axis current ••0451",
+      "amount": 387031.83,
+      "date": "11 Oct 2026",
+      "note": "Access and goal assignment to confirm.",
+      "kind": "Bank account",
+      "purpose": "Not assigned yet"
+    },
+    {
+      "name": "Axis savings ••0013",
+      "amount": 82466.89,
+      "date": "05 Oct 2026",
+      "note": "Access and goal assignment to confirm.",
+      "kind": "Bank account",
+      "purpose": "Not assigned yet"
+    },
+    {
+      "name": "HDFC savings — Yash",
+      "amount": 854130.96,
+      "date": "01 Oct 2026",
+      "note": "Access and goal assignment to confirm.",
+      "kind": "Bank account",
+      "purpose": "Retirement"
+    },
+    {
+      "name": "HDFC savings — Rashmi",
+      "amount": 51796.97,
+      "date": "01 Oct 2026",
+      "note": "Access and goal assignment to confirm.",
+      "kind": "Bank account",
+      "purpose": "Not assigned yet"
+    },
+    {
+      "name": "Two HDFC FDs",
+      "amount": 100000,
+      "date": "30 Sep 2026",
+      "note": "Principal created; current balance and access need checking.",
+      "kind": "Fixed deposit",
+      "purpose": "Not assigned yet"
+    },
+    {
+      "name": "Rental deposit",
+      "amount": 275000,
+      "date": "30 Sep 2026",
+      "note": "Provisional principal inferred from transfers; verify the lease.",
+      "kind": "Deposit paid",
+      "purpose": "Not assigned yet"
+    }
+  ],
+  "notes": {},
+  "healthBonusMode": "None",
+  "healthBonusRate": 0,
+  "healthBonusCap": null,
+  "healthBonusExisting": 0,
+  "healthDayOneExtra": 0,
+  "healthBonusSingle": "Yes",
+  "healthAnnualBaseUsed": 0,
+  "healthClaimBonusCut": 0,
+  "healthIllustration": "No",
+  "pots": {
+    "Holidays & travel": {
+      "opening": null,
+      "due": ""
+    },
+    "Gadgets & upgrades": {
+      "opening": null,
+      "due": ""
+    },
+    "Home upkeep": {
+      "opening": null,
+      "due": ""
+    },
+    "Gifts & festivals": {
+      "opening": null,
+      "due": ""
+    },
+    "Family support": {
+      "opening": null,
+      "due": ""
+    },
+    "Insurance renewals": {
+      "opening": null,
+      "due": ""
+    },
+    "Annual fees & contingency": {
+      "opening": null,
+      "due": ""
+    },
+    "Yearly health costs": {
+      "opening": null,
+      "due": ""
+    },
+    "Clothes & shopping": {
+      "opening": null,
+      "due": ""
+    }
+  },
+  "mode": "client",
+  "imported": false,
+  "goals": [],
+  "loans": [],
+  "rec": {
+    "term": {
+      "amount": null,
+      "note": "",
+      "picks": [
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        },
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        },
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        },
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        },
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        }
+      ]
+    },
+    "health": {
+      "amount": null,
+      "note": "",
+      "picks": [
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        },
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        },
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        },
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        },
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        }
+      ]
+    }
+  },
+  "rankers": {
+    "term": "",
+    "health": ""
+  },
+  "risk": {
+    "profile": "",
+    "note": ""
+  },
+  "next": {
+    "spending": "",
+    "emergency": "",
+    "term": "",
+    "health": "",
+    "debt": "",
+    "goals": "",
+    "retirement": "",
+    "risk": ""
+  },
+  "exportId": "karwa",
+  "everyday": 0,
+  "retMix": {
+    "equity": 70,
+    "debt": 20,
+    "gold": 10,
+    "cash": 0
+  },
+  "docs": [],
+  "retFunds": [
+    {
+      "name": "Mutual funds / SIPs",
+      "kind": "Other",
+      "monthly": 26672,
+      "value": 0,
+      "note": "From the source workbook. Funds to confirm."
+    }
+  ],
+  "links": {
+    "workbook": "https://docs.google.com/spreadsheets/d/106aQM82GJYFcOo5OimW7g19jtOADf1hajqWfxTVzJ40/edit",
+    "folder": "https://drive.google.com/drive/folders/1jkRfOtT01qrDS85NYFZGCc659OIgOqCC"
+  }
+}

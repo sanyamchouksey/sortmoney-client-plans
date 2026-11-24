@@ -1,0 +1,10 @@
+/* Starts the plan in the browser: wires up the events, then draws the first screen. */
+
+import '@/ui/events/clicks';
+import '@/ui/events/changes';
+import '@/ui/events/typing';
+import '@/ui/events/submit';
+import '@/ui/events/keys';
+import { render } from '@/ui/render';
+
+render();
