@@ -34,6 +34,16 @@ npm run preview  # serves out/ at http://localhost:3002 to check the build
   funds and "Your income & plan", replaced by editing in place) were left out. Everything you could do in the original
   page still works.
 
+## How Goals & investing works
+- **Savings you can allocate** = accounts and investments (not property or deposits paid) less the emergency money,
+  which is set aside first. Everyday float, retirement and each goal take from what is left.
+- **Monthly investing**: the page shows what income allows (income after tax, less spending and work costs); you enter
+  what you will invest; then you enter how much of it goes to retirement and to each goal. What is not given a job is
+  shown as "left for other goals", and over-allocating is flagged.
+- **A goal on loan** (a home): say yes to "Take a loan for part of it?", then the down payment %, loan rate and years.
+  The goal's savings only need to cover the down payment; the EMI is shown, comes out of what can be invested from the
+  goal's year, and is drawn from investments if it runs past the age you stop working.
+
 ## "I want to change…": where to look
 
 | To change… | Open |
@@ -45,6 +55,8 @@ npm run preview  # serves out/ at http://localhost:3002 to check the build
 | How the logo is drawn / its animation | `src/ui/layout/logo.js` / `src/styles/26-pebble-logo.css` |
 | Returns per asset class, the mix a new goal starts with, the "In place / Building" and "Nearly there" thresholds, EMI warning levels | `src/engine/parameters.js` |
 | How a number is worked out | `src/engine/<topic>.js` (below) |
+| A goal taken partly on loan (down payment, EMI); the loan a new goal starts with | `src/engine/loans.js`; starting values `LOAN` in `src/engine/parameters.js` |
+| Goals & investing → "Give your savings and monthly investing a job" | `src/ui/screens/goals.js` (what can be invested and what is left: `canInvest`, `unallocated` in `src/engine/goals.js`) |
 | **The monthly account routine** (Salary, Basic spends, Yearly spends): wording and layout | `src/ui/sections/accounts.js` (the amounts: `totals()` in `src/engine/totals.js`) |
 | "How this works" and the other Cashflow folds | `src/ui/screens/cashflow.js` |
 | A screen (Dashboard, Cashflow, Savings & loans, Protection, Goals & investing, Projections, Appendix) | `src/ui/screens/<screen>.js` |
@@ -94,7 +106,8 @@ src/
 │  ├─ protection.js           Emergency money, term cover, health cover and bonuses
 │  ├─ pots.js                 The yearly pots
 │  ├─ actuals.js              Recorded spending for a month
-│  ├─ standing.js             Net worth, and the savings that can be given a job
+│  ├─ standing.js             Net worth, and the savings that can be given a job (after emergency money)
+│  ├─ loans.js                A goal partly on loan: down payment, loan, EMI by year
 │  └─ goals.js                Each goal's bucket, mix returns, the monthly investing retirement needs
 ├─ plan/                      What a plan holds
 │  ├─ seed.js                 Reads the client's figures (and links) from the page

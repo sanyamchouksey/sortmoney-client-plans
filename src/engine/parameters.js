@@ -24,5 +24,9 @@ export const P = {
   NEARLY: 75,
 
   /* EMIs as a % of monthly income before tax: from `watch` the dashboard shows it in amber, from `high` in pink. */
-  EMI: { watch: 30, high: 45 }
+  EMI: { watch: 30, high: 45 },
+
+  /* A goal taken partly on loan starts with these: down payment % saved for, loan rate % a year, loan years.
+     Each goal's own values can be changed on the page. */
+  LOAN: { down: 20, rate: 8.5, years: 20 }
 };

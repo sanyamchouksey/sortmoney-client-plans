@@ -1,6 +1,7 @@
 /* Dialog: add or edit a goal or a document (what each kind of item holds, its form, and saving it). */
 
 import { defMix } from '@/engine/goals';
+import { P } from '@/engine/parameters';
 import { DOCP, KINDS, PURPOSES } from '@/plan/lists';
 import { modal, nfield, select, tfield } from '@/ui/dialogs/modal';
 import { btn } from '@/ui/parts/basics';
@@ -15,7 +16,7 @@ export function openItem(kind,i,preset={}){const d=ITEM[kind],x=i>=0?state[d.lis
  :tfield('name','Account or asset',x.name)+nfield('amount','Value today',x.amount)+select('kind','Type',KINDS,x.kind)+tfield('date','Value as of',x.date,'','5 Nov 2026')+tfield('note','Note',x.note);
  modal(i>=0?'Edit '+d.title:kind==='asset'?'Add an asset':'Add a '+d.title,`<div class="formgrid">${body}</div>${i>=0?`<div style="margin-top:18px">${btn('Remove this '+d.title,'item-del',true,true)}</div>`:''}`,'item',i>=0?'Save changes':'Add '+d.title)}
 export function saveItem(f){const {kind,i}=editing,d=ITEM[kind],old=i>=0?state[d.list][i]:{},num=k=>{const v=amt(f.get(k));if(String(f.get(k)??'').trim()===''||!Number.isFinite(v)||v<0)throw Error('Please fill in each amount with zero or a positive number. You can type 15,00,000 or 15L.');return v},name=String(f.get('name')||'').trim();if(!name)throw Error('Please give it a name.');
- let x;if(kind==='goal'){let year=Math.round(num('year'));if(year<2027||year>2126)throw Error('Please choose a year from 2027 onwards.');x={name,amount:num('amount'),year,inflation:String(f.get('inflation')??'').trim()===''?null:Math.min(25,num('inflation')),note:String(f.get('note')||''),alloc:String(f.get('alloc')??'').trim()===''?0:num('alloc'),monthly:String(f.get('monthly')??'').trim()===''?0:num('monthly'),mix:old.mix||defMix(year-2026),funds:old.funds||[]}}
+ let x;if(kind==='goal'){let year=Math.round(num('year'));if(year<2027||year>2126)throw Error('Please choose a year from 2027 onwards.');x={name,amount:num('amount'),year,inflation:String(f.get('inflation')??'').trim()===''?null:Math.min(25,num('inflation')),note:String(f.get('note')||''),alloc:String(f.get('alloc')??'').trim()===''?0:num('alloc'),monthly:String(f.get('monthly')??'').trim()===''?0:num('monthly'),mix:old.mix||defMix(year-2026),loan:old.loan||{on:/\b(home|house|flat|apartment)\b/i.test(name),...P.LOAN},funds:old.funds||[]}}
  else if(kind==='loan')x={name,amount:num('amount'),emi:num('emi'),rate:num('rate')};
  else if(kind==='doc'){let l=String(f.get('link')||'').trim();if(l&&!/^https:\/\//.test(l))throw Error('Please use a link that starts with https://, or leave it blank.');x={purpose:f.get('purpose'),name,link:l,note:String(f.get('note')||'')}}
  else x={name,amount:num('amount'),kind:f.get('kind'),purpose:old.purpose||PURPOSES[0],date:String(f.get('date')||''),note:String(f.get('note')||'')};

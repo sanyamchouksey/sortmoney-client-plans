@@ -13,6 +13,7 @@
   "inflation": 6,
   "step": 5,
   "invest": 290000,
+  "retInvest": 290000,
   "portfolio": 854130.96,
   "retire": 45,
   "end": 85,

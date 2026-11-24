@@ -1,0 +1,24 @@
+/* Goals & investing and Projections, packed tighter (Nov 2026): the retirement charts side by side, each goal's
+   what-if sliders beside its chart, the dashboard's investing row with "Not given a job". */
+.retire-top{margin-top:12px}
+.retire-top .futuremetrics{padding:0}
+.retire-top .reqline{margin:12px 0 0}
+.chartgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.chartgrid>:last-child:nth-child(odd){grid-column:1/-1}
+.chartgrid>.panel{padding:16px 18px}
+.chartgrid h3{margin:0 0 8px;font-size:14px}
+.chartgrid .chart text{font-size:14px}
+.chartgrid .futuremetrics{padding-bottom:8px}
+.chartgrid .futuremetrics strong{font-size:20px;margin-top:4px}
+.chartgrid>.reviewmessage{margin-top:0}
+.simgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:24px;align-items:start;padding-top:8px}
+.simgrid .sliders.three{grid-template-columns:1fr;gap:2px;margin-top:0}
+.simgrid .rangefield input{margin:8px 0 6px}
+.simgrid .simstats{margin-top:0}
+.simgrid .gchart text{font-size:14px}
+.dinv{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:1180px){.dinv{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.chartgrid,.simgrid{grid-template-columns:1fr}}
+@media(max-width:600px){.dinv{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.foldfoot{flex-wrap:wrap}.srow>span{min-width:0;overflow-wrap:anywhere}.dsec>summary .dright{white-space:normal;text-align:right}}
+@media(max-width:600px){.dgrid{grid-template-columns:minmax(0,1fr)}.dsec{min-width:0}}

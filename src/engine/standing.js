@@ -5,4 +5,6 @@ import { totals } from '@/engine/totals';
 import { LOCKED } from '@/plan/lists';
 
 export function standing(s){let assets=sum(s.balances,b=>b.amount),loans=sum(s.loans,l=>l.amount),emi=sum(s.loans,l=>l.emi),gross=totals(s).gross;return{assets,loans,emi,net:assets-loans,emiLoad:gross?emi/gross*100:0}}
-export function savings(s){let own=sum(s.balances.filter(b=>!LOCKED.includes(b.kind)),b=>b.amount),used=(s.emergencyCash||0)+s.everyday+s.portfolio+sum(s.goals,g=>g.alloc);return{own,used,left:own-used}}
+/* Savings: own = accounts and investments (not property or deposits paid); emergency money is set aside first, so
+   free = what is left to give jobs to; used = what everyday, retirement and the goals have; left = free - used. */
+export function savings(s){let own=sum(s.balances.filter(b=>!LOCKED.includes(b.kind)),b=>b.amount),emergency=s.emergencyCash||0,free=own-emergency,used=s.everyday+s.portfolio+sum(s.goals,g=>g.alloc);return{own,emergency,free,used,left:free-used}}
