@@ -1,5 +1,5 @@
 # Cloudflare Pages settings for this project (read by Cloudflare on every deploy).
-# Each plan's password is a secret set in the Cloudflare dashboard (PLAN_PASSWORD_<CLIENT>), never in this file.
+# Each plan's password is kept as a salted fingerprint in server/passwords.js (scripts/set-password.mjs).
 name = "sortmoney-client-plans"
 pages_build_output_dir = "out"
 compatibility_date = "2026-11-01"

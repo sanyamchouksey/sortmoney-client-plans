@@ -59,6 +59,7 @@ npm run preview  # serves out/ at http://localhost:3002 to check the build
 | The spending-records CSV (template, import checks, export) | `src/plan/csv.js` |
 | The set-up steps on the dashboard | `src/plan/setupSteps.js` |
 | "Download this HTML" | `src/ui/records/htmlCopy.js` (the page code it includes: `src/app/plan-app.js/route.js`) |
+| A plan's password | `node scripts/set-password.mjs <client>` (saves to `server/passwords.js`) |
 | The password page, or how long someone stays signed in to a plan | `server/access.js` |
 | Page title (browser tab) | `src/app/[client]/page.js`; the home page list: `src/app/page.js` |
 | Colours, fonts, spacing | `src/styles/<section>.css` |
@@ -68,6 +69,8 @@ npm run preview  # serves out/ at http://localhost:3002 to check the build
 ```
 functions/_middleware.js      Cloudflare: every request passes the password gate first (route only, no logic)
 server/access.js              The password gate: one password per plan, the password page, the 30-day cookie
+server/passwords.js           Each plan's password, as a salted fingerprint only
+scripts/set-password.mjs      Sets or changes a plan's password: node scripts/set-password.mjs <client>
 wrangler.toml                 Cloudflare settings: the output folder
 src/
 ├─ app/                       Next.js routes
@@ -141,12 +144,12 @@ src/
 - GitHub: private repository `sanyamchouksey/sortmoney-client-plans`, branch `main`. **Pushing `main` redeploys the site.**
 - Cloudflare Pages project `sortmoney-client-plans`, on the domain **sortmoney.co** (and `sortmoney-client-plans.pages.dev`).
   Build command `npm run build`, output folder `out`, Node version from `.node-version`.
-- **Passwords:** each plan's password is a Cloudflare secret, never in this code. In the Cloudflare dashboard: Workers & Pages →
-  `sortmoney-client-plans` → Settings → Variables and Secrets → add a **Secret** named `PLAN_PASSWORD_<CLIENT>`
-  (Karwa: `PLAN_PASSWORD_YASHKARWA`), then redeploy (Deployments → latest → Retry deployment).
-  A plan with no password secret is simply "not found". Changing a password signs everyone out of that plan.
+- **Passwords:** each plan has its own password. Only a salted fingerprint of it is kept, in `server/passwords.js`
+  (the password itself is never stored). To set or change one, run `node scripts/set-password.mjs <client>`
+  (it asks for the password without showing it), then commit and push. A plan with no password is simply
+  "not found". Changing a password signs everyone out of that plan.
 - What is public: only the page code and styles (`/_next/static/…`, `/plan-app.js`), which hold no client figures.
   The home page list of clients is "not found" online.
-- **Adding a client online:** add their file (see `src/clients/index.js`), push, then add their `PLAN_PASSWORD_<CLIENT>` secret
-  and redeploy. Their plan is at `sortmoney.co/<client>`.
+- **Adding a client online:** add their file (see `src/clients/index.js`), set their password with
+  `node scripts/set-password.mjs <client>`, then commit and push. Their plan is at `sortmoney.co/<client>`.
 - Optional: a Cloudflare rate-limiting rule on `POST sortmoney.co/*` slows down anyone guessing passwords.

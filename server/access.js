@@ -1,21 +1,28 @@
 /* The password gate in front of every client plan (runs on Cloudflare, before any page is sent).
 
-   - Each plan is at /<client> (for example /yashkarwa) and has its own password, kept as a Cloudflare secret
-     named PLAN_PASSWORD_<CLIENT> (for example PLAN_PASSWORD_YASHKARWA). Passwords are never in this code.
+   - Each plan is at /<client> (for example /yashkarwa) and has its own password. Only a salted fingerprint of it is
+     kept (server/passwords.js); set or change one with:  node scripts/set-password.mjs <client>
    - Someone opening a plan sees a sort.money password page. The right password sets a cookie for that plan only
      (30 days, this browser), so they are not asked again on every visit. Changing the password logs everyone out.
-   - A plan with no password set is not shown at all ("not found"): nothing is ever public by mistake.
+   - A plan with no password fingerprint is not shown at all ("not found"): nothing is ever public by mistake.
    - Only the page code and styles (no client figures) are open to everyone: /_next/static/…, /plan-app.js.
    - Everything else, including the home page that lists the clients, is "not found" online. */
+
+import { PASSWORDS } from './passwords.js';
 
 const PUBLIC = [/^\/_next\/static\//, /^\/plan-app\.js$/, /^\/favicon\.ico$/];
 const DAYS = 30;
 
 const enc = new TextEncoder();
+const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+async function fingerprint(password, rec) {   // the same PBKDF2-SHA256 as scripts/set-password.mjs
+  const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(rec.salt), iterations: rec.iterations }, key, 256));
+}
 async function sign(secret, id) {
   const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   const mac = await crypto.subtle.sign('HMAC', key, enc.encode('sort.money plan ' + id));
-  return [...new Uint8Array(mac)].map(b => b.toString(16).padStart(2, '0')).join('');
+  return hex(mac);
 }
 function same(a, b) {   // compares two strings without stopping at the first difference
   if (a.length !== b.length) return false;
@@ -47,22 +54,23 @@ ${wrong ? '<p class="err" role="alert">That password didn’t match. Please try 
   return new Response(html, { status: 401, headers: { 'Content-Type': 'text/html; charset=utf-8', ...PRIVATE } });
 }
 
-export async function gate({ request, env, next }) {
+export async function gate({ request, next }) {
   const url = new URL(request.url), path = url.pathname;
   if (PUBLIC.some(r => r.test(path))) return next();
 
   // /yashkarwa, /yashkarwa.txt, /yashkarwa/… all belong to the plan "yashkarwa"
   const id = (path.split('/')[1] || '').replace(/\.(html|txt)$/, '').toLowerCase();
-  const password = /^[a-z0-9-]+$/.test(id) ? env['PLAN_PASSWORD_' + id.toUpperCase().replace(/-/g, '_')] : '';
-  if (!password) return notFound();
+  const rec = /^[a-z0-9-]+$/.test(id) && Object.hasOwn(PASSWORDS, id) ? PASSWORDS[id] : null;
+  if (!rec) return notFound();
 
-  const name = 'smp_' + id.replace(/-/g, '_'), token = await sign(password, id);
+  // the cookie is signed with the password's fingerprint, so changing the password signs everyone out
+  const name = 'smp_' + id.replace(/-/g, '_'), token = await sign(rec.hash, id);
   const isPage = path === '/' + id || path === '/' + id + '/';
 
   if (isPage && request.method === 'POST') {
     const form = await request.formData().catch(() => null);
     const typed = String(form?.get('password') ?? '');
-    if (!same(await sign(typed, id), token)) return passwordPage(id, true);
+    if (!same(await fingerprint(typed, rec), rec.hash)) return passwordPage(id, true);
     return new Response(null, { status: 303, headers: { Location: '/' + id, 'Set-Cookie': `${name}=${token}; Path=/; Max-Age=${DAYS * 86400}; HttpOnly; Secure; SameSite=Lax`, ...PRIVATE } });
   }
 
