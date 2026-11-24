@@ -6,3 +6,9 @@ export const LOCKED=['Property','Deposit paid'],MIXKEYS=[['equity','Equity'],['d
 export const NEXT=[['spending','Spending'],['emergency','Emergency money'],['term','Term cover'],['health','Health cover'],['debt','Loans'],['goals','Goals'],['retirement','Retirement'],['risk','Risk profile']];
 export const accounts=['Salary account','Basic spends account','Yearly spends account','Spend-it account','Invest-it account','Yearly bucket (arbitrage fund)','Source summary','Income & bills','Everyday','Yearly pots','Credit card','Investment account','Cash','Other'];
 export const flows=['Income','Expense','Refund','Work cost','Tax','Investment','Withdrawal','Loan payment','Deposit paid','Deposit refund','Transfer','Pot transfer'];
+
+/* The three liquid mutual funds the Yearly spends account pays into (SIP by auto-debit, redeemed back into the same
+   account when a bill is due). Each pot is kept in one of them, or stays in the account (''). A saved plan from before
+   these funds existed takes the starting choice below, matched by the pot's name. */
+export const LIQUID=['Travel','Shopping','Gadgets & home upkeep'];
+export const LIQUID_START={'Holidays & travel':'Travel','Clothes & shopping':'Shopping','Gadgets & upgrades':'Gadgets & home upkeep','Home upkeep':'Gadgets & home upkeep'};

@@ -6,9 +6,11 @@
      (30 days, this browser), so they are not asked again on every visit. Changing the password logs everyone out.
    - A plan with no password fingerprint is not shown at all ("not found"): nothing is ever public by mistake.
    - Only the page code and styles (no client figures) are open to everyone: /_next/static/…, /plan-app.js.
-   - Everything else, including the home page that lists the clients, is "not found" online. */
+   - Everything else, including the home page that lists the clients, is "not found" online.
+   - /<client>/data is the plan's online copy (server/plans.js): the page loads and autosaves it, with the same password. */
 
 import { PASSWORDS } from './passwords.js';
+import { planData } from './plans.js';
 
 const PUBLIC = [/^\/_next\/static\//, /^\/plan-app\.js$/, /^\/favicon\.ico$/];
 const DAYS = 30;
@@ -54,7 +56,7 @@ ${wrong ? '<p class="err" role="alert">That password didn’t match. Please try 
   return new Response(html, { status: 401, headers: { 'Content-Type': 'text/html; charset=utf-8', ...PRIVATE } });
 }
 
-export async function gate({ request, next }) {
+export async function gate({ request, next, env }) {
   const url = new URL(request.url), path = url.pathname;
   if (PUBLIC.some(r => r.test(path))) return next();
 
@@ -75,6 +77,12 @@ export async function gate({ request, next }) {
   }
 
   if (!same(cookieOf(request, name), token)) return isPage ? passwordPage(id, false) : new Response('Password needed', { status: 401, headers: PRIVATE });
+
+  if (path === '/' + id + '/data') {
+    const res = await planData(request, env, id);
+    for (const [k, v] of Object.entries(PRIVATE)) res.headers.set(k, v);
+    return res;
+  }
 
   const res = await next(), out = new Response(res.body, res);
   for (const [k, v] of Object.entries(PRIVATE)) out.headers.set(k, v);

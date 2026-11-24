@@ -21,9 +21,21 @@ npm run preview  # serves out/ at http://localhost:3002 to check the build
   **Salary account**, and **monthly investing is paid straight from Salary**. Two transfers go out each month:
   the monthly spending to **account 1, Basic spends**, and the pots to **account 2, Yearly spends**.
   Tax, work costs and the working buffer stay in Salary. (Before: everything went to Spend-it, with the yearly money in an
-  arbitrage fund inside it, and investing went through a separate Invest-it account. The yearly money can still wait in an
-  arbitrage fund.) The amounts are the same as before;
+  arbitrage fund inside it, and investing went through a separate Invest-it account.) The amounts are the same as before;
   only where the money goes has changed. Imported records may use the new account names; the old ones are still accepted.
+- **Online saving.** On sortmoney.co, every change on a plan is saved to its online copy a moment after the edit
+  (`src/ui/state/sync.js` → `/<client>/data` → `server/plans.js`, behind the same password), so the plan is the same on
+  every device. The sidebar shows "Saved online · <time>". The copy lives in Cloudflare D1, database
+  `sortmoney-client-plans` (binding `PLANS` in `wrangler.toml`); an older version is kept in `plan_history` before each
+  editing session, and D1's Time Travel can restore any point in the last 30 days. If two devices edit at once, the
+  later one is shown the newer version and asked to redo its last change. Each browser also keeps its own copy, so the
+  page works offline. The downloaded HTML file and a local preview save on that device only.
+- **Cashflow → Money flow tab.** A flow chart of the month: Income → Salary → account 1, account 2, monthly investing and
+  what stays in Salary, each split further. Account 2 pays **three liquid mutual funds** by SIP (Travel, Shopping, and
+  Gadgets & home upkeep), and each fund is redeemed back into account 2 when a bill is due; the other pots stay in account 2.
+  Which fund each pot is kept in is a drop-down in "How account 2 is divided" (the pot's `fund` in the client JSON;
+  the fund names are `LIQUID` in `src/plan/lists.js`). The tab also has the month step by step and This month's transfers.
+  Colours follow the accounts everywhere: Salary purple, 1 Basic spends green, 2 Yearly spends blue, investing orange.
 - **Every client in one project**: starting figures in `src/clients/<client>.json`, one page per client.
 - **The logo** is the sort.money pebble logo from risk.sortmoney.co (drawn as shapes, with the same motion), and
   **Montserrat is built in**, so plans look right offline and in downloaded copies.
@@ -58,7 +70,8 @@ npm run preview  # serves out/ at http://localhost:3002 to check the build
 | A goal taken partly on loan (down payment, EMI); the loan a new goal starts with | `src/engine/loans.js`; starting values `LOAN` in `src/engine/parameters.js` |
 | Goals & investing → "Give your savings and monthly investing a job" | `src/ui/screens/goals.js` (what can be invested and what is left: `canInvest`, `unallocated` in `src/engine/goals.js`) |
 | **The monthly account routine** (Salary, Basic spends, Yearly spends): wording and layout | `src/ui/sections/accounts.js` (the amounts: `totals()` in `src/engine/totals.js`) |
-| "How this works" and the other Cashflow folds | `src/ui/screens/cashflow.js` |
+| "How this works" and the other Cashflow folds, and the two Cashflow tabs | `src/ui/screens/cashflow.js` |
+| The Money flow tab: flow chart, account 2's split, the month step by step | `src/ui/sections/moneyFlow.js` (the amounts: `src/engine/flow.js`; colours: `src/styles/29-money-flow.css`) |
 | A screen (Dashboard, Cashflow, Savings & loans, Protection, Goals & investing, Projections, Appendix) | `src/ui/screens/<screen>.js` |
 | A part of a screen (spending lists, personal details, health explorer, shortlist, goals, review…) | `src/ui/sections/<part>.js` |
 | A chart | `src/ui/charts/<chart>.js` |
@@ -105,6 +118,7 @@ src/
 │  ├─ projection.js           Retirement year by year, and the zero-ending funding goal
 │  ├─ protection.js           Emergency money, term cover, health cover and bonuses
 │  ├─ pots.js                 The yearly pots
+│  ├─ flow.js                 The Money flow tab's amounts: each account's split, and the three liquid funds
 │  ├─ actuals.js              Recorded spending for a month
 │  ├─ standing.js             Net worth, and the savings that can be given a job (after emergency money)
 │  ├─ loans.js                A goal partly on loan: down payment, loan, EMI by year
@@ -132,7 +146,7 @@ src/
 │  ├─ layout/                 logo.js (the animated logo), pageHeader.js (screen titles)
 │  ├─ parts/                  basics (buttons, links, notes, pills), folds (drop-down sections), rows (list rows and boxes)
 │  └─ utils/                  dom.js ($, esc, toast), format.js (₹, months, %, reading 15L or 1.2cr)
-└─ styles/                    27 numbered CSS files, joined in number order by loadStyles.js
+└─ styles/                    29 numbered CSS files, joined in number order by loadStyles.js
    ├─ 01-fonts.css            Montserrat, built in
    ├─ 02-… to 25-…            The sort.money house style as in the plan (08: accounts, 24: dashboard, 25: goals & projections)
    ├─ 26-pebble-logo.css      The logo and its motion

@@ -1,0 +1,130 @@
+/* ---- Cashflow → Money flow: the flow chart, account 2's split, the month step by step ------------------
+   One colour per account, used for lines, borders and amounts alike, so a figure's colour says where it sits:
+   Salary purple, 1 Basic spends green, 2 Yearly spends and its liquid funds blue, monthly investing orange.
+   Text uses the darker shade of each colour so it stays readable on white (WCAG AA). */
+:root{
+  --k-salary:#8629ec;--t-salary:#7420d0;--bg-salary:#f0e5ff;
+  --k-basic:#00e29a;--t-basic:#08795a;--bg-basic:#e4faf4;
+  --k-yearly:#00b2d2;--t-yearly:#00768d;--bg-yearly:#e5f9fc;
+  --k-invest:#ff9e1b;--t-invest:#9c5300;--bg-invest:#fff3db;
+  --k-stay:#b594ea;--t-stay:#6417bd;--bg-stay:#f7f2ff;
+}
+.t-salary{color:var(--t-salary)}.t-basic{color:var(--t-basic)}.t-yearly{color:var(--t-yearly)}.t-invest{color:var(--t-invest)}
+b.t-salary,b.t-basic,b.t-yearly,b.t-invest{font-weight:600}
+
+/* the cashflow summary boxes and the account cards take their account's colour */
+.cashstats .c-salary{--c:var(--k-salary)}.cashstats .c-salary b{color:var(--t-salary)}
+.cashstats .c-basic{--c:var(--k-basic)}.cashstats .c-basic b{color:var(--t-basic)}
+.cashstats .c-yearly{--c:var(--k-yearly)}.cashstats .c-yearly b{color:var(--t-yearly)}
+.cashstats .c-invest{--c:var(--k-invest)}.cashstats .c-invest b{color:var(--t-invest)}
+.cashstats .c-left{--c:var(--ink)}
+.account-system .account:nth-child(1) .money{color:var(--t-salary)}
+.account-system .account:nth-child(2) .money{color:var(--t-basic)}
+.account-system .account:nth-child(3) .money{color:var(--t-yearly)}
+.invest-box .invest-amount .money{color:var(--t-invest)}
+.cashtabs{margin:16px 0 14px}
+
+/* the chart */
+.mf-panel{padding:22px 22px 26px}
+.mf-head .sub{max-width:760px;margin-bottom:6px}
+.mflow{--gap:14px;--drop:34px;margin-top:10px}
+.mf-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:11px;color:var(--muted);margin:0 0 18px}
+.mf-legend span{display:inline-flex;align-items:center;gap:7px}
+.mf-legend span::before{content:'';width:12px;height:12px;background:var(--k)}
+.k-salary{--k:var(--k-salary)}.k-basic{--k:var(--k-basic)}.k-yearly{--k:var(--k-yearly)}.k-invest{--k:var(--k-invest)}
+
+.mf-node{background:#fff;border:1px solid var(--line);border-top:3px solid var(--cc,var(--k-salary));padding:10px 14px;position:relative}
+.mf-node h4{margin:0;font-size:12px;font-weight:600;display:flex;align-items:center;gap:0;color:var(--ink)}
+.mf-node h4 .number{width:20px;height:20px;font-size:10px;margin-right:7px;color:var(--tc,var(--t-salary));border-color:var(--cc,var(--k-salary));background:#fff}
+.mf-node p{margin:2px 0 0;font-size:11px;color:var(--muted);line-height:1.4}
+.mf-amt{font-weight:600;font-variant-numeric:tabular-nums;color:var(--tc,var(--ink));white-space:nowrap}
+.mf-amt.big{display:block;font-size:22px;font-weight:500;letter-spacing:-.4px;margin-top:4px;line-height:1.2}
+.mf-amt.pos{color:#21795f}.mf-amt.neg{color:#c4005d}.mf-amt.spare{color:var(--t-stay)}
+
+.mf-top{display:flex;flex-direction:column;align-items:center}
+.mf-top .mf-node{width:min(330px,100%);text-align:center}
+.mf-top .mf-node h4{justify-content:center}
+.mf-income{--cc:var(--ink);--tc:var(--ink);background:#fbf9ff;border-style:dashed;border-top:3px solid var(--ink)}
+.mf-salary{--cc:var(--k-salary);--tc:var(--t-salary);background:var(--bg-salary);border-color:#d8c3f7;border-top-color:var(--k-salary)}
+.mf-stem{display:block;width:0;height:20px;border-left:2px solid var(--k-salary);position:relative}
+.mf-top .mf-stem:first-of-type::after{content:'';position:absolute;left:-6px;bottom:-1px;border:5px solid transparent;border-top:6px solid var(--k-salary);border-bottom:0}
+
+/* the four branches out of Salary: a bus line, then a drop with an arrow into each column */
+.mf-cols{display:grid;grid-template-columns:1fr 1.35fr 1fr 1fr;gap:var(--gap);padding-top:var(--drop);position:relative;align-items:start}
+.mf-col{position:relative;--cc:var(--k-salary);--tc:var(--t-salary)}
+.mf-col::before{content:'';position:absolute;top:calc(-1 * var(--drop));left:calc(var(--gap) / -2);right:calc(var(--gap) / -2);border-top:2px solid var(--k-salary)}
+.mf-col:first-child::before{left:50%}.mf-col:last-child::before{right:50%}
+.mf-drop{position:absolute;top:calc(-1 * var(--drop));left:50%;height:var(--drop);border-left:2px solid var(--cc);font-style:normal}
+.mf-drop::after{content:'';position:absolute;left:-6px;bottom:0;border:5px solid transparent;border-top:6px solid var(--cc);border-bottom:0}
+.mf-drop span{position:absolute;left:8px;top:9px;font-size:9px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--tc);white-space:nowrap;background:#fff;padding:0 3px}
+.c-basic{--cc:var(--k-basic);--tc:var(--t-basic)}
+.c-yearly{--cc:var(--k-yearly);--tc:var(--t-yearly)}
+.c-invest{--cc:var(--k-invest);--tc:var(--t-invest)}
+.c-stay{--cc:var(--k-stay);--tc:var(--t-stay)}
+.c-salary{--cc:var(--k-salary);--tc:var(--t-salary)}
+.mf-col>.mf-node{background:var(--bg,#fff)}
+.c-basic>.mf-node{--bg:var(--bg-basic)}.c-yearly>.mf-node{--bg:var(--bg-yearly)}.c-invest>.mf-node{--bg:var(--bg-invest)}.c-stay>.mf-node{--bg:var(--bg-stay)}
+
+/* what each branch splits into: a rail down the left with an elbow into each item */
+.mf-kids{list-style:none;margin:0 0 0 16px;padding:0}
+.mf-kids>li{position:relative;padding:8px 0 0 16px}
+.mf-kids>li::before{content:'';position:absolute;left:0;top:0;bottom:0;border-left:2px solid var(--cc)}
+.mf-kids>li:last-child::before{bottom:auto;height:25px}
+.mf-kids>li::after{content:'';position:absolute;left:0;top:24px;width:14px;border-top:2px solid var(--cc)}
+.mf-kid{background:#fff;border:1px solid var(--line);border-left:3px solid var(--cc);padding:7px 10px;font-size:12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;min-height:33px}
+.mf-kname{min-width:0;overflow-wrap:anywhere}
+.mf-fund,.mf-stay{display:block;border-left-color:var(--fc,var(--cc))}
+.mf-fhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.mf-fund .mf-kname{font-weight:600}
+.mf-fpots{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.mf-fpots span{font-size:10px;background:var(--bg-yearly);color:var(--t-yearly);padding:1px 6px;border:1px solid #bfeaf2}
+.mf-fpots em{font-size:10px;color:var(--muted)}
+.mf-swap{display:flex;justify-content:space-between;gap:6px;margin-top:7px;padding-top:6px;border-top:1px dashed #cdeef4;font-size:9.5px;font-weight:600;color:var(--t-yearly);letter-spacing:.2px}
+.mf-stay{border-style:dashed;border-left-style:solid;border-left-color:#d9d2e0;background:#fcfbfd}
+.mf-stay .mf-kname{color:var(--muted);font-weight:600}
+.mf-stay .mf-fpots span{background:#f3eff6;color:#5d5568;border-color:#e3dcea}
+
+/* how account 2 is divided */
+.mf-bar{display:flex;height:16px;gap:2px;margin:4px 0 12px}
+.mf-bar span{min-width:3px}
+.mf-barkey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.mf-barkey>div{display:grid;grid-template-columns:12px minmax(0,1fr);column-gap:8px;font-size:12px;align-items:baseline}
+.mf-barkey i{width:12px;height:12px;align-self:center}
+.mf-barkey b{grid-column:2;color:var(--t-yearly);font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.mf-barkey>div:last-child b{color:var(--ink)}
+.mf-barkey small{grid-column:2;color:var(--muted);font-size:10.5px}
+[data-fund]{width:100%}
+
+/* the month, step by step */
+.mf-steps{list-style:none;margin:0;padding:0;counter-reset:none}
+.mf-steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;position:relative;padding-bottom:16px}
+.mf-steps li:not(:last-child)::before{content:'';position:absolute;left:14px;top:30px;bottom:0;border-left:2px solid var(--cc)}
+.mf-n{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;background:var(--cc);color:#fff}
+.mf-steps .c-basic .mf-n,.mf-steps .c-invest .mf-n,.mf-steps .c-yearly .mf-n{color:var(--ink)}
+.mf-steps strong{display:block;font-size:13px;margin:4px 0 2px}
+.mf-steps p{font-size:12.5px;color:#4a4458;margin:0 0 8px}
+.mf-steps .tick{margin:0 6px 4px 0}
+
+@media(max-width:1100px){
+  .mf-cols{grid-template-columns:1fr 1fr;row-gap:22px;padding-top:0}
+  .mf-col::before{display:none}
+  .mf-drop{position:static;display:block;height:auto;border:0;margin-bottom:6px}
+  .mf-drop::after{display:none}
+  .mf-drop span{position:static;padding:0}
+  .mf-drop span::before{content:'↓ from Salary · '}
+  .mf-top .mf-stem:last-of-type{display:none}
+  .mf-cols{margin-top:14px}
+  .mf-barkey{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .mf-panel{padding:16px 14px 18px}
+  .mf-cols{grid-template-columns:minmax(0,1fr)}
+  .mf-barkey{grid-template-columns:minmax(0,1fr)}
+  .mf-split{--cols:minmax(0,1fr) 84px 96px!important}
+  .mf-split .lrow{grid-template-columns:minmax(0,1fr) 84px 96px;row-gap:4px;padding:6px 0}
+  .mf-split .lrow>select{grid-column:1/-1}
+  .mf-split .lrow.h>span:last-child{display:none}
+  .mf-amt.big{font-size:20px}
+}
+.mf-src{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:11px;color:var(--muted)}
+.mf-src b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}

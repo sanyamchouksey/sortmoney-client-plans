@@ -6,7 +6,7 @@
   "spouse": 0,
   "freelance": 137812.5,
   "other": 0,
-  "tax": 744000,
+  "tax": 100000,
   "tds": 0,
   "work": 4833.33333333333,
   "incomeGrowth": 0,
@@ -149,7 +149,8 @@
       "current": 35000,
       "amount": 35000,
       "annual": true,
-      "account": "Yearly spends account"
+      "account": "Yearly spends account",
+      "fund": "Travel"
     },
     {
       "name": "Gadgets & upgrades",
@@ -157,7 +158,8 @@
       "current": 12500,
       "amount": 12500,
       "annual": true,
-      "account": "Yearly spends account"
+      "account": "Yearly spends account",
+      "fund": "Gadgets & home upkeep"
     },
     {
       "name": "Home upkeep",
@@ -165,7 +167,8 @@
       "current": 10000,
       "amount": 10000,
       "annual": true,
-      "account": "Yearly spends account"
+      "account": "Yearly spends account",
+      "fund": "Gadgets & home upkeep"
     },
     {
       "name": "Gifts & festivals",
@@ -173,7 +176,8 @@
       "current": 7500,
       "amount": 7500,
       "annual": true,
-      "account": "Yearly spends account"
+      "account": "Yearly spends account",
+      "fund": ""
     },
     {
       "name": "Family support",
@@ -181,7 +185,8 @@
       "current": 5000,
       "amount": 5000,
       "annual": true,
-      "account": "Yearly spends account"
+      "account": "Yearly spends account",
+      "fund": ""
     },
     {
       "name": "Insurance renewals",
@@ -189,7 +194,8 @@
       "current": 5000,
       "amount": 5000,
       "annual": true,
-      "account": "Yearly spends account"
+      "account": "Yearly spends account",
+      "fund": ""
     },
     {
       "name": "Annual fees & contingency",
@@ -197,7 +203,8 @@
       "current": 5000,
       "amount": 5000,
       "annual": true,
-      "account": "Yearly spends account"
+      "account": "Yearly spends account",
+      "fund": ""
     },
     {
       "name": "Yearly health costs",
@@ -205,7 +212,8 @@
       "current": 5000,
       "amount": 5000,
       "annual": true,
-      "account": "Yearly spends account"
+      "account": "Yearly spends account",
+      "fund": ""
     },
     {
       "name": "Clothes & shopping",
@@ -213,7 +221,8 @@
       "current": 25000,
       "amount": 25000,
       "annual": true,
-      "account": "Yearly spends account"
+      "account": "Yearly spends account",
+      "fund": "Shopping"
     }
   ],
   "records": [],

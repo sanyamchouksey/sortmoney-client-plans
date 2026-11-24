@@ -3,3 +3,9 @@
 name = "sortmoney-client-plans"
 pages_build_output_dir = "out"
 compatibility_date = "2026-11-01"
+
+# The online copy of each plan (server/plans.js), saved as it is edited on the page.
+[[d1_databases]]
+binding = "PLANS"
+database_name = "sortmoney-client-plans"
+database_id = "f34ac827-3d05-4a0b-92e1-286e1b4d955b"
