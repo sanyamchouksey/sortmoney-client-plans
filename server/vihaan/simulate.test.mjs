@@ -37,7 +37,7 @@ test('Fixed 7% fund reproduces the annuity due and has zero return risk',()=>{
 
 test('One-year history replay uses only observed net Nifty returns; fee applies once',()=>{
   const [a,b]=simulate({annual:0,initial:1,years:1,paths:64,portfolios:[nifty,{...nifty,id:'Free',annualFee:0}]}).results;
-  for(let i=0;i<4;i++){const r=b.samples[i][1]-1;assert.ok(market.history.some(row=>Math.abs(row[0]-r)<1e-9));close(b.samples[i][1]-a.samples[i][1],.0019);}
+  for(let i=0;i<b.samples.length;i++){const r=b.samples[i][1]-1;assert.ok(market.history.some(row=>Math.abs(row[0]-r)<1e-9));close(b.samples[i][1]-a.samples[i][1],.0019);}
 });
 
 test('Alternate assumptions, reserve timing, unsupported inputs',()=>{

@@ -121,7 +121,8 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:20px;ma
 @media(min-width:1550px){main{padding-left:65px;padding-right:65px}}
 @media(max-width:1180px){.cards{gap:9px}.asset-row{grid-template-columns:minmax(80px,1.25fr) minmax(35px,1fr) 64px;gap:5px}}
 @media(max-width:1100px){aside{width:195px;padding:30px 14px}.brand{width:150px}main{margin-left:195px;padding:22px 26px 50px}}
-@media(max-width:800px){.workbench{display:block}.cards{grid-template-columns:1fr}}
+@media(max-width:1280px){.workbench{display:block}}
+@media(max-width:800px){.cards{grid-template-columns:1fr}}
 @media(max-width:600px){
   aside{position:fixed;inset:auto 0 0 0;width:auto;height:auto;padding:6px;border-right:0;border-top:1px solid var(--line);flex-direction:row;z-index:10}
   .brand,.rail-note{display:none}
@@ -138,3 +139,26 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:20px;ma
   .plot svg{min-width:310px}
 }
 @media print{aside,.quiet,.action,.skip{display:none!important}main{margin:0;padding:0}.panel{box-shadow:none;break-inside:avoid}}
+
+/* Comparison tables: one line per row, group headings, the best figure green, losses pink */
+table.compare{font-size:13px}
+.compare th,.compare td{white-space:nowrap;padding:10px 12px}
+.compare thead th{font-size:12px;font-weight:600;color:var(--ink)}
+.compare tbody th{color:var(--ink)}
+.compare tr.group th{padding:18px 12px 7px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--purple);border-bottom:1px solid var(--line);background:none;white-space:normal}
+.compare tbody tr.group:first-child th{padding-top:8px}
+.compare tr:not(.group):hover>*{background:#faf7fe}
+.compare tr.sub th{padding-left:26px;color:var(--muted)}
+.compare tr.sub td{color:var(--muted);font-weight:400}
+.compare tr.key>*{font-weight:700;font-size:14px;background:#f7f2ff}
+.compare tr.key th{color:var(--ink)}
+.compare td.loss,.notes .loss{color:var(--pink-ink)}
+.compare td.best{color:var(--green-ink);font-weight:700}
+.compare .when{font-size:11px;font-weight:400;color:var(--muted);margin:0 8px}
+.compare th .when{margin-right:0}
+.notes{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:12px;line-height:1.6}
+.notes li+li{margin-top:3px}
+.notes b{color:var(--ink);font-weight:600}
+.notes b:first-child:not(.loss){color:var(--ink)}
+.notes li:first-child b:first-child{color:var(--green-ink)}
+@media(max-width:600px){.compare th,.compare td{padding:8px 7px}}

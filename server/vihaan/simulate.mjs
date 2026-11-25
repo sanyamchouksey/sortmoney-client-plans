@@ -96,14 +96,13 @@ export function simulate(input) {
     const factors=assetFactors.map(f=>p.weights.reduce((s,w,j)=>s+w*f[j],0)-fee);
     const rebalance=p.rebalance??true;
     const balances=Array.from({length:years+1},()=>new Float64Array(paths));
-    const samples=[],sampleReturns=[],cagrs=new Float64Array(paths),drawdowns=new Float64Array(paths);
+    const returns=new Float64Array(years*paths),cagrs=new Float64Array(paths),drawdowns=new Float64Array(paths);
     let annualSum=0,annualSq=0;
     for(let path=0;path<paths;path++){
       let core=initial+annual,cash=0,unit=1,peak=1,worst=0;
       // Without rebalancing, each asset is held on its own: new money goes in at the target weights, then drifts.
       const hold=rebalance?null:p.weights.map(w=>w*core);
       balances[0][path]=core;
-      if(path<4)sampleReturns.push([]);
       for(let t=0;t<years;t++){
         const before=core+cash, seq=sequences[path*years+t];
         if(rebalance) core*=factors[seq];
@@ -111,7 +110,7 @@ export function simulate(input) {
         cash*=1.07;
         const factor=(core+cash)/before;
         const ret=factor-1;
-        if(path<4)sampleReturns[path].push(ret);
+        returns[path*years+t]=ret;
         annualSum+=ret; annualSq+=ret*ret;
         unit*=factor;peak=Math.max(peak,unit);worst=Math.min(worst,unit/peak-1);
         if(t+1<years){ core+=annual; if(hold) for(let j=0;j<8;j++) hold[j]+=annual*p.weights[j]; }
@@ -120,14 +119,14 @@ export function simulate(input) {
         balances[t+1][path]=core+cash;
       }
       cagrs[path]=unit**(1/years)-1;drawdowns[path]=worst;
-      if(path<4) samples.push(balances.map(row=>row[path]));
     }
     terminal.push(balances[years].slice());
+    const kept=balances.map(row=>row.slice());   // unsorted, for the named market paths below
     const p10=[],p50=[],p90=[];
     for(const row of balances){row.sort();p10.push(quantile(row,.1));p50.push(quantile(row,.5));p90.push(quantile(row,.9));}
     const average=annualSum/(years*paths);
     const volatility=Math.sqrt(Math.max(0,annualSq/(years*paths)-average**2));
-    return {id:p.id,p10,p50,p90,samples,sampleReturns,medianCagr:quantile(cagrs.sort(),.5),volatility,
+    return {id:p.id,p10,p50,p90,kept,returns,medianCagr:quantile(cagrs.sort(),.5),volatility,
       sharpe:volatility>1e-7?(average-.07)/volatility:null,medianDrawdown:quantile(drawdowns.sort(),.5)};
   });
   // Last portfolio is the reference. Compare ending balances within each trial.
@@ -139,5 +138,15 @@ export function simulate(input) {
     }
     results[j].beatReference=wins/paths;results[j].tieReference=ties/paths;
   }
-  return {version:modelVersion,dataset:market.id,years,paths,seed,blockYears,basis,reference:last(portfolios).id,results};
+  // Three named market paths, shared by every portfolio: each trial is scored by how all the portfolios ended
+  // (mean log ending balance), and the trials at the 10th, 50th and 90th percentile of that score are shown.
+  const score=Array.from({length:paths},(_,i)=>terminal.reduce((s,t)=>s+Math.log(t[i]),0)/terminal.length);
+  const order=Array.from({length:paths},(_,i)=>i).sort((a,b)=>score[a]-score[b]);
+  const marketPaths=[['weak',.1],['typical',.5],['strong',.9]].map(([name,q])=>({name,percentile:q,trial:order[Math.round((paths-1)*q)]}));
+  for(const r of results){
+    r.samples=marketPaths.map(m=>r.kept.map(row=>row[m.trial]));
+    r.sampleReturns=marketPaths.map(m=>Array.from(r.returns.subarray(m.trial*years,(m.trial+1)*years)));
+    delete r.kept;delete r.returns;
+  }
+  return {version:modelVersion,dataset:market.id,years,paths,seed,blockYears,basis,reference:last(portfolios).id,marketPaths,results};
 }

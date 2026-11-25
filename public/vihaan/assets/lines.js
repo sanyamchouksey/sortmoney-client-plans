@@ -29,7 +29,7 @@ function drawLines(lines, ticks, title, {band, focus, historical = false} = {}) 
   for(const end of ends.slice().reverse()) {end.pos=Math.min(end.pos,next-18);next=end.pos;}
   for(const {s,orig,pos} of ends) {
     drawing+='<circle cx="'+right+'" cy="'+orig+'" r="3" fill="'+s.color+'"/><path d="M'+(right+3)+' '+orig+' L'+(right+13)+' '+pos+'" stroke="'+s.color+'" fill="none"/>'+
-      label(right+17,pos+4,s.name+' · '+money(s.values.at(-1)),'start');
+      label(right+17,pos+4,s.name+': '+money(s.values.at(-1)),'start');
   }
-  return '<div class="unit">Value · ₹ lakh</div><div class="multi-chart" tabindex="0" aria-label="Scrollable chart"><svg viewBox="0 0 794 290" role="img" aria-label="'+title+'">'+drawing+'</svg></div>';
+  return '<div class="unit">Value in ₹ lakh</div><div class="multi-chart" tabindex="0" aria-label="Scrollable chart"><svg viewBox="0 0 794 290" role="img" aria-label="'+title+'">'+drawing+'</svg></div>';
 }

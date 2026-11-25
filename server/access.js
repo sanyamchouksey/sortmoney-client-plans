@@ -43,12 +43,12 @@ function cookieOf(request, name) {
 const PRIVATE = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' };
 
 function notFound() {
-  return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found · sort.money</title><body style="font:15px/1.5 system-ui,sans-serif;color:#1b2a35;padding:60px 24px;text-align:center">Nothing here.</body>',
+  return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found | sort.money</title><body style="font:15px/1.5 system-ui,sans-serif;color:#1b2a35;padding:60px 24px;text-align:center">Nothing here.</body>',
     { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8', ...PRIVATE } });
 }
 
 function passwordPage(id, wrong) {
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Your plan · sort.money</title>
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Your plan | sort.money</title>
 <style>*{box-sizing:border-box;border-radius:0}body{margin:0;background:#fff;color:#1b2a35;font:400 15px/1.5 Montserrat,system-ui,-apple-system,'Segoe UI',sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px}
 main{width:min(400px,100%)}.mark{font-weight:600;font-size:22px;letter-spacing:-.3px;margin-bottom:36px}.mark span{color:#8629ec}h1{font-size:24px;font-weight:600;margin:0 0 8px}p{color:#6a6477;font-size:14px;margin:0 0 22px}
 label{display:block;font-size:12px;color:#6a6477;margin-bottom:7px}input{width:100%;font:inherit;padding:11px 12px;background:#f7f2ff;border:1px solid #b594ea;box-shadow:0 2px 0 #d9c5f5;color:#1b2a35}input:focus{outline:none;border-color:#8629ec;background:#fff}

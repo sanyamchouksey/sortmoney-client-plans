@@ -37,6 +37,7 @@ function refreshSimulation(){
     }finally{clearTimeout(timeout);}
   },150);
 }
+const pathNames=['Weak markets','Typical markets','Strong markets'];
 function returnBars(selected,reference,path){
   const a=selected.sampleReturns[path], b=reference.sampleReturns[path];
   const max=Math.ceil(Math.max(.05,...a,...b)*10)/10;
@@ -47,10 +48,10 @@ function returnBars(selected,reference,path){
   for(const tick of new Set([min,0,max])) body+=label(41,y(tick)+4,percent(tick,0),'end');
   [a,b].forEach((returns,j)=>returns.forEach((v,i)=>{
     const name=j?'Nifty 50':'Plan '+selected.id;
-    body+='<rect x="'+(x(i)+j*10)+'" y="'+Math.min(y(0),y(v))+'" width="9" height="'+Math.max(.5,Math.abs(y(v)-y(0)))+'" fill="'+scenarioStyles[j?'Nifty':selected.id]+'"><title>'+name+' · year '+(i+1)+' · '+percent(v)+'</title></rect>';
+    body+='<rect x="'+(x(i)+j*10)+'" y="'+Math.min(y(0),y(v))+'" width="9" height="'+Math.max(.5,Math.abs(y(v)-y(0)))+'" fill="'+scenarioStyles[j?'Nifty':selected.id]+'"><title>'+name+', year '+(i+1)+': '+percent(v)+'</title></rect>';
   }));
   for(const i of [0,4,9,14,19])body+=label(x(i)+8,139,'Year '+(i+1));
-  return '<h3>Annual investment returns · path '+(Number(path)+1)+'</h3><div class="multi-chart" tabindex="0" aria-label="Scrollable annual returns"><svg role="img" aria-label="Paired annual investment returns before contributions" viewBox="0 0 680 148">'+body+'</svg></div>'+
+  return '<h3>Year-by-year returns in '+pathNames[path].toLowerCase()+'</h3><div class="multi-chart" tabindex="0" aria-label="Scrollable annual returns"><svg role="img" aria-label="Paired annual investment returns before contributions" viewBox="0 0 680 148">'+body+'</svg></div>'+
     legend(['Plan '+selected.id,'Nifty 50'],[scenarioStyles[selected.id],scenarioStyles.Nifty]);
 }
 function drawSimulation(){
@@ -64,20 +65,22 @@ function drawSimulation(){
   if(page==='choose')curves.push(series('Fixed 7%',fixed,'#b86800','6 4'));
   curves.push(series('Contributed',Array.from({length:21},(_,i)=>Math.min(i+1,20)),'#6a6477','2 4'));
   const fields=[
-    ['Age 21 · lower 10th percentile',r=>money(r.p10.at(-1))],
-    ['Age 21 · median balance',r=>money(r.p50.at(-1))],
-    ['Age 21 · upper 90th percentile',r=>money(r.p90.at(-1))],
-    ['Median investment CAGR',r=>percent(r.medianCagr)],
-    ['Simulated annual volatility',r=>percent(r.volatility)],
-    ['Sharpe · simulated',r=>r.sharpe===null?'—':r.sharpe.toFixed(2)],
-    ['Median worst drawdown',r=>percent(r.medianDrawdown)],
-    ['Paths finishing ahead of Nifty',r=>r.id==='Nifty'?'—':percent(r.beatReference)]
+    {group:'Balance at age 21'},
+    {label:'Weak (10th percentile)',values:results.map(r=>r.p10.at(-1)),show:money,better:'high'},
+    {label:'Median',values:results.map(r=>r.p50.at(-1)),show:money,better:'high',key:true},
+    {label:'Strong (90th percentile)',values:results.map(r=>r.p90.at(-1)),show:money,better:'high'},
+    {group:'Return and risk'},
+    {label:'Median return a year',values:results.map(r=>r.medianCagr),better:'high'},
+    {label:'Volatility a year',values:results.map(r=>r.volatility),better:'low'},
+    {label:'Sharpe ratio',values:results.map(r=>r.sharpe),show:x=>x.toFixed(2),better:'high'},
+    {label:'Median deepest fall',values:results.map(r=>r.medianDrawdown),better:'high'},
+    {label:'Trials ending ahead of Nifty',values:results.map(r=>r.id==='Nifty'?null:r.beatReference),show:x=>percent(x,0),better:'high',plain:true}
   ];
   const ticks=[0,4,8,12,16,20].map(i=>[i,String(2026+i),'Age '+(i+1)]);
   simulationTarget().innerHTML=drawLines(curves,ticks,'Simulated wealth across shared market paths',{band:[selected.p10,selected.p90],focus})+
-    '<p class="note">Shading: middle 80% of '+display(current)+' balances at each age. '+(which==='median'?'Lines show median balances.':'Lines follow one shared sequence of market years.')+'</p>'+
+    '<p class="note">Shading: middle 80% of '+display(current)+' balances at each age. '+(which==='median'?'Lines show the median balance at each age.':pathNames[which]+': every line follows the same 20 market years, the trial at the '+['10th','50th','90th'][which]+' percentile when trials are ranked by how all the plans ended.')+'</p>'+
     (which==='median'?'':returnBars(selected,results.at(-1),Number(which)))+
-    table(['Across '+paths.toLocaleString('en-IN')+' paths',...results.map(r=>display(r.id))],fields.map(([title,fn])=>[title,...results.map(fn)]),'Simulated outcomes and risk')+
+    compareTable(results.map(r=>display(r.id)),results.map(r=>scenarioStyles[r.id]),fields,'Simulated outcomes and risk')+'<p class="note">Across '+paths.toLocaleString('en-IN')+' trials. Green is the best figure in each row.</p>'+
     '<p class="note">'+(basis==='history'?'Equity and gold replay 2006–2025 returns, a strong period for US shares and gold, so this is not a forecast.':'Each asset grows at its expected return, with the ups and downs of 2006–2025. '+(settings.rebalance?'The mix is reset to its weights every year.':'No rebalancing: each holding drifts and new money goes in at the target mix, so over 20 years the fastest growers (mostly the Nasdaq-100) take a larger share; simulated growth can run above the expected return, with more concentration.')+'')+' Bitcoin shocks use a 12% growth and 65% volatility assumption. Debt earns 7%. Annual paths omit intra-year swings.</p>';
 }
 document.addEventListener('change',event=>{

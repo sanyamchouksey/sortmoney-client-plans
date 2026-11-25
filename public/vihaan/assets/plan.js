@@ -60,7 +60,7 @@ function rolling(value, years, basis = settings.basis) {
   const worst = list.reduce((a, b) => b.value < a.value ? b : a), best = list.reduce((a, b) => b.value > a.value ? b : a);
   const at = q => { const k = (sorted.length - 1) * q, f = Math.floor(k); return sorted[f] + (sorted[Math.min(f + 1, sorted.length - 1)] - sorted[f]) * (k - f); };
   return {worst, best, median: at(.5), p25: at(.25), count: list.length, below: (cut) => list.filter(x => x.value < cut).length / list.length,
-    label: x => monthLabel(x.start) + ' – ' + monthLabel(x.start + n)};
+    label: x => monthLabel(x.start) + ' to ' + monthLabel(x.start + n)};
 }
 
 // Historic base of each asset: the 25th percentile of its index's rolling 10-year returns (before costs), on the
@@ -143,9 +143,11 @@ function model(weights, isBenchmark = false) {
   const active = !isBenchmark && useActive() ? dot(fractions, extras) : 0;
   const {path, value} = historyOf(fractions, historyFees(), isBenchmark);
   const five = rolling(value, 5), ten = rolling(value, 10);
-  // Gain from rebalancing, measured on the record: the 25th-percentile 10-year return with a January reset, less the
-  // same without it, on the chosen basis. Counted only when rebalancing is switched on (it can be negative).
-  const gain = !isBenchmark && settings.rebalance ? ten.p25 - rolling(historyOf(fractions, historyFees(), false, false).value, 10).p25 : 0;
+  // Gain from rebalancing, measured on the whole record (Jan 2006 to Sep 2026, about the plan's 20 years) on the chosen
+  // basis: the return with a January reset less the return with none. Counted only when rebalancing is on. For a SIP it
+  // is negative for every plan: new money already goes in at the target mix, and a reset sells what grew most.
+  // (A 10-year window flatters it: its weakest stretches, 2010 to 2020, favoured resets; over 20 years drift won.)
+  const gain = !isBenchmark && settings.rebalance ? windowReturn(value, 0, months, settings.basis) - windowReturn(historyOf(fractions, historyFees(), false, false).value, 0, months, settings.basis) : 0;
   const rate = isBenchmark ? bases().nifty.rate - DATA.benchmark.fee : dot(fractions, rates) - cost + gain;
   const wealth = Array.from({length: 21}, (_, y) => path[12 * y]).concat(path[months]);
   const annual = wealth.slice(1).map((v, i) => v / wealth[i] - 1);

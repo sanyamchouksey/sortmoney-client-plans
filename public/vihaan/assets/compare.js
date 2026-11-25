@@ -1,7 +1,7 @@
 // Workbook stress scenarios in the same asset order as DATA.assets.
 const stressScenarios = [
   [
-    "Dot-com bust · 2000–02",
+    "Dot-com bust, 2000–02",
     [
       -0.5,
       -0.55,
@@ -14,7 +14,7 @@ const stressScenarios = [
     ]
   ],
   [
-    "Global financial crisis · 2008",
+    "Global financial crisis, 2008",
     [
       -0.6,
       -0.7,
@@ -27,7 +27,7 @@ const stressScenarios = [
     ]
   ],
   [
-    "India stagflation · 2011–13",
+    "India stagflation, 2011–13",
     [
       -0.28,
       -0.35,
@@ -40,7 +40,7 @@ const stressScenarios = [
     ]
   ],
   [
-    "COVID crash · 2020",
+    "COVID crash, 2020",
     [
       -0.38,
       -0.4,
@@ -53,7 +53,7 @@ const stressScenarios = [
     ]
   ],
   [
-    "Rate shock · 2022",
+    "Rate shock, 2022",
     [
       -0.18,
       -0.22,
@@ -73,7 +73,7 @@ const comparisonColors = ['#3c67a9', '#8629ec', '#a35ad8', '#1b2a35'];
 function renderHistory() {
   const curves=comparisonModels.map((m,i)=>series(comparisonNames[i],m.wealth,comparisonColors[i],i===3?'7 4':''));
   $('track-record').innerHTML=drawLines(curves,[[0,'Jan 2006'],[5,'2010'],[10,'2015'],[15,'2020'],[21,'Sep 2026']],'Historical growth of one lakh',{historical:true})+
-    '<p class="note">Reset to the target mix each January, after fund costs. Debt earns a fixed 7%. Bitcoin is left out (its share is spread over the other assets): it had no price before 2014.</p>';
+    '<p class="note">'+(settings.rebalance?'Reset to the target mix each January':'No rebalancing: holdings drift')+', after fund costs. Debt earns a fixed 7%. Bitcoin is left out (its share is spread over the other assets): it had no price before 2014.</p>';
   const annual=comparisonModels.map(m=>m.annual);
   const observations=annual.flat();
   const min=Math.floor(Math.min(0,...observations)*4)/4;
@@ -85,45 +85,49 @@ function renderHistory() {
       label(62,top+6,percent(max,0),'end')+label(62,top+65,percent(min,0),'end');
     values.forEach((v,i)=>{
       const height=Math.abs(y(0)-y(v));
-      g+='<rect x="'+x(i)+'" y="'+Math.min(y(v),y(0))+'" height="'+Math.max(height,.6)+'" width="21" fill="'+(v<0?'#e8006f':comparisonColors[j])+'"><title>'+comparisonNames[j]+' · '+(2006+i)+' · '+percent(v)+'</title></rect>';
+      g+='<rect x="'+x(i)+'" y="'+Math.min(y(v),y(0))+'" height="'+Math.max(height,.6)+'" width="21" fill="'+(v<0?'#e8006f':comparisonColors[j])+'"><title>'+comparisonNames[j]+', '+(2006+i)+': '+percent(v)+'</title></rect>';
     });
     return g;
   });
   const ticks=Array.from({length:11},(_,i)=>label(x(i*2)+10,406,i===10?'26*':String(2006+i*2).slice(-2))).join('');
-  const rows=DATA.history.map((_,i)=>[i===20?'2026 · Jan–Sep':2006+i,...annual.map(v=>percent(v[i]))]);
+  const rows=DATA.history.map((_,i)=>[i===20?'2026 (Jan–Sep)':2006+i,...annual.map(v=>percent(v[i]))]);
   $('annual-bars').innerHTML='<div class="multi-chart" tabindex="0" aria-label="Scrollable calendar returns"><svg viewBox="0 0 790 416" role="img" aria-label="Calendar returns on a common scale for each plan and Nifty">'+groups.join('')+ticks+'</svg></div>'+
     '<p class="note">Red bars show losses. *2026 covers January–September.</p><details class="chart-data"><summary>Annual return data</summary>'+table(['Year',...comparisonNames],rows,'Annual returns')+'</details>';
 }
 function stressEstimate(mix,shocks) {
   let available=0, impact=0;
   mix.forEach((w,i)=>{if(shocks[i]!==null){available+=w;impact+=w*shocks[i];}});
-  return available?percent(impact/available):'—';
-}
-function recovery(m) {
-  const f=m.fall;
-  if(f.worst===0) return 'No recorded fall';
-  return percent(f.worst)+'<small>'+monthLabel(f.from)+' to '+monthLabel(f.low)+' · '+(f.back<0?'not yet recovered':'recovered '+monthLabel(f.back))+'</small>';
+  return available?impact/available:null;
 }
 function renderDownside() {
-  const mixes=[...planIds.map(id=>weights[id]),benchmark];
-  const stats=[
-    ['Worst calendar year', m=>percent(m.worstYear)+'<small>'+m.worstYearDate+'</small>'],
-    ['Largest fall · month-end', recovery],
-    ['Weakest 5 years / year', m=>percent(m.five.worst.value)+'<small>'+m.five.label(m.five.worst)+'</small>'],
-    ['Weakest 10 years / year', m=>percent(m.ten.worst.value)+'<small>'+m.ten.label(m.ten.worst)+'</small>'],
-    ['10-year periods under 10% / year', m=>Math.round(100*m.ten.below(.10))+'%<small>of '+m.ten.count+'</small>'],
-    ['Loss years · 2006–2025', m=>m.annual.slice(0,20).filter(v=>v<0).length+' of 20']
+  const mixes=[...planIds.map(id=>weights[id]),benchmark], M=comparisonModels, each=f=>M.map(f);
+  const ten=M[0].ten.count, five=M[0].five.count;
+  const rows=[
+    {group:'Falls'},
+    {label:'Worst calendar year',values:each(m=>m.worstYear),when:each(m=>String(m.worstYearDate)),better:'high'},
+    {label:'Deepest fall from a peak',values:each(m=>m.fall.worst),better:'high',key:true},
+    {label:'Fell from',values:each(m=>m.fall.from),show:monthLabel,plain:true},
+    {label:'Fell to',values:each(m=>m.fall.low),show:monthLabel,plain:true},
+    {label:'Back at the peak by',values:each(m=>m.fall.back<0?null:m.fall.back),show:monthLabel,plain:true},
+    {label:'Months below the peak',values:each(m=>m.fall.back<0?null:m.fall.back-m.fall.from),show:x=>x+' months',better:'low'},
+    {label:'Years with a loss, 2006 to 2025',values:each(m=>m.annual.slice(0,20).filter(v=>v<0).length),show:x=>x+' of 20',better:'low'},
+    {group:'Weakest stretches, return a year'},
+    {label:'Weakest 5 years',values:each(m=>m.five.worst.value),when:each(m=>m.five.label(m.five.worst)),better:'high'},
+    {label:'Weakest 10 years',values:each(m=>m.ten.worst.value),when:each(m=>m.ten.label(m.ten.worst)),better:'high'},
+    {label:'10-year periods below 10% a year',values:each(m=>m.ten.below(.10)),show:x=>Math.round(100*x)+'% ('+Math.round(x*ten)+' of '+ten+')',better:'low'}
   ];
-  const rollRows=[5,10].flatMap(y=>[
-    [y+' years · weakest',m=>percent(m[y===5?'five':'ten'].worst.value)],
-    [y+' years · median',m=>percent(m[y===5?'five':'ten'].median)],
-    [y+' years · best',m=>percent(m[y===5?'five':'ten'].best.value)]]);
-  $('downside').innerHTML=table(['Historical measure',...comparisonNames],stats.map(([name,fn])=>[name,...comparisonModels.map(fn)]),'Historical losses and recoveries')+
-    '<p class="note">Falls and rolling periods use month-end values, December 2005 to September 2026. Falls within a month can be deeper.</p>'+
-    '<h3>Rolling returns</h3>'+table(['Return per year',...comparisonNames],rollRows.map(([name,fn])=>[name,...comparisonModels.map(fn)]),'Rolling returns')+
-    '<p class="note">Every 5- and 10-year period starting at a month-end since December 2005: 190 and 130 periods. They overlap, so they are not independent outcomes.</p><h3>Estimated peak-to-trough moves</h3>'+
-    table(['Crisis',...comparisonNames],stressScenarios.map(([name,shocks])=>[name,...mixes.map(w=>stressEstimate(w,shocks))]),'Crisis stress estimates')+
-    '<p class="note">Workbook asset shocks applied to the current mix. Pre-2014 scenarios exclude Bitcoin and rescale the remaining weights.</p>';
+  const roll=[[5,'five',five],[10,'ten',ten]].flatMap(([y,k,n])=>[
+    {group:y+'-year periods ('+n+')'},
+    {label:'Weakest',values:each(m=>m[k].worst.value),better:'high'},
+    {label:'Median',values:each(m=>m[k].median),better:'high',key:true},
+    {label:'Best',values:each(m=>m[k].best.value),better:'high'}]);
+  const stress=[{group:'Estimated fall in each crisis'},...stressScenarios.map(([name,shocks])=>({label:name,values:mixes.map(w=>stressEstimate(w,shocks)),better:'high'}))];
+  $('downside').innerHTML=compareTable(comparisonNames,comparisonColors,rows,'Historical losses and recoveries')+
+    '<ul class="notes"><li><b>Green</b> is the best figure in each row; <b class="loss">pink</b> is a loss.</li><li>Falls and rolling periods use month-end values, December 2005 to September 2026; a fall within a month can be deeper. A date next to a measure applies to every column.</li></ul>'+
+    '<h3>Rolling returns, a year</h3>'+compareTable(comparisonNames,comparisonColors,roll,'Rolling returns')+
+    '<p class="note">Every 5- and 10-year period starting at a month-end since December 2005, as a '+basisWord()+'. They overlap, so they are not independent outcomes.</p>'+
+    '<h3>Crisis stress test</h3>'+compareTable(comparisonNames,comparisonColors,stress,'Crisis stress estimates')+
+    '<p class="note">Workbook asset shocks applied to the current mix. Crises before 2014 leave Bitcoin out and rescale the other weights.</p>';
 }
 $('highlight').value=current;
 $('highlight').addEventListener('change',()=>{current=$('highlight').value;persist();refreshSimulation();});
