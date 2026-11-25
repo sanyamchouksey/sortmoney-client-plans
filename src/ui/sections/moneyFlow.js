@@ -34,7 +34,7 @@ export function flowChart(e) {
    ${col('c-basic', '1', 'Basic spends account', 'Everyday spending through the month', t.toBasic, 'Transfer', f.basic.map(x => kid(x.name, amt(x.monthly))).join(''))}
    ${col('c-yearly', '2', 'Yearly spends account', 'The pots, for bills that come a few times a year', t.toYearly, 'Transfer', funds + kept)}
    ${col('c-invest', '↗', 'Monthly investing', 'Paid straight from Salary by SIP', t.investit, 'SIP', f.invest.map(x => kid(esc(x.name), amt(x.monthly, x.spare ? (x.monthly < 0 ? 'neg' : 'spare') : ''))).join(''))}
-   ${col('c-stay', '₹', 'Stays in Salary', 'Kept back for tax and work', t.tax + e.work + t.buffer, 'Stays', kid('Tax reserve', amt(t.tax)) + kid('Work costs', amt(e.work)) + kid('Working buffer', amt(t.buffer, t.buffer < 0 ? 'neg' : 'pos')))}
+   ${col('c-stay', '₹', 'Stays in Salary', 'Kept back for tax, work and the unexpected', t.tax + e.work + t.buffer, 'Stays', kid('Tax reserve', amt(t.tax)) + kid('Work costs', amt(e.work)) + (e.contingency ? kid('Contingency', amt(e.contingency)) : '') + kid('Working buffer', amt(t.buffer - (e.contingency || 0), t.buffer - (e.contingency || 0) < -1 ? 'neg' : 'pos')))}
   </div></div>`;
 }
 

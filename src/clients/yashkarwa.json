@@ -9,6 +9,7 @@
   "tax": 100000,
   "tds": 0,
   "work": 4833.33333333333,
+  "contingency": 5000,
   "incomeGrowth": 0,
   "inflation": 6,
   "step": 5,
