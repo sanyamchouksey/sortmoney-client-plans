@@ -5,14 +5,18 @@
    - Someone opening a plan sees a sort.money password page. The right password sets a cookie for that plan only
      (30 days, this browser), so they are not asked again on every visit. Changing the password logs everyone out.
    - A plan with no password fingerprint is not shown at all ("not found"): nothing is ever public by mistake.
-   - Only the page code and styles (no client figures) are open to everyone: /_next/static/…, /plan-app.js.
+   - Only the page code and styles (no client figures) are open to everyone: /_next/static/…, /plan-app.js,
+     and the Vihaan plan's simulation API (/vihaan/api/v1/simulations).
+   - A plan can also be plain pages in public/<client>/ (Vihaan: public/vihaan/), behind the same gate.
    - Everything else, including the home page that lists the clients, is "not found" online.
    - /<client>/data is the plan's online copy (server/plans.js): the page loads and autosaves it, with the same password. */
 
 import { PASSWORDS } from './passwords.js';
 import { planData } from './plans.js';
 
-const PUBLIC = [/^\/_next\/static\//, /^\/plan-app\.js$/, /^\/favicon\.ico$/];
+// /vihaan/api/v1/simulations runs portfolio simulations from market data only (no client figures); it stays open so a
+// copy of the Vihaan pages opened from disk can still call it (server/vihaan/api.js).
+const PUBLIC = [/^\/_next\/static\//, /^\/plan-app\.js$/, /^\/favicon\.ico$/, /^\/vihaan\/api\/v1\/simulations$/];
 const DAYS = 30;
 
 const enc = new TextEncoder();

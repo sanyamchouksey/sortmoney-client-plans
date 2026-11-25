@@ -175,8 +175,30 @@ src/
   (the password itself is never stored). To set or change one, run `node scripts/set-password.mjs <client>`
   (it asks for the password without showing it), then commit and push. A plan with no password is simply
   "not found". Changing a password signs everyone out of that plan.
-- What is public: only the page code and styles (`/_next/static/…`, `/plan-app.js`), which hold no client figures.
+- What is public: only the page code and styles (`/_next/static/…`, `/plan-app.js`), which hold no client figures,
+  and the Vihaan simulation API (`/vihaan/api/v1/simulations`, market data only).
   The home page list of clients is "not found" online.
 - **Adding a client online:** add their file (see `src/clients/index.js`), set their password with
   `node scripts/set-password.mjs <client>`, then commit and push. Their plan is at `sortmoney.co/<client>`.
 - Optional: a Cloudflare rate-limiting rule on `POST sortmoney.co/*` slows down anyone guessing passwords.
+
+## Vihaan's investment plan (plain pages, not a client JSON)
+Vihaan's plan compares three portfolios (Plans A, B and C) for a 20-year goal. It is three ordinary pages, not the
+Next.js plan screens: **sortmoney.co/vihaan** (overview), `/vihaan/customize/`, `/vihaan/appendix/`, behind the same
+password gate (`node scripts/set-password.mjs vihaan`). Each browser saves its own three mixes; nothing goes to D1.
+
+| To change… | Open |
+|---|---|
+| Asset returns, fund costs, covariance matrix, starting weights | `public/vihaan/assets/data.js` |
+| Portfolio history, risk ratios, rebalancing, glide path | `public/vihaan/assets/plan.js` |
+| Page navigation, charts, saved mixes, the allocation editor | `public/vihaan/assets/navigation.js` |
+| Styles | `public/vihaan/assets/house.css`, `report.css` |
+| The simulation engine and its market data (2006–2025 INR calendar years) | `server/vihaan/simulate.mjs`, `market.json` |
+| The simulation API (`/vihaan/api/v1/simulations`: GET describes it, POST runs it) | `server/vihaan/api.js`, routed by `functions/vihaan/api/v1/simulations.js` |
+
+- The API is public (no client figures, cross-origin allowed) so a copy of the pages opened from disk still gets
+  simulations from sortmoney.co. Inputs: 1–4 portfolios of 8 asset weights in the order large, mid, small, flexi,
+  Nasdaq-100, gold, fixed income, Bitcoin; 1–40 years; 64–1,024 paths; body at most 8 KiB. The last portfolio is the reference.
+- Checks: `node --test server/vihaan/simulate.test.mjs` (also confirms `market.json` matches `data.js`).
+- Local test: `npm run build`, then `wrangler pages dev --port 8790` and open `http://localhost:8790/vihaan/`
+  (`npm run dev` does not serve these pages at `/vihaan/` or run the API).
