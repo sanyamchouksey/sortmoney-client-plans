@@ -69,11 +69,11 @@ const stressScenarios = [
 
 const comparisonModels = [...planIds.map(id => model(weights[id])), nifty];
 const comparisonNames = ['Plan A', 'Plan B', 'Plan C', 'Nifty 50'];
-const comparisonColors = ['#296c99', '#802bd0', '#bc417f', '#b16c00'];
+const comparisonColors = ['#3c67a9', '#8629ec', '#a35ad8', '#1b2a35'];
 function renderHistory() {
   const curves=comparisonModels.map((m,i)=>series(comparisonNames[i],m.wealth,comparisonColors[i],i===3?'7 4':''));
   $('track-record').innerHTML=drawLines(curves,[[0,'Jan 2006'],[5,'2010'],[10,'2015'],[15,'2020'],[21,'Sep 2026']],'Historical growth of one lakh',{historical:true})+
-    '<p class="note">Annual reset to target weights, after fund costs. Debt and Bitcoin use fixed 7% and 12% returns.</p>';
+    '<p class="note">Reset to the target mix each January, after fund costs. Debt earns a fixed 7%. Bitcoin is left out (its share is spread over the other assets): it had no price before 2014.</p>';
   const annual=comparisonModels.map(m=>m.annual);
   const observations=annual.flat();
   const min=Math.floor(Math.min(0,...observations)*4)/4;
@@ -85,7 +85,7 @@ function renderHistory() {
       label(62,top+6,percent(max,0),'end')+label(62,top+65,percent(min,0),'end');
     values.forEach((v,i)=>{
       const height=Math.abs(y(0)-y(v));
-      g+='<rect x="'+x(i)+'" y="'+Math.min(y(v),y(0))+'" height="'+Math.max(height,.6)+'" width="21" fill="'+(v<0?'#b53b55':comparisonColors[j])+'"><title>'+comparisonNames[j]+' · '+(2006+i)+' · '+percent(v)+'</title></rect>';
+      g+='<rect x="'+x(i)+'" y="'+Math.min(y(v),y(0))+'" height="'+Math.max(height,.6)+'" width="21" fill="'+(v<0?'#e8006f':comparisonColors[j])+'"><title>'+comparisonNames[j]+' · '+(2006+i)+' · '+percent(v)+'</title></rect>';
     });
     return g;
   });
@@ -99,33 +99,29 @@ function stressEstimate(mix,shocks) {
   mix.forEach((w,i)=>{if(shocks[i]!==null){available+=w;impact+=w*shocks[i];}});
   return available?percent(impact/available):'—';
 }
-function worstFive(m) {
-  const windows=Array.from({length:16},(_,i)=>(m.wealth[i+5]/m.wealth[i])**.2-1);
-  const value=Math.min(...windows), first=2006+windows.indexOf(value);
-  return percent(value)+'<small>'+first+'–'+(first+4)+'</small>';
-}
 function recovery(m) {
-  let peak=0, trough=0, reference=0, worst=0;
-  m.wealth.forEach((v,i)=>{
-    if(v>m.wealth[peak]) peak=i;
-    const decline=v/m.wealth[peak]-1;
-    if(decline<worst){worst=decline;trough=i;reference=peak;}
-  });
-  if(worst===0) return 'No recorded decline';
-  const recovered=m.wealth.findIndex((v,i)=>i>trough && v>=m.wealth[reference]);
-  return percent(worst)+'<small>'+String(2005+trough)+' low · '+(recovered<0?'unrecovered':'recovered '+(2005+recovered))+'</small>';
+  const f=m.fall;
+  if(f.worst===0) return 'No recorded fall';
+  return percent(f.worst)+'<small>'+monthLabel(f.from)+' to '+monthLabel(f.low)+' · '+(f.back<0?'not yet recovered':'recovered '+monthLabel(f.back))+'</small>';
 }
 function renderDownside() {
   const mixes=[...planIds.map(id=>weights[id]),benchmark];
   const stats=[
     ['Worst calendar year', m=>percent(m.worstYear)+'<small>'+m.worstYearDate+'</small>'],
-    ['Largest observed drawdown', recovery],
-    ['Weakest 5-year return / year', worstFive],
-    ['Weakest 10-year return / year', m=>percent(m.worst)+'<small>'+m.start+'–'+(m.start+9)+'</small>'],
+    ['Largest fall · month-end', recovery],
+    ['Weakest 5 years / year', m=>percent(m.five.worst.value)+'<small>'+m.five.label(m.five.worst)+'</small>'],
+    ['Weakest 10 years / year', m=>percent(m.ten.worst.value)+'<small>'+m.ten.label(m.ten.worst)+'</small>'],
+    ['10-year periods under 10% / year', m=>Math.round(100*m.ten.below(.10))+'%<small>of '+m.ten.count+'</small>'],
     ['Loss years · 2006–2025', m=>m.annual.slice(0,20).filter(v=>v<0).length+' of 20']
   ];
+  const rollRows=[5,10].flatMap(y=>[
+    [y+' years · weakest',m=>percent(m[y===5?'five':'ten'].worst.value)],
+    [y+' years · median',m=>percent(m[y===5?'five':'ten'].median)],
+    [y+' years · best',m=>percent(m[y===5?'five':'ten'].best.value)]]);
   $('downside').innerHTML=table(['Historical measure',...comparisonNames],stats.map(([name,fn])=>[name,...comparisonModels.map(fn)]),'Historical losses and recoveries')+
-    '<p class="note">Drawdowns use year-end observations and September 2026. Intra-year falls can be deeper.</p><h3>Estimated peak-to-trough moves</h3>'+
+    '<p class="note">Falls and rolling periods use month-end values, December 2005 to September 2026. Falls within a month can be deeper.</p>'+
+    '<h3>Rolling returns</h3>'+table(['Return per year',...comparisonNames],rollRows.map(([name,fn])=>[name,...comparisonModels.map(fn)]),'Rolling returns')+
+    '<p class="note">Every 5- and 10-year period starting at a month-end since December 2005: 190 and 130 periods. They overlap, so they are not independent outcomes.</p><h3>Estimated peak-to-trough moves</h3>'+
     table(['Crisis',...comparisonNames],stressScenarios.map(([name,shocks])=>[name,...mixes.map(w=>stressEstimate(w,shocks))]),'Crisis stress estimates')+
     '<p class="note">Workbook asset shocks applied to the current mix. Pre-2014 scenarios exclude Bitcoin and rescale the remaining weights.</p>';
 }

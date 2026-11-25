@@ -45,7 +45,12 @@ test('Alternate assumptions, reserve timing, unsupported inputs',()=>{
   assert.notDeepEqual(simulate(input).results[0].samples,simulate({...input,basis:'planning'}).results[0].samples);
   const [p]=simulate({years:2,paths:64,annual:0,initial:1,portfolios:[{...plan,reserveTransfers:[1,0]}]}).results;
   p.samples.forEach(s=>close(s[2]/s[1],1.07));
-  for(const extra of [{paths:100000},{portfolios:[]},{blockYears:0},{basis:'x'},{portfolios:[{...plan,weights:[1]}]},{initial:0,annual:0}])assert.throws(()=>validate({...input,...extra}),RangeError);
+  const edited=simulate({...input,basis:'planning',portfolios:[{...plan,rates:market.rates.map(r=>r+.02)},nifty]}).results[0];
+  assert.ok(edited.medianCagr>simulate({...input,basis:'planning'}).results[0].medianCagr,'higher rates must raise growth');
+  const held=simulate({...input,portfolios:[{...plan,rebalance:false},nifty]}).results[0], reset=simulate(input).results[0];
+  assert.notDeepEqual(held.p50,reset.p50,'rebalancing switch must change the result');
+  const one={...nifty,rebalance:false};assert.deepEqual(simulate({...input,portfolios:[one]}).results[0].p50,simulate({...input,portfolios:[nifty]}).results[0].p50,'a one-asset mix is the same either way');
+  for(const extra of [{portfolios:[{...plan,rebalance:'yes'},nifty]},{portfolios:[{...plan,rates:[.1]},nifty]},{paths:100000},{portfolios:[]},{blockYears:0},{basis:'x'},{portfolios:[{...plan,weights:[1]}]},{initial:0,annual:0}])assert.throws(()=>validate({...input,...extra}),RangeError);
 });
 test('API discovery, validation and body limits',async()=>{
   const url='https://example.org/vihaan/api/v1/simulations';

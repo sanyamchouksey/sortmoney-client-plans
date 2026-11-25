@@ -1,6 +1,6 @@
 // Deferred before navigation.js. The page calls this only after its allocation state is ready.
 let pendingSimulation=null,simulationTimer,simulationVersion=0,simulationData=null;
-const scenarioStyles={A:'#296c99',B:'#802bd0',C:'#bc417f',Nifty:'#b16c00'};
+const scenarioStyles={A:'#3c67a9',B:'#8629ec',C:'#a35ad8',Nifty:'#1b2a35'};
 const simulationTarget=()=>document.getElementById(document.body.dataset.view==='choose'?'forecast':'growth');
 function cancelSimulation(){
   simulationVersion++;clearTimeout(simulationTimer);pendingSimulation?.abort();simulationData=null;
@@ -14,8 +14,10 @@ function refreshSimulation(){
   target.textContent='Simulating shared market paths…';
   const ids=page==='choose'?planIds:[current];
   const transfers=Array.from({length:20},(_,i)=>i===19?.10:i>=16?.15:0);
-  const portfolios=ids.map(id=>({id,weights:weights[id].map(w=>w/100),annualFee:dot(weights[id].map(w=>w/100),fees),reserveTransfers:transfers}));
-  portfolios.push({id:'Nifty',weights:benchmark.map(w=>w/100),annualFee:.0019,reserveTransfers:$('sim-match').checked?transfers:new Array(20).fill(0)});
+  // Planning rates go with each portfolio: the plans use the edited expected returns (no cost on active classes,
+  // whose extra is already after costs); Nifty uses the Nifty 50 base and its index-fund cost.
+  const portfolios=ids.map(id=>({id,weights:weights[id].map(w=>w/100),annualFee:dot(weights[id].map(w=>w/100),costs()),rates:currentRates(),rebalance:settings.rebalance,reserveTransfers:transfers}));
+  portfolios.push({id:'Nifty',weights:benchmark.map(w=>w/100),annualFee:DATA.benchmark.fee,rates:benchmarkRates(),reserveTransfers:$('sim-match').checked?transfers:new Array(20).fill(0)});
   const basis=$('sim-basis').value;
   simulationTimer=setTimeout(async ()=>{
     const controller=new AbortController();pendingSimulation=controller;
@@ -59,8 +61,8 @@ function drawSimulation(){
   const idx=results.findIndex(r=>r.id===current);
   const focus=curves[idx],selected=results[idx];
   const fixed=projection(benchmark,.07,false).values;
-  if(page==='choose')curves.push(series('Fixed 7%',fixed,'#27848c','6 4'));
-  curves.push(series('Contributed',Array.from({length:21},(_,i)=>Math.min(i+1,20)),'#767281','2 4'));
+  if(page==='choose')curves.push(series('Fixed 7%',fixed,'#b86800','6 4'));
+  curves.push(series('Contributed',Array.from({length:21},(_,i)=>Math.min(i+1,20)),'#6a6477','2 4'));
   const fields=[
     ['Age 21 · lower 10th percentile',r=>money(r.p10.at(-1))],
     ['Age 21 · median balance',r=>money(r.p50.at(-1))],
@@ -76,7 +78,7 @@ function drawSimulation(){
     '<p class="note">Shading: middle 80% of '+display(current)+' balances at each age. '+(which==='median'?'Lines show median balances.':'Lines follow one shared sequence of market years.')+'</p>'+
     (which==='median'?'':returnBars(selected,results.at(-1),Number(which)))+
     table(['Across '+paths.toLocaleString('en-IN')+' paths',...results.map(r=>display(r.id))],fields.map(([title,fn])=>[title,...results.map(fn)]),'Simulated outcomes and risk')+
-    '<p class="note">'+(basis==='history'?'Equity and gold replay 2006–2025 returns.':'Equity and gold use planning growth rates with historical shocks.')+' Bitcoin shocks use a 12% growth and 65% volatility assumption. Debt earns 7%. Annual paths omit intra-year swings.</p>';
+    '<p class="note">'+(basis==='history'?'Equity and gold replay 2006–2025 returns, a strong period for US shares and gold, so this is not a forecast.':'Each asset grows at its expected return, with the ups and downs of 2006–2025. '+(settings.rebalance?'The mix is reset to its weights every year.':'No rebalancing: each holding drifts and new money goes in at the target mix, so over 20 years the fastest growers (mostly the Nasdaq-100) take a larger share; simulated growth can run above the expected return, with more concentration.')+'')+' Bitcoin shocks use a 12% growth and 65% volatility assumption. Debt earns 7%. Annual paths omit intra-year swings.</p>';
 }
 document.addEventListener('change',event=>{
   if(['sim-basis','sim-match'].includes(event.target.id))refreshSimulation();

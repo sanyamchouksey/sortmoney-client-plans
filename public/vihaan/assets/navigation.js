@@ -18,10 +18,10 @@ for (const id of planIds) {
   weights[id] = (valid(linkMix) ? linkMix : valid(saved[id]) ? saved[id] : DATA.plans[id].weights).slice();
 }
 let current = [query.get('plan'), saved.selected, 'B'].find(id => planIds.includes(id));
-const nifty = model(benchmark, true);
+let nifty = model(benchmark, true);
 const changed = id => weights[id].some((w, i) => w !== DATA.plans[id].weights[i]);
 const fmt = n => Number(n.toFixed(1)).toString();
-const percent = (n, digits = 1) => (100 * n).toFixed(digits) + '%';
+const percent = (n, digits = 1) => { const t = (100 * n).toFixed(digits); return (Number(t) === 0 ? (0).toFixed(digits) : t.replace('-', '−')) + '%'; };
 const money = n => n >= 100 ? '₹' + (n / 100).toFixed(2) + ' cr' : '₹' + n.toFixed(1) + ' L';
 const rupees = n => '₹' + Math.round(n).toLocaleString('en-IN');
 const swatch = color => '<i class="swatch" style="--sw:' + color + '"></i>';
@@ -51,12 +51,16 @@ function table(headings, rows, label) {
 function bar(w) {
   return '<div class="bar" aria-hidden="true">' + w.map((n,i) => '<i style="width:'+n+'%;background:'+assets[i].color+'"></i>').join('') + '</div>';
 }
+const basisWord = () => settings.basis === 'sip' ? 'SIP' : 'lump sum';
 function metrics(results, names) {
+  const parts = m => m.isBenchmark ? 'Nifty 50 index fund, after ' + percent(DATA.benchmark.fee, 2) + ' cost'
+    : [useActive() ? (m.active > 0.0005 ? percent(m.active) + ' from active funds' : '') : 'index funds, after their costs', settings.rebalance ? (m.gain >= 0 ? '+' : '') + percent(m.gain) + ' from rebalancing' : ''].filter(Boolean).join(' · ');
   const rows = [
-    ['Planning assumption / year', m => percent(m.rate)],
-    
-    ['Historical return / year', m => percent(m.historic)],
-    ['Weakest 10-year return', m => percent(m.worst) + '<small>' + m.start + '–' + (m.start + 9) + ' · annualized</small>'],
+    ['Expected return / year', m => percent(m.rate) + '<small>' + parts(m) + '</small>'],
+    ['Historic 10 years · 25th percentile', m => percent(m.ten.p25) + '<small>' + basisWord() + ' · 3 in 4 periods did better</small>'],
+    ['Historic 10 years · median', m => percent(m.ten.median) + '<small>of ' + m.ten.count + ' rolling periods</small>'],
+    ['Weakest 10 years / year', m => percent(m.ten.worst.value) + '<small>' + m.ten.label(m.ten.worst) + '</small>'],
+    ['Weakest 5 years / year', m => percent(m.five.worst.value) + '<small>' + m.five.label(m.five.worst) + '</small>'],
     ['Worst calendar year', m => percent(m.worstYear) + '<small>' + m.worstYearDate + '</small>'],
     ['Historical volatility / year', m => percent(m.realizedVol)],
     ['Sharpe · historical', m => m.historicalSharpe?.toFixed(2) ?? '—'],
@@ -64,8 +68,29 @@ function metrics(results, names) {
     ['Annual fund cost', m => percent(m.fee,2)]
   ];
   return table(['Measure', ...names], rows.map(([label, calc]) => [label, ...results.map(calc)]), 'Returns and risk ratios') +
-    '<p class="note">Debt and Bitcoin history use fixed return assumptions. Historical downside can be understated.</p>';
+    '<p class="note">Expected return: each asset’s historic base (the 25th percentile of its index’s rolling 10-year ' + basisWord() + ' returns) ' +
+    (useActive() ? 'plus the extra return of the top 5 active funds' : 'less the index fund’s cost') + (settings.rebalance ? ', plus the gain from yearly rebalancing measured on the same record' : ', with no rebalancing') + '. ' +
+    'Historic rows use index data after fund costs, every 10-year period starting at a month-end from December 2005, ' + (settings.rebalance ? 'reset to the target mix each January' : 'with no rebalancing') + '. Bitcoin is left out of the history; debt earns a fixed 7%.</p>';
 }
+
+// The three switches, shown under the page title on every page. A change is saved and the page redrawn.
+function switches() {
+  const opt = (v, label, cur) => '<option value="' + v + '"' + (String(cur) === v ? ' selected' : '') + '>' + label + '</option>';
+  const bar = document.createElement('div');
+  bar.className = 'switches';
+  bar.innerHTML =
+    '<label>Returns measured as<select data-setting="basis">' + opt('sip', 'SIP · monthly instalments', settings.basis) + opt('lump', 'Lump sum · one-time', settings.basis) + '</select></label>' +
+    '<label>Equity funds<select data-setting="funds">' + opt('active', 'Top 5 active funds', settings.funds) + opt('index', 'Index funds (benchmark)', settings.funds) + '</select></label>' +
+    '<label>Rebalancing<select data-setting="rebalance">' + opt('false', 'Off · holdings drift', settings.rebalance) + opt('true', 'Yearly · reset each January', settings.rebalance) + '</select></label>';
+  document.querySelector('main header').after(bar);
+  bar.addEventListener('change', e => {
+    const key = e.target.dataset.setting;
+    settings[key] = key === 'rebalance' ? e.target.value === 'true' : e.target.value;
+    saveSettings();
+    location.reload();
+  });
+}
+switches();
 
 function choose() {
   const results = planIds.map(id => model(weights[id]));
@@ -73,7 +98,7 @@ function choose() {
     const m = results[index], w = weights[id];
     return '<article class="plan-card p'+id+'"><div class="card-top"><b>Plan '+id+'</b><span>'+ (changed(id) ? 'Customized' : 'Starting mix') +'</span></div>'+
       '<h2>'+DATA.plans[id].name+'</h2><p>'+(changed(id) ? 'Edited allocation' : desc[index])+'</p>'+bar(w)+
-      '<dl><div><dt>Equity share</dt><dd>'+fmt(sum(w.slice(0,5)))+'%</dd></div><div><dt>Historical return</dt><dd>'+percent(m.historic)+'</dd></div></dl>'+
+      '<dl><div><dt>Equity share</dt><dd>'+fmt(sum(w.slice(0,5)))+'%</dd></div><div><dt>Expected return</dt><dd>'+percent(m.rate)+'</dd></div><div><dt>Historic 10 years · 25th pct</dt><dd>'+percent(m.ten.p25)+'</dd></div></dl>'+
       '<a class="action" data-page="customize" data-plan="'+id+'" href="'+address('customize',id)+'">Customize Plan '+id+' <span aria-hidden="true">→</span></a></article>';
   }).join('');
   $('matrix').innerHTML = table(['Asset class', ...planIds.map(k=>'Plan '+k)],assets.map((a,i)=>[swatch(a.color)+a.name,...planIds.map(k=>fmt(weights[k][i])+'%')]).concat([['Total','100%','100%','100%']]),'Allocation by plan');
@@ -135,7 +160,7 @@ function lineChart(a,b,historical) {
   }
   const ticks=historical?[[0,'Jan 06'],[5,'2010'],[10,'2015'],[15,'2020'],[21,'Sep 26']]:[[0,'Age 1'],[5,'6'],[10,'11'],[15,'16'],[20,'21']];
   for(const [i,txt] of ticks) g+=label(xPlot(time(i)),192,txt);
-  const colors=['#8629ec','#977024'];
+  const colors=['#8629ec','#1b2a35'];
   [b,a].forEach((values,j)=>{
     g+='<polyline points="'+values.map((v,i)=>xPlot(time(i))+','+y(v)).join(' ')+'" stroke="'+colors[1-j]+'" stroke-width="3" fill="none" '+(!j?'stroke-dasharray="6 4"':'')+'/>';
   });
@@ -207,8 +232,38 @@ function appendix() {
     });
   });
   $('funds').innerHTML=table(['Holding','Asset class','Weight','Per year'],fundRows,'Holdings for selected plan');
-  $('inputs').innerHTML=table(['Asset class','Model return','Annual cost'],assets.map((a,i)=>[swatch(a.color)+a.name,percent(a.rate),percent(fees[i],2)]),'Model assumptions')+
-    '<p class="note">Source: Vihaan workbook, September 2026. Equity and gold use historical median rolling 10-year rates. Fixed income and Bitcoin use assumed annual returns of 7% and 12% in both the model and backtest. Costs use equal weights within each asset class. Nifty uses Nifty 50 TRI less 0.19% annually.</p>';
+  renderExpected();
+}
+// Appendix: how each expected return is built, with the active-fund extra editable (saved in this browser).
+function renderExpected() {
+  const pc = n => (100 * n).toFixed(2), B = bases(), active = useActive();
+  const rows = assets.map((a, i) => {
+    const b = B.assets[i];
+    const source = a.base.assumption !== undefined ? a.base.note : a.base.index + ' · ' + b.periods + ' periods · median ' + percent(b.median);
+    const extra = !a.active ? '<span class="empty">—</span>' : active
+      ? '<div class="number"><input data-extra="' + i + '" inputmode="decimal" aria-label="' + a.name + ' extra return from active funds, percent a year" value="' + pc(extras[i]) + '"><span>%</span></div>'
+      : '<span class="empty">' + a.indexFund.name + '</span>';
+    const cost = a.active ? (active ? 'in the extra' : percent(a.indexFund.fee, 2)) : percent(fees[i], 2);
+    return [swatch(a.color) + a.name + '<small>' + source + '</small>', percent(b.rate, 2), extra, cost, percent(currentRates()[i] - costs()[i], 2)];
+  });
+  rows.push(['Nifty 50 (comparison)<small>' + DATA.benchmark.index + ' · ' + B.nifty.periods + ' periods · median ' + percent(B.nifty.median) + '</small>', percent(B.nifty.rate, 2), '<span class="empty">—</span>', percent(DATA.benchmark.fee, 2), percent(B.nifty.rate - DATA.benchmark.fee, 2)]);
+  const evidence = assets.filter(a => a.active).map(a => '<tr><th scope="row">' + a.active.category + '</th><td>+' + pc(a.active.extra) + '%</td><td>' + (a.active.medianAll >= 0 ? '+' : '−') + Math.abs(100 * a.active.medianAll).toFixed(2) + '%</td><td>' + a.active.beat + ' of ' + a.active.n + '</td><td style="text-align:left">' + a.active.benchmark + '</td><td style="text-align:left">' + a.indexFund.name + ' · ' + percent(a.indexFund.fee, 2) + '<small>' + a.indexFund.source + '</small></td></tr>').join('');
+  const any = assets[0].active;
+  $('expected').innerHTML = table(['Asset class', 'Historic base · ' + basisWord(), active ? 'Extra from active funds' : 'Fund used', 'Fund cost', 'Expected / year'], rows, 'Expected returns by asset class') +
+    '<div class="editfoot"><span>' + (active ? 'Edit an extra return to see every page with it. Saved in this browser.' : 'Index funds: the switch under the page title brings back the active-fund extras.') + '</span>' + (active ? '<button type="button" class="quiet" id="extras-reset">Use the scorecard figures</button>' : '') + '</div>' +
+    '<h3>Where each part comes from</h3>' +
+    '<p class="note"><b>Historic base</b>: the 25th percentile of the index’s rolling 10-year returns, before costs: three in four 10-year periods did better. ' +
+    (settings.basis === 'sip' ? 'Measured as a SIP: one instalment at the start of each of the 120 months, valued at the end; the return is the yearly rate (XIRR) that grows those instalments to that value.' : 'Measured as a lump sum: one investment at the start, valued after 10 years.') +
+    ' Every index uses the same window, December 2005 to September 2026 (130 periods): official NSE total-return data for the Indian indices; Nasdaq-100 with dividends and gold, both in rupees at the US Federal Reserve’s rate. That window was strong for US shares, so the Nasdaq-100 base is high. Fixed income and Bitcoin are assumptions.</p>' +
+    '<p class="note"><b>Extra from active funds</b>: how much the top 5 funds by score beat their benchmark each year over the 10-year period ' + any.from.slice(0, 4) + '–' + any.to.slice(0, 4) + ', on Direct-plan NAVs, so after fund costs (sort.money fund scorecard, NAV data to ' + new Date(any.asOf).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}) + '). The top 5 are picked with today’s knowledge; the median of all ranked funds in each category is shown as a cautious alternative. With index funds, the extra is dropped and the index fund’s cost is taken off.</p>' +
+    table(['Category', 'Top 5 vs benchmark', 'Median fund', 'Top 5 that beat it', 'Benchmark', 'Index fund used instead'], [], 'Active fund evidence').replace('<tbody></tbody>', '<tbody>' + evidence + '</tbody>') +
+    '<p class="note"><b>Expected / year</b> is per asset. ' + (settings.rebalance ? 'With yearly rebalancing, the plan pages add the gain measured on the record: the plan’s 25th-percentile 10-year return with a January reset, less the same without it.' : 'Rebalancing is off, so nothing is added for it.') + '</p>';
+  $('expected').querySelectorAll('[data-extra]').forEach(input => input.addEventListener('change', () => {
+    const v = Number(String(input.value).replace('%', '').trim()) / 100, i = Number(input.dataset.extra);
+    if (!Number.isFinite(v) || v < -0.05 || v > 0.1) { input.value = pc(extras[i]); $('status-extra')?.remove(); input.closest('.number').insertAdjacentHTML('afterend', '<small id="status-extra" class="empty">Enter −5 to 10.</small>'); return; }
+    extras[i] = Math.round(v * 10000) / 10000; saveExtras(); renderExpected();
+  }));
+  $('extras-reset')?.addEventListener('click', () => { extras = defaultExtras.slice(); saveExtras(); renderExpected(); });
 }
 if (page==='choose') choose();
 else {

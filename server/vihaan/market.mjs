@@ -1,6 +1,6 @@
 // Market data for the simulation engine (2006–2025 INR calendar years). A JS module rather than JSON: Cloudflare's build cannot read JSON import attributes.
 export default {
-  "id": "vihaan-inr-2006-2025-v1",
+  "id": "vihaan-inr-2006-2025-v3",
   "assets": [
     "large",
     "mid",
@@ -12,16 +12,8 @@ export default {
     "bitcoin"
   ],
   "firstYear": 2006,
-  "rates": [
-    0.1420369399,
-    0.1764223057,
-    0.1476040401,
-    0.1565896542,
-    0.1647283545,
-    0.09645679333,
-    0.07,
-    0.12
-  ],
+  // Fallback planning rates when a request sends none (the Vihaan pages always send their own, from the switches).
+  "rates": [0.1198, 0.1451, 0.1492, 0.1231, 0.1356, 0.0803, 0.07, 0.12],
   "history": [
     [
       0.419,

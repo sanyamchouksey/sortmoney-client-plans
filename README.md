@@ -190,6 +190,7 @@ password gate (`node scripts/set-password.mjs vihaan`). Each browser saves its o
 | To change… | Open |
 |---|---|
 | Asset returns, fund costs, covariance matrix, starting weights | `public/vihaan/assets/data.js` |
+| Expected returns: historic base (25th percentile of rolling 10-year returns) and the active-fund extra | recompute with `scripts/vihaan/base-returns.py` and `scripts/vihaan/top5.mjs`, then update `assets[i].base` / `assets[i].active` in `data.js` and `rates` in `server/vihaan/market.mjs`. Clients can edit the extra in the appendix (saved in their browser). |
 | Portfolio history, risk ratios, rebalancing, glide path | `public/vihaan/assets/plan.js` |
 | Page navigation, charts, saved mixes, the allocation editor | `public/vihaan/assets/navigation.js` |
 | Styles | `public/vihaan/assets/house.css`, `report.css` |

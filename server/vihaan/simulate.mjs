@@ -53,6 +53,8 @@ export function validate(input) {
     ids.add(p.id);
     require(Array.isArray(p.weights)&&p.weights.length===8&&p.weights.every(x=>range(x,0,1))&&Math.abs(p.weights.reduce((s,x)=>s+x,0)-1)<1e-8,'Eight nonnegative fractional weights must sum to 1.');
     require(range(p.annualFee??0,0,.1),'annualFee must be 0–0.10.');
+    require(p.rebalance===undefined||typeof p.rebalance==='boolean','rebalance must be true or false.');
+    require(p.rates===undefined||(Array.isArray(p.rates)&&p.rates.length===8&&p.rates.every(v=>range(v,-.2,.5))),'rates must be eight yearly growth rates from -0.20 to 0.50.');
     require(p.reserveTransfers===undefined||(Array.isArray(p.reserveTransfers)&&p.reserveTransfers.length===years&&p.reserveTransfers.every(v=>range(v,0,1))),'reserveTransfers must have one fraction per year.');
   }
   return {years,paths,seed,blockYears,basis,initial,annual,portfolios};
@@ -80,34 +82,41 @@ export function simulate(input) {
   const results=portfolios.map(p=>{
     const fee=p.annualFee??0;
     const reserve=p.reserveTransfers??new Array(years).fill(0);
-    // Precompute every joint annual shock, shared across every subsequent trajectory.
-    const factors=market.history.flatMap(row=>{
-      let gross=0;
-      for(let j=0;j<6;j++){
-        const drift=basis==='planning'?Math.log1p(market.rates[j])-histLogMeans[j]:0;
-        gross+=p.weights[j]*(1+row[j])*Math.exp(drift);
-      }
-      gross+=p.weights[6]*1.07;
-      return btc.map(factor=>gross+p.weights[7]*factor-fee);
-    });
+    // Precompute every joint annual shock, shared across every subsequent trajectory: one growth factor per asset.
+    // Planning: each asset's yearly returns are shifted to grow at its rate (the portfolio's own rates if given).
+    const rates=basis==='planning'?(p.rates??market.rates):null;
+    const btcScale=rates?(1+rates[7])/1.12:1;
+    const assetFactors=market.history.flatMap(row=>btc.map(factor=>{
+      const f=new Float64Array(8);
+      for(let j=0;j<6;j++) f[j]=(1+row[j])*Math.exp(rates?Math.log1p(rates[j])-histLogMeans[j]:0);
+      f[6]=rates?1+rates[6]:1.07; f[7]=factor*btcScale;
+      return f;
+    }));
+    // Rebalanced (the default): the mix is back at its weights every year, so one factor per year covers it.
+    const factors=assetFactors.map(f=>p.weights.reduce((s,w,j)=>s+w*f[j],0)-fee);
+    const rebalance=p.rebalance??true;
     const balances=Array.from({length:years+1},()=>new Float64Array(paths));
     const samples=[],sampleReturns=[],cagrs=new Float64Array(paths),drawdowns=new Float64Array(paths);
     let annualSum=0,annualSq=0;
     for(let path=0;path<paths;path++){
       let core=initial+annual,cash=0,unit=1,peak=1,worst=0;
+      // Without rebalancing, each asset is held on its own: new money goes in at the target weights, then drifts.
+      const hold=rebalance?null:p.weights.map(w=>w*core);
       balances[0][path]=core;
       if(path<4)sampleReturns.push([]);
       for(let t=0;t<years;t++){
-        const before=core+cash;
-        core*=factors[sequences[path*years+t]];
+        const before=core+cash, seq=sequences[path*years+t];
+        if(rebalance) core*=factors[seq];
+        else { const f=assetFactors[seq]; let total=0; for(let j=0;j<8;j++){hold[j]*=f[j]-fee; total+=hold[j];} core=total; }
         cash*=1.07;
         const factor=(core+cash)/before;
         const ret=factor-1;
         if(path<4)sampleReturns[path].push(ret);
         annualSum+=ret; annualSq+=ret*ret;
         unit*=factor;peak=Math.max(peak,unit);worst=Math.min(worst,unit/peak-1);
-        if(t+1<years) core+=annual;
+        if(t+1<years){ core+=annual; if(hold) for(let j=0;j<8;j++) hold[j]+=annual*p.weights[j]; }
         const transfer=core*reserve[t];core-=transfer;cash+=transfer;
+        if(hold&&transfer) for(let j=0;j<8;j++) hold[j]*=1-reserve[t];
         balances[t+1][path]=core+cash;
       }
       cagrs[path]=unit**(1/years)-1;drawdowns[path]=worst;
