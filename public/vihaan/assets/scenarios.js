@@ -66,9 +66,9 @@ function drawSimulation(){
   curves.push(series('Contributed',Array.from({length:21},(_,i)=>Math.min(i+1,20)),'#6a6477','2 4'));
   const fields=[
     {group:'Balance at age 21'},
-    {label:'Weak (10th percentile)',values:results.map(r=>r.p10.at(-1)),show:money,better:'high'},
+    {label:'Weak (25th percentile)',values:results.map(r=>r.p25.at(-1)),show:money,better:'high'},
     {label:'Median',values:results.map(r=>r.p50.at(-1)),show:money,better:'high',key:true},
-    {label:'Strong (90th percentile)',values:results.map(r=>r.p90.at(-1)),show:money,better:'high'},
+    {label:'Strong (75th percentile)',values:results.map(r=>r.p75.at(-1)),show:money,better:'high'},
     {group:'Return and risk'},
     {label:'Median return a year',values:results.map(r=>r.medianCagr),better:'high'},
     {label:'Volatility a year',values:results.map(r=>r.volatility),better:'low'},
@@ -78,7 +78,7 @@ function drawSimulation(){
   ];
   const ticks=[0,4,8,12,16,20].map(i=>[i,String(2026+i),'Age '+(i+1)]);
   simulationTarget().innerHTML=drawLines(curves,ticks,'Simulated wealth across shared market paths',{band:[selected.p10,selected.p90],focus})+
-    '<p class="note">Shading: middle 80% of '+display(current)+' balances at each age. '+(which==='median'?'Lines show the median balance at each age.':pathNames[which]+': every line follows the same 20 market years, the trial at the '+['10th','50th','90th'][which]+' percentile when trials are ranked by how all the plans ended.')+'</p>'+
+    '<p class="note">Shading: middle 80% of '+display(current)+' balances at each age. '+(which==='median'?'Lines show the median balance at each age.':pathNames[which]+': every line follows the same 20 market years, the trial at the '+['25th','50th','75th'][which]+' percentile when trials are ranked by how all the plans ended.')+'</p>'+
     (which==='median'?'':returnBars(selected,results.at(-1),Number(which)))+
     compareTable(results.map(r=>display(r.id)),results.map(r=>scenarioStyles[r.id]),fields,'Simulated outcomes and risk')+'<p class="note">Across '+paths.toLocaleString('en-IN')+' trials. Green is the best figure in each row.</p>'+
     '<p class="note">'+(basis==='history'?'Equity and gold replay 2006–2025 returns, a strong period for US shares and gold, so this is not a forecast.':'Each asset grows at its expected return, with the ups and downs of 2006–2025. '+(settings.rebalance?'The mix is reset to its weights every year.':'No rebalancing: each holding drifts and new money goes in at the target mix, so over 20 years the fastest growers (mostly the Nasdaq-100) take a larger share; simulated growth can run above the expected return, with more concentration.')+'')+' Bitcoin shocks use a 12% growth and 65% volatility assumption. Debt earns 7%. Annual paths omit intra-year swings.</p>';

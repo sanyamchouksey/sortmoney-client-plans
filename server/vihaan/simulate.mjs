@@ -122,11 +122,11 @@ export function simulate(input) {
     }
     terminal.push(balances[years].slice());
     const kept=balances.map(row=>row.slice());   // unsorted, for the named market paths below
-    const p10=[],p50=[],p90=[];
-    for(const row of balances){row.sort();p10.push(quantile(row,.1));p50.push(quantile(row,.5));p90.push(quantile(row,.9));}
+    const p10=[],p25=[],p50=[],p75=[],p90=[];
+    for(const row of balances){row.sort();p10.push(quantile(row,.1));p25.push(quantile(row,.25));p50.push(quantile(row,.5));p75.push(quantile(row,.75));p90.push(quantile(row,.9));}
     const average=annualSum/(years*paths);
     const volatility=Math.sqrt(Math.max(0,annualSq/(years*paths)-average**2));
-    return {id:p.id,p10,p50,p90,kept,returns,medianCagr:quantile(cagrs.sort(),.5),volatility,
+    return {id:p.id,p10,p25,p50,p75,p90,kept,returns,medianCagr:quantile(cagrs.sort(),.5),volatility,
       sharpe:volatility>1e-7?(average-.07)/volatility:null,medianDrawdown:quantile(drawdowns.sort(),.5)};
   });
   // Last portfolio is the reference. Compare ending balances within each trial.
@@ -139,10 +139,10 @@ export function simulate(input) {
     results[j].beatReference=wins/paths;results[j].tieReference=ties/paths;
   }
   // Three named market paths, shared by every portfolio: each trial is scored by how all the portfolios ended
-  // (mean log ending balance), and the trials at the 10th, 50th and 90th percentile of that score are shown.
+  // (mean log ending balance), and the trials at the 25th, 50th and 75th percentile of that score are shown.
   const score=Array.from({length:paths},(_,i)=>terminal.reduce((s,t)=>s+Math.log(t[i]),0)/terminal.length);
   const order=Array.from({length:paths},(_,i)=>i).sort((a,b)=>score[a]-score[b]);
-  const marketPaths=[['weak',.1],['typical',.5],['strong',.9]].map(([name,q])=>({name,percentile:q,trial:order[Math.round((paths-1)*q)]}));
+  const marketPaths=[['weak',.25],['typical',.5],['strong',.75]].map(([name,q])=>({name,percentile:q,trial:order[Math.round((paths-1)*q)]}));
   for(const r of results){
     r.samples=marketPaths.map(m=>r.kept.map(row=>row[m.trial]));
     r.sampleReturns=marketPaths.map(m=>Array.from(r.returns.subarray(m.trial*years,(m.trial+1)*years)));
