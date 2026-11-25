@@ -1,5 +1,5 @@
 // All returns and fees are fractions. Cash amounts keep the caller's unit.
-import market from './market.json' with {type:'json'};
+import market from './market.mjs';
 
 export const modelVersion = 'paired-blocks-v1';
 export const assetIds = market.assets;

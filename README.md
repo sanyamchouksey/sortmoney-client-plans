@@ -193,12 +193,12 @@ password gate (`node scripts/set-password.mjs vihaan`). Each browser saves its o
 | Portfolio history, risk ratios, rebalancing, glide path | `public/vihaan/assets/plan.js` |
 | Page navigation, charts, saved mixes, the allocation editor | `public/vihaan/assets/navigation.js` |
 | Styles | `public/vihaan/assets/house.css`, `report.css` |
-| The simulation engine and its market data (2006–2025 INR calendar years) | `server/vihaan/simulate.mjs`, `market.json` |
+| The simulation engine and its market data (2006–2025 INR calendar years) | `server/vihaan/simulate.mjs`, `market.mjs` |
 | The simulation API (`/vihaan/api/v1/simulations`: GET describes it, POST runs it) | `server/vihaan/api.js`, routed by `functions/vihaan/api/v1/simulations.js` |
 
 - The API is public (no client figures, cross-origin allowed) so a copy of the pages opened from disk still gets
   simulations from sortmoney.co. Inputs: 1–4 portfolios of 8 asset weights in the order large, mid, small, flexi,
   Nasdaq-100, gold, fixed income, Bitcoin; 1–40 years; 64–1,024 paths; body at most 8 KiB. The last portfolio is the reference.
-- Checks: `node --test server/vihaan/simulate.test.mjs` (also confirms `market.json` matches `data.js`).
+- Checks: `node --test server/vihaan/simulate.test.mjs` (also confirms `market.mjs` matches `data.js`).
 - Local test: `npm run build`, then `wrangler pages dev --port 8790` and open `http://localhost:8790/vihaan/`
   (`npm run dev` does not serve these pages at `/vihaan/` or run the API).

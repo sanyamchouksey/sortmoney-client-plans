@@ -1,4 +1,5 @@
-{
+// Market data for the simulation engine (2006–2025 INR calendar years). A JS module rather than JSON: Cloudflare's build cannot read JSON import attributes.
+export default {
   "id": "vihaan-inr-2006-2025-v1",
   "assets": [
     "large",
@@ -224,3 +225,4 @@
     ]
   ]
 }
+;

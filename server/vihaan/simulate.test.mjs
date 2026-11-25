@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import {simulate,validate} from './simulate.mjs';
 import {simulationsApi as worker} from './api.js';
-import market from './market.json' with {type:'json'};
+import market from './market.mjs';
 
 const plan={id:'B',weights:[0,.2,.1,.25,.25,.1,.05,.05],annualFee:.004352625};
 const nifty={id:'Nifty',weights:[1,0,0,0,0,0,0,0],annualFee:.0019};
