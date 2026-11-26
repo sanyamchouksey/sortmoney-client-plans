@@ -1,0 +1,51 @@
+/* ---- Dashboard → At a glance (src/ui/sections/highlights.js), and stronger emphasis across the dashboard ----
+   Key numbers take their account's colour; "needs attention" is pink or amber, "going well" green. */
+.dsec[data-fold=ds-high]{border-color:var(--purple);box-shadow:0 3px 0 #d9c5f5}
+.dsec[data-fold=ds-high]>summary{background:#faf6ff}
+.hl-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.hl-tile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:12px 14px 13px;background:var(--bg,#fff);border:1px solid var(--line);border-top:4px solid var(--cc,var(--ink));min-width:0}
+.hl-tile:hover{filter:brightness(.98)}.hl-tile:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+.hl-tile span{font-size:12px;color:var(--muted)}
+.hl-tile b{font-size:26px;font-weight:600;letter-spacing:-.5px;color:var(--tc,var(--ink));font-variant-numeric:tabular-nums;line-height:1.2}
+.hl-tile small{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hl-tile.c-salary{--bg:var(--bg-salary)}.hl-tile.c-basic{--bg:var(--bg-basic)}.hl-tile.c-invest{--bg:var(--bg-invest)}
+.hl-tile.c-net{--cc:var(--ink);--tc:var(--ink);--bg:#fff}
+.hl-lists{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:14px}
+.hl-list h3{font-size:13px;font-weight:600;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.hl-list h3 span{font-size:11px;min-width:20px;height:20px;display:inline-grid;place-items:center;padding:0 5px;color:#fff;background:var(--pink)}
+.hl-list.well h3 span{background:#21795f}
+.hl-list ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.hl-item{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:22px minmax(0,1fr) 14px;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-left:4px solid var(--lc);background:var(--lb)}
+.hl-item:hover{filter:brightness(.97)}.hl-item:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+.hl-item.bad{--lc:var(--pink);--lb:#fff0f6;--lt:#c4005d}
+.hl-item.warn{--lc:var(--amber);--lb:#fff8ea;--lt:#9c5300}
+.hl-item.good{--lc:var(--green);--lb:#f1fcf8;--lt:#21795f}
+.hl-item i{font-style:normal;width:22px;height:22px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;background:var(--lt)}
+.hl-item strong{display:block;font-size:13px;font-weight:600;color:var(--lt)}
+.hl-item small{display:block;font-size:11.5px;color:#4a4458;line-height:1.4}
+.hl-item em{font-style:normal;color:var(--lt);font-weight:600}
+
+/* the rest of the dashboard: each box's main number in its account's colour */
+.dbox.acc-basic{border-top:3px solid var(--k-basic)}.dbox.acc-basic .dbig{color:var(--t-basic)}
+.dbox.acc-yearly{border-top:3px solid var(--k-yearly)}.dbox.acc-yearly .dbig{color:var(--t-yearly)}
+.dbox.acc-invest{border-top:3px solid var(--k-invest)}.dbox.acc-invest .dinv>div:first-child b{color:var(--t-invest)}
+.dbox.acc-loan{border-top:3px solid #ffb3d2}
+.dbox.acc-own{border-top:3px solid var(--purple)}
+.dbig{font-weight:600}
+
+@media(max-width:900px){.hl-tiles{grid-template-columns:1fr 1fr}.hl-lists{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.hl-tile b{font-size:21px}}
+
+/* ---- Cashflow: two clear sections, Spending plan and Money flow ---- */
+.cashtabs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:18px 0 0;position:relative;z-index:1}
+.ctab{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;padding:14px 16px;background:#f7f2ff;border:1px solid var(--ctl-line);border-bottom:2px solid var(--purple);color:var(--muted)}
+.ctab+.ctab{border-left:0}
+.ctab:hover{background:#efe4ff}.ctab:focus-visible{outline:2px solid var(--purple);outline-offset:-3px}
+.ctab .ctab-n{width:34px;height:34px;display:grid;place-items:center;font-weight:600;font-size:14px;border:1px solid var(--ctl-line);background:#fff;color:var(--purple)}
+.ctab b{display:block;font-size:16px;font-weight:600;color:var(--ink)}
+.ctab small{display:block;font-size:12px;line-height:1.4;margin-top:1px}
+.ctab.selected{background:#fff;border:2px solid var(--purple);border-bottom-color:#fff;border-top-width:5px;padding-top:11px;color:#4a4458}
+.ctab.selected .ctab-n{background:var(--purple);border-color:var(--purple);color:#fff}
+.ctabpanel{border:2px solid var(--purple);border-top:0;margin-top:-2px;padding:16px 16px 18px;background:#fff}
+.ctabpanel>:first-child{margin-top:0}
+@media(max-width:600px){.ctab{grid-template-columns:minmax(0,1fr);padding:10px 12px;gap:4px}.ctab .ctab-n{display:none}.ctab b{font-size:14px}.ctab small{font-size:11px}.ctab.selected{padding-top:7px}.ctabpanel{padding:10px 8px 12px}}
