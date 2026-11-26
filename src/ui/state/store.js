@@ -10,7 +10,7 @@ import { toast } from '@/ui/utils/dom';
 /* ============================ State ============================ */
 export const key='sort.money.plan.v2.'+(SEED.exportId||'karwa');
 export let state=clone(SEED),scenario=null,view=['dash','cash','own','protect','goals','proj','appendix'].includes(location.hash.slice(1))?location.hash.slice(1):'dash',appendix='review',cashTab='plan',month='2026-11',pending=null;
-export const folds={'ds-high':true,'ds-setup':!CLIENT,'ds-cash':true,'ds-net':true,'ds-goals':true,'ds-prot':false,'ds-risk':false,pjall:true,pjret:true,setup:!CLIENT,cdetails:false,fill:!CLIENT,monthly:true,yearly:false,transfers:CLIENT,mfsplit:true,mfsteps:false,how:false,own:true,owe:true,pem:true,pterm:false,phealth:false,hx:false,pchecks:false,risk:false,alloc:true,gret:false};try{Object.assign(folds,JSON.parse(localStorage.getItem(key+'.folds')||'{}'))}catch(e){}
+export const folds={'ds-high':true,'gl-own':true,'gl-protect':true,'gl-goals':true,'gl-proj':true,'ds-setup':!CLIENT,'ds-cash':true,'ds-net':true,'ds-goals':true,'ds-prot':false,'ds-risk':false,pjall:true,pjret:true,setup:!CLIENT,cdetails:false,fill:!CLIENT,monthly:true,yearly:false,transfers:CLIENT,mfsplit:true,mfsteps:false,how:false,own:true,owe:true,pem:true,pterm:false,phealth:false,hx:false,pchecks:false,risk:false,alloc:true,gret:false};try{Object.assign(folds,JSON.parse(localStorage.getItem(key+'.folds')||'{}'))}catch(e){}
 try{let saved=localStorage.getItem(key);if(saved)state=validate(JSON.parse(saved))}catch(e){}
 /* editing: the goal or document a dialog is editing; editL: the list in edit mode; gsim: each goal's what-if slider values */
 export let editing=null,editL='',gsim={};

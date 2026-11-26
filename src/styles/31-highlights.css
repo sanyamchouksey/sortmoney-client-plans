@@ -34,7 +34,7 @@
 .dbig{font-weight:600}
 
 @media(max-width:900px){.hl-tiles{grid-template-columns:1fr 1fr}.hl-lists{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.hl-tile b{font-size:21px}}
+@media(max-width:480px){.hl-tile{padding:10px 11px 11px}.hl-tile b{font-size:18px;letter-spacing:-.3px;overflow-wrap:anywhere}}
 
 /* ---- Cashflow: two clear sections, Spending plan and Money flow ---- */
 .cashtabs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:18px 0 0;position:relative;z-index:1}
@@ -49,3 +49,15 @@
 .ctabpanel{border:2px solid var(--purple);border-top:0;margin-top:-2px;padding:16px 16px 18px;background:#fff}
 .ctabpanel>:first-child{margin-top:0}
 @media(max-width:600px){.ctab{grid-template-columns:minmax(0,1fr);padding:10px 12px;gap:4px}.ctab .ctab-n{display:none}.ctab b{font-size:14px}.ctab small{font-size:11px}.ctab.selected{padding-top:7px}.ctabpanel{padding:10px 8px 12px}}
+
+/* ---- At a glance on Savings & loans, Protection, Goals & investing and Projections ---- */
+.fold[data-fold^=gl-]{border-color:var(--purple);box-shadow:0 3px 0 #d9c5f5}
+.fold[data-fold^=gl-]>summary{background:#faf6ff}
+.fold[data-fold^=gl-]>.foldbody{padding-top:14px}
+/* status tiles: the colour says how it stands */
+.hl-tile.s-good{--cc:var(--green);--tc:#21795f;--bg:#f1fcf8}
+.hl-tile.s-warn{--cc:var(--amber);--tc:#9c5300;--bg:#fff8ea}
+.hl-tile.s-bad{--cc:var(--pink);--tc:#c4005d;--bg:#fff0f6}
+.hl-tile.s-none{--cc:#cfc6da;--tc:var(--muted);--bg:#fff}
+.hl-tile.s-loan{--cc:#ffb3d2;--tc:var(--ink);--bg:#fff}
+.hl-list h3 span.zero{background:#cfc6da}

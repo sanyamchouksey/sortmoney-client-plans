@@ -14,7 +14,7 @@ import { miniRet } from '@/ui/charts/mini';
 import { head } from '@/ui/layout/pageHeader';
 import { btn, nextStep, pill } from '@/ui/parts/basics';
 import { dsec } from '@/ui/parts/folds';
-import { highlights, highlightItems } from '@/ui/sections/highlights';
+import { attentionCount, highlights } from '@/ui/sections/highlights';
 import { setupRows } from '@/ui/sections/setup';
 import { month, state } from '@/ui/state/store';
 import { esc } from '@/ui/utils/dom';
@@ -41,7 +41,7 @@ export function dashView(){const s=state,t=totals(s),st=standing(s),sv=savings(s
  const items=[['Emergency money',s.emergencyCash,p.emergency,'pem'],['Term cover',s.existingTerm,s.rec.term.amount??p.term,'pterm'],['Health cover',s.healthBase,s.rec.health.amount,'phealth']],inPlace=items.filter(x=>statusOf(x[1],x[2])[1]==='good').length;
  const prot=`<div class="dprot">${items.map(([l,h,w,f])=>`<button class="dmini" data-action="popen|${f}"><span class="row"><strong>${l}</strong>${pill(statusOf(h,w))}</span><span class="note">${h===null||h===undefined?'Not confirmed yet':(l==='Emergency money'?'Set aside ':'Held ')+money(h)} · ${w===null||w===undefined?'suggestion to come':'needs '+money(w)}</span></button>`).join('')}</div>`+nextStep('emergency')+nextStep('term')+nextStep('health');
  const risk=`<button class="dmini" data-action="risk"><span class="row"><strong>${s.risk.profile?esc(s.risk.profile):'Not completed yet'}</strong><span class="note">${s.risk.profile?'Edit':'Add'}</span></span><span class="note">${s.risk.note?esc(s.risk.note):'It guides the asset mix for each goal.'}</span></button>`+nextStep('risk');
- const setupSec=dsec('ds-setup',CLIENT?'How this plan was put together':'Set up your plan, in this order',done+' of '+steps.length+' done',setupRows(),'full'),lookCount=highlightItems(s).filter(x=>x[0]==='bad'||x[0]==='warn').length;
+ const setupSec=dsec('ds-setup',CLIENT?'How this plan was put together':'Set up your plan, in this order',done+' of '+steps.length+' done',setupRows(),'full'),lookCount=attentionCount('dash');
  return head('','Dashboard',CLIENT?'Your whole plan on one page. Start with At a glance: the numbers that matter, what needs attention and what is going well. Click any line to go to it.':'Your whole plan on one page. Work through the set-up steps and the sections fill in.',btn(CLIENT?'Edit next steps':'Add notes to self','next'))+
  `<div class="dgrid">`+
  (CLIENT?'':setupSec)+
