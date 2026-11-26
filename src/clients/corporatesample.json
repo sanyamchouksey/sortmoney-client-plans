@@ -1,0 +1,547 @@
+{
+  "name": "Sample plan · Rohan & Ananya (corporate employees)",
+  "dob": "1993-08-12",
+  "start": "2026-11",
+  "salary": 215000,
+  "spouse": 95000,
+  "freelance": 0,
+  "other": 0,
+  "tax": 672000,
+  "tds": 55000,
+  "work": 3000,
+  "contingency": 5000,
+  "incomeGrowth": 7,
+  "inflation": 6,
+  "step": 10,
+  "invest": 60000,
+  "retInvest": 22000,
+  "portfolio": 2200000,
+  "retire": 58,
+  "end": 85,
+  "pre": 11,
+  "post": 7,
+  "spend": 70,
+  "retIncome": 0,
+  "scope": "Essential + Required",
+  "emergencyMonths": 6,
+  "emergencyCash": 650000,
+  "lifeYears": 20,
+  "survivor": 0,
+  "lifeReturn": 7,
+  "lifeDebts": 0,
+  "lifeGoals": 0,
+  "lifeAssets": 0,
+  "existingTerm": 10000000,
+  "healthClaim": null,
+  "healthClaims": 2,
+  "healthYears": 5,
+  "healthInflation": 8,
+  "healthBase": null,
+  "healthLayer": null,
+  "healthDeductible": null,
+  "budget": [
+    {
+      "name": "Rent",
+      "priority": "Essential",
+      "current": 42000,
+      "amount": 42000,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Groceries",
+      "priority": "Essential",
+      "current": 18000,
+      "amount": 16000,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Household help & cook",
+      "priority": "Essential",
+      "current": 9000,
+      "amount": 9000,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Utilities & internet",
+      "priority": "Essential",
+      "current": 5500,
+      "amount": 5500,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Transport & fuel",
+      "priority": "Essential",
+      "current": 7000,
+      "amount": 7000,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "School & daycare",
+      "priority": "Essential",
+      "current": 16000,
+      "amount": 16000,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Car loan EMI",
+      "priority": "Essential",
+      "current": 14500,
+      "amount": 14500,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Medical",
+      "priority": "Essential",
+      "current": 2500,
+      "amount": 2500,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Support for parents",
+      "priority": "Required",
+      "current": 10000,
+      "amount": 10000,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Personal care",
+      "priority": "Required",
+      "current": 3500,
+      "amount": 3500,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Miscellaneous",
+      "priority": "Required",
+      "current": 6000,
+      "amount": 6000,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Bank & card charges",
+      "priority": "Required",
+      "current": 500,
+      "amount": 500,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Dining & delivery",
+      "priority": "Additional",
+      "current": 14000,
+      "amount": 9000,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Entertainment & subscriptions",
+      "priority": "Additional",
+      "current": 5000,
+      "amount": 3500,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Holidays & travel",
+      "priority": "Additional",
+      "current": 12000,
+      "amount": 12000,
+      "annual": true,
+      "account": "Yearly spends account",
+      "fund": "Travel"
+    },
+    {
+      "name": "Clothes & shopping",
+      "priority": "Required",
+      "current": 6000,
+      "amount": 6000,
+      "annual": true,
+      "account": "Yearly spends account",
+      "fund": "Shopping"
+    },
+    {
+      "name": "Gadgets & upgrades",
+      "priority": "Required",
+      "current": 4000,
+      "amount": 4000,
+      "annual": true,
+      "account": "Yearly spends account",
+      "fund": "Gadgets & home upkeep"
+    },
+    {
+      "name": "Home upkeep",
+      "priority": "Required",
+      "current": 2000,
+      "amount": 2000,
+      "annual": true,
+      "account": "Yearly spends account",
+      "fund": "Gadgets & home upkeep"
+    },
+    {
+      "name": "Gifts & festivals",
+      "priority": "Additional",
+      "current": 4000,
+      "amount": 4000,
+      "annual": true,
+      "account": "Yearly spends account",
+      "fund": ""
+    },
+    {
+      "name": "Insurance renewals",
+      "priority": "Essential",
+      "current": 3500,
+      "amount": 3500,
+      "annual": true,
+      "account": "Yearly spends account",
+      "fund": ""
+    },
+    {
+      "name": "Annual school fees",
+      "priority": "Essential",
+      "current": 5000,
+      "amount": 5000,
+      "annual": true,
+      "account": "Yearly spends account",
+      "fund": ""
+    },
+    {
+      "name": "Yearly health costs",
+      "priority": "Essential",
+      "current": 1500,
+      "amount": 1500,
+      "annual": true,
+      "account": "Yearly spends account",
+      "fund": ""
+    }
+  ],
+  "records": [],
+  "sent": {},
+  "reviewed": {},
+  "done": {},
+  "balances": [
+    {
+      "name": "Salary account · Rohan",
+      "amount": 150000,
+      "date": "01 Nov 2026",
+      "note": "Sample figure.",
+      "kind": "Bank account",
+      "purpose": "Everyday"
+    },
+    {
+      "name": "Savings account · Ananya",
+      "amount": 120000,
+      "date": "01 Nov 2026",
+      "note": "Sample figure.",
+      "kind": "Bank account",
+      "purpose": "Emergency"
+    },
+    {
+      "name": "Fixed deposit",
+      "amount": 400000,
+      "date": "01 Nov 2026",
+      "note": "Sample figure.",
+      "kind": "Fixed deposit",
+      "purpose": "Emergency"
+    },
+    {
+      "name": "Liquid fund",
+      "amount": 130000,
+      "date": "01 Nov 2026",
+      "note": "Sample figure.",
+      "kind": "Mutual funds",
+      "purpose": "Emergency"
+    },
+    {
+      "name": "Equity mutual funds",
+      "amount": 950000,
+      "date": "01 Nov 2026",
+      "note": "Sample figure.",
+      "kind": "Mutual funds",
+      "purpose": "Retirement"
+    },
+    {
+      "name": "EPF · Rohan",
+      "amount": 1250000,
+      "date": "01 Nov 2026",
+      "note": "Sample figure.",
+      "kind": "EPF / PPF / NPS",
+      "purpose": "Retirement"
+    },
+    {
+      "name": "PPF · Ananya",
+      "amount": 350000,
+      "date": "01 Nov 2026",
+      "note": "Sample figure.",
+      "kind": "EPF / PPF / NPS",
+      "purpose": "Goals"
+    },
+    {
+      "name": "Sovereign gold bonds",
+      "amount": 200000,
+      "date": "01 Nov 2026",
+      "note": "Sample figure.",
+      "kind": "Gold",
+      "purpose": "Goals"
+    },
+    {
+      "name": "Rental deposit",
+      "amount": 200000,
+      "date": "01 Nov 2026",
+      "note": "Sample figure.",
+      "kind": "Deposit paid",
+      "purpose": "Not assigned yet"
+    }
+  ],
+  "notes": {},
+  "healthBonusMode": "None",
+  "healthBonusRate": 0,
+  "healthBonusCap": null,
+  "healthBonusExisting": 0,
+  "healthDayOneExtra": 0,
+  "healthBonusSingle": "Yes",
+  "healthAnnualBaseUsed": 0,
+  "healthClaimBonusCut": 0,
+  "healthIllustration": "No",
+  "pots": {
+    "Holidays & travel": {
+      "opening": null,
+      "due": ""
+    },
+    "Clothes & shopping": {
+      "opening": null,
+      "due": ""
+    },
+    "Gadgets & upgrades": {
+      "opening": null,
+      "due": ""
+    },
+    "Home upkeep": {
+      "opening": null,
+      "due": ""
+    },
+    "Gifts & festivals": {
+      "opening": null,
+      "due": ""
+    },
+    "Insurance renewals": {
+      "opening": null,
+      "due": ""
+    },
+    "Annual school fees": {
+      "opening": null,
+      "due": ""
+    },
+    "Yearly health costs": {
+      "opening": null,
+      "due": ""
+    }
+  },
+  "mode": "client",
+  "imported": false,
+  "goals": [
+    {
+      "name": "Child’s higher education",
+      "amount": 2500000,
+      "year": 2041,
+      "inflation": 10,
+      "note": "Sample: undergraduate studies in India, child now 3.",
+      "alloc": 300000,
+      "monthly": 11000,
+      "mix": {
+        "equity": 70,
+        "debt": 20,
+        "gold": 10,
+        "cash": 0
+      },
+      "funds": [],
+      "loan": {
+        "on": false,
+        "down": 20,
+        "rate": 8.5,
+        "years": 20
+      },
+      "suggest": null
+    },
+    {
+      "name": "A home",
+      "amount": 9000000,
+      "year": 2031,
+      "inflation": null,
+      "note": "Sample: a ₹90 L flat in today’s money, 20% down payment.",
+      "alloc": 250000,
+      "monthly": 22500,
+      "mix": {
+        "equity": 40,
+        "debt": 50,
+        "gold": 10,
+        "cash": 0
+      },
+      "funds": [],
+      "loan": {
+        "on": true,
+        "down": 20,
+        "rate": 8.5,
+        "years": 20
+      },
+      "suggest": null
+    },
+    {
+      "name": "A big holiday",
+      "amount": 200000,
+      "year": 2028,
+      "inflation": null,
+      "note": "Sample: a family trip abroad, ₹2 L in today’s money.",
+      "alloc": 100000,
+      "monthly": 4500,
+      "mix": {
+        "equity": 0,
+        "debt": 80,
+        "gold": 0,
+        "cash": 20
+      },
+      "funds": [],
+      "loan": {
+        "on": false,
+        "down": 20,
+        "rate": 8.5,
+        "years": 20
+      },
+      "suggest": null
+    }
+  ],
+  "loans": [
+    {
+      "name": "Car loan",
+      "amount": 520000,
+      "emi": 14500,
+      "rate": 9
+    }
+  ],
+  "rec": {
+    "term": {
+      "amount": null,
+      "note": "",
+      "picks": [
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        },
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        },
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        },
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        },
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        }
+      ]
+    },
+    "health": {
+      "amount": null,
+      "note": "",
+      "picks": [
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        },
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        },
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        },
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        },
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        }
+      ]
+    }
+  },
+  "rankers": {
+    "term": "",
+    "health": ""
+  },
+  "risk": {
+    "profile": "Moderately aggressive",
+    "note": "Sample result from the sort.money risk assessment."
+  },
+  "next": {
+    "spending": "",
+    "emergency": "",
+    "term": "",
+    "health": "",
+    "debt": "",
+    "goals": "",
+    "retirement": "",
+    "risk": ""
+  },
+  "exportId": "corporatesample",
+  "everyday": 50000,
+  "retMix": {
+    "equity": 70,
+    "debt": 20,
+    "gold": 10,
+    "cash": 0
+  },
+  "docs": [],
+  "retFunds": [
+    {
+      "name": "Nifty 50 index fund",
+      "kind": "Equity",
+      "monthly": 12000,
+      "value": 550000,
+      "note": "Sample."
+    },
+    {
+      "name": "Flexi-cap fund",
+      "kind": "Equity",
+      "monthly": 8000,
+      "value": 400000,
+      "note": "Sample."
+    },
+    {
+      "name": "Short-duration debt fund",
+      "kind": "Debt",
+      "monthly": 5000,
+      "value": 0,
+      "note": "Sample."
+    }
+  ],
+  "links": {},
+  "sample": true
+}

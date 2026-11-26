@@ -7,6 +7,7 @@
    Online, it also needs its own password: see "Online" in the README.
    3. Add it below: import <name> from '@/clients/<name>.json'; and put <name> in the list. */
 
+import corporatesample from '@/clients/corporatesample.json';
 import yashkarwa from '@/clients/yashkarwa.json';
 
-export const CLIENTS = { yashkarwa };
+export const CLIENTS = { yashkarwa, corporatesample };

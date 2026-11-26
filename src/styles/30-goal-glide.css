@@ -1,0 +1,19 @@
+/* ---- Goals & investing → each goal's glide path (src/ui/sections/goalGlide.js), as in the risk assessment ---- */
+.goalglide{margin-top:18px}
+.goalglide h3{margin:0 0 4px}
+.glidewrap{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;margin:10px 0 4px}
+.gy{display:flex;flex-direction:column;justify-content:space-between;height:150px;font-size:11px;color:var(--muted);text-align:right;line-height:1}
+.gplot{min-width:0}
+svg.glide{display:block;width:100%;height:150px}
+.gx{position:relative;height:20px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.gx span{position:absolute;top:4px;transform:translateX(-50%)}.gx span.first{left:0;transform:none}.gx span.last{right:0;transform:none}
+.gcap{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted)}
+.g-eq{fill:#8629ec;background:#8629ec}.g-gold{fill:#ff9e1b;background:#ff9e1b}.g-debt{fill:#8c8499;background:#8c8499}.g-liquid{fill:#7fd6e8;background:#7fd6e8}
+svg.glide .gl{stroke:#fff;stroke-opacity:.6;stroke-width:1}
+svg.glide .gm{stroke:#fff;stroke-opacity:.9;stroke-width:1;stroke-dasharray:3 3}
+.glegend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;margin:8px 0 6px}
+.glegend span{display:inline-flex;align-items:center;gap:7px}
+.glegend .sw{width:12px;height:12px;display:inline-block}
+.glegend small{color:var(--muted)}
+.goalglide .note{margin:4px 0 0}
+@media(max-width:600px){.gy,svg.glide{height:120px}.gcap span:nth-child(2){display:none}}

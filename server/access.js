@@ -9,6 +9,8 @@
      and the Vihaan plan's simulation API (/vihaan/api/v1/simulations).
    - A plan can also be plain pages in public/<client>/ (Vihaan: public/vihaan/), behind the same gate.
    - Everything else, including the home page that lists the clients, is "not found" online.
+   - Sample plans (SAMPLES below, for example /corporatesample) hold made-up figures and open without a password.
+     They have no online copy, so each visitor's changes stay in their own browser and the sample stays as it is.
    - /<client>/data is the plan's online copy (server/plans.js): the page loads and autosaves it, with the same password. */
 
 import { PASSWORDS } from './passwords.js';
@@ -18,6 +20,7 @@ import { planData } from './plans.js';
 // copy of the Vihaan pages opened from disk can still call it (server/vihaan/api.js).
 const PUBLIC = [/^\/_next\/static\//, /^\/plan-app\.js$/, /^\/favicon\.ico$/, /^\/vihaan\/api\/v1\/simulations$/];
 const DAYS = 30;
+const SAMPLES = new Set(['corporatesample']);   // made-up figures only: open to anyone, never saved online
 
 const enc = new TextEncoder();
 const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -66,6 +69,12 @@ export async function gate({ request, next, env }) {
 
   // /yashkarwa, /yashkarwa.txt, /yashkarwa/… all belong to the plan "yashkarwa"
   const id = (path.split('/')[1] || '').replace(/\.(html|txt)$/, '').toLowerCase();
+  if (SAMPLES.has(id)) {
+    if (path === '/' + id + '/data' || request.method !== 'GET' && request.method !== 'HEAD') return notFound();
+    const res = await next(), out = new Response(res.body, res);
+    out.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return out;
+  }
   const rec = /^[a-z0-9-]+$/.test(id) && Object.hasOwn(PASSWORDS, id) ? PASSWORDS[id] : null;
   if (!rec) return notFound();
 
