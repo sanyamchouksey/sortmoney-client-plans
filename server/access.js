@@ -11,8 +11,9 @@
    - Everything else, including the home page that lists the clients, is "not found" online.
    - Sample plans (SAMPLES below, for example /corporatesample) hold made-up figures and open without a password.
      They have no online copy, so each visitor's changes stay in their own browser and the sample stays as it is.
-   - Open tools (TOOLS below, for example /concentrationcheck) are adviser tools with no client figures: plain pages in
-     public/<tool>/, open to anyone (read-only, hidden from search engines). Choices made on the page stay in that browser.
+   - Adviser tools (TOOLS below, for example /concentrationcheck) are plain pages in public/<tool>/, built in SortMomey.
+     They sit behind the same gate with their own password (node scripts/set-password.mjs <tool>); only the password
+     page's wording differs.
    - /<client>/data is the plan's online copy (server/plans.js): the page loads and autosaves it, with the same password. */
 
 import { PASSWORDS } from './passwords.js';
@@ -23,7 +24,7 @@ import { planData } from './plans.js';
 const PUBLIC = [/^\/_next\/static\//, /^\/plan-app\.js$/, /^\/favicon\.ico$/, /^\/vihaan\/api\/v1\/simulations$/];
 const DAYS = 30;
 const SAMPLES = new Set(['corporatesample']);   // made-up figures only: open to anyone, never saved online
-const TOOLS = new Set(['concentrationcheck']);  // adviser tools built in SortMomey, copied into public/<tool>/; no client data
+const TOOLS = { concentrationcheck: 'Concentration check' };  // adviser tools in public/<tool>/: password page wording only
 
 const enc = new TextEncoder();
 const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -54,15 +55,18 @@ function notFound() {
 }
 
 function passwordPage(id, wrong) {
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Your plan | sort.money</title>
+  const tool = Object.hasOwn(TOOLS, id) ? TOOLS[id] : null;
+  const words = tool ? { title: tool, h1: tool, p: 'This sort.money tool is private. Please enter its password.', button: 'Open' }
+    : { title: 'Your plan', h1: 'Your financial plan', p: 'This plan is private. Please enter the password sort.money shared with you.', button: 'Open my plan' };
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${words.title} | sort.money</title>
 <style>*{box-sizing:border-box;border-radius:0}body{margin:0;background:#fff;color:#1b2a35;font:400 15px/1.5 Montserrat,system-ui,-apple-system,'Segoe UI',sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px}
 main{width:min(400px,100%)}.mark{font-weight:600;font-size:22px;letter-spacing:-.3px;margin-bottom:36px}.mark span{color:#8629ec}h1{font-size:24px;font-weight:600;margin:0 0 8px}p{color:#6a6477;font-size:14px;margin:0 0 22px}
 label{display:block;font-size:12px;color:#6a6477;margin-bottom:7px}input{width:100%;font:inherit;padding:11px 12px;background:#f7f2ff;border:1px solid #b594ea;box-shadow:0 2px 0 #d9c5f5;color:#1b2a35}input:focus{outline:none;border-color:#8629ec;background:#fff}
 button{margin-top:16px;width:100%;font:inherit;font-weight:600;font-size:14px;padding:12px;background:#8629ec;color:#fff;border:1px solid #8629ec;box-shadow:0 2px 0 #6417bd;cursor:pointer}button:active{transform:translateY(2px);box-shadow:none}
 .err{color:#e8006f;font-size:13px;margin:12px 0 0}</style></head>
-<body><main><div class="mark">sort<span>.money</span></div><h1>Your financial plan</h1><p>This plan is private. Please enter the password sort.money shared with you.</p>
+<body><main><div class="mark">sort<span>.money</span></div><h1>${words.h1}</h1><p>${words.p}</p>
 <form method="post" action="/${id}"><label for="pw">Password</label><input id="pw" name="password" type="password" autocomplete="current-password" required autofocus>
-${wrong ? '<p class="err" role="alert">That password didn’t match. Please try again.</p>' : ''}<button type="submit">Open my plan</button></form></main></body></html>`;
+${wrong ? '<p class="err" role="alert">That password didn’t match. Please try again.</p>' : ''}<button type="submit">${words.button}</button></form></main></body></html>`;
   return new Response(html, { status: 401, headers: { 'Content-Type': 'text/html; charset=utf-8', ...PRIVATE } });
 }
 
@@ -72,12 +76,6 @@ export async function gate({ request, next, env }) {
 
   // /yashkarwa, /yashkarwa.txt, /yashkarwa/… all belong to the plan "yashkarwa"
   const id = (path.split('/')[1] || '').replace(/\.(html|txt)$/, '').toLowerCase();
-  if (TOOLS.has(id)) {
-    if (request.method !== 'GET' && request.method !== 'HEAD') return notFound();
-    const res = await next(), out = new Response(res.body, res);
-    out.headers.set('X-Robots-Tag', 'noindex, nofollow');
-    return out;
-  }
   if (SAMPLES.has(id)) {
     if (path === '/' + id + '/data' || request.method !== 'GET' && request.method !== 'HEAD') return notFound();
     const res = await next(), out = new Response(res.body, res);

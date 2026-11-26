@@ -12,5 +12,10 @@ export const PASSWORDS = {
     "salt": "e64f7fe0529230d906ed990135561a11",
     "iterations": 30000,
     "hash": "fb203d19b4cb825c3be21154436a295663cd64a7c0830283a92e26ab51c70655"
+  },
+  "concentrationcheck": {
+    "salt": "6607dacfd6b0793ec0bedcb7d83bd9d6",
+    "iterations": 30000,
+    "hash": "752c7f5525700ef1d6dcf643acaa712644579d1a0f4946e96b764f19893ff419"
   }
 };
