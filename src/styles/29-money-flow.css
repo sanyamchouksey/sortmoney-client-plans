@@ -128,3 +128,21 @@ b.t-salary,b.t-basic,b.t-yearly,b.t-invest{font-weight:600}
 }
 .mf-src{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:11px;color:var(--muted)}
 .mf-src b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+/* whose account it is, the fund scheme behind each liquid fund, and who pays the monthly list */
+.mf-owner{display:block;font-size:11px;font-weight:600;color:var(--tc,var(--t-salary));margin:2px 0 0;letter-spacing:.1px}
+.account .mf-owner{margin:-4px 0 6px;font-size:12px}
+.mf-scheme{font-size:11px;color:#4a4458;margin-top:2px}
+.mf-ownpots span{background:var(--bg-salary);color:var(--t-salary);border-color:#d8c3f7}
+.mf-col .mf-kid:has(.mf-ownpots){display:block}
+.mf-paysum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 14px}
+.mf-paysum>div{border:1px solid var(--line);border-top:3px solid var(--cc);padding:9px 14px;background:var(--bg)}
+.mf-paysum .c-basic{--bg:var(--bg-basic)}.mf-paysum .c-salary{--bg:var(--bg-salary)}
+.mf-paysum span{display:block;font-size:12px;color:var(--muted)}
+.mf-paysum b{display:block;font-size:20px;font-weight:600;color:var(--tc);font-variant-numeric:tabular-nums}
+.mf-paysum small{font-size:11px;color:var(--muted)}
+[data-payer]{width:100%}
+@media(max-width:600px){.mf-paysum{grid-template-columns:1fr}}
+.mf-sips{list-style:none;margin:4px 0 0;padding:6px 10px;background:#fffaf0;border:1px solid #f6e3c2;border-top:0;font-size:11px}
+.mf-sips li{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
+.mf-sips span{color:#4a4458;min-width:0;overflow-wrap:anywhere}.mf-sips b{color:var(--t-invest);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mf-barkey em{display:block;font-style:normal;font-size:10.5px;color:var(--muted)}

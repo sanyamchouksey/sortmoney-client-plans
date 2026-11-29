@@ -7,7 +7,7 @@ import { btn, note } from '@/ui/parts/basics';
 import { bare, fold } from '@/ui/parts/folds';
 import { accountSystem } from '@/ui/sections/accounts';
 import { budgetList } from '@/ui/sections/budgetList';
-import { flowChart, monthSteps, yearlySplit } from '@/ui/sections/moneyFlow';
+import { flowChart, monthlySplit, monthSteps, yearlySplit } from '@/ui/sections/moneyFlow';
 import { detailsList } from '@/ui/sections/details';
 import { spendPrompt } from '@/ui/sections/spendPrompt';
 import { cashTab, month, state } from '@/ui/state/store';
@@ -38,6 +38,7 @@ function ctabs(){const t=(id,n,title,sub)=>`<button data-ctab="${id}" role="tab"
 /* The Money flow tab: the flow chart, how account 2 is divided, the month's order of things, and the transfers. */
 function flowTab(te){const e=effective(state,month),f=moneyFlow(e);
  return `<section class="panel mf-panel"><div class="mf-head"><div><p class="eyebrow">${monthName(month)}</p><h2>Where each rupee goes</h2><p class="sub">Income lands in <b class="t-salary">Salary</b>. From there it moves to <b class="t-basic">account 1</b> for everyday spending, to <b class="t-yearly">account 2</b> for the pots, and into <b class="t-invest">monthly investing</b>. Account 2 then feeds three liquid funds.</p></div></div>${flowChart(e)}</section>`+
+ fold('mfpay','Who pays the monthly list','account 1, or Salary for own spends',`<span class="t-basic">${money(te.toBasic,true)}</span><small> / month to account 1</small>`,monthlySplit(e))+
  fold('mfsplit','How account 2 is divided',`three liquid funds, and what stays in the account`,`<span class="t-yearly">${money(f.toFunds,true)}</span><small> / month into liquid funds</small>`,yearlySplit(e))+
  fold('mfsteps','The month, step by step','what happens, in order, with tick boxes for your record','',monthSteps(e)+note('The tick boxes are your own record. They don’t move any money.'))+
  fold('transfers','This month’s transfers',monthName(month)+' · three accounts, one routine',`${money(te.toBasic+te.toYearly,true)}<small> to move</small>`,bare(accountSystem(te)));

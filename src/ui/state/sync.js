@@ -7,9 +7,10 @@
    Outside sortmoney.co (the downloaded HTML file, a local preview without the server) it stays off, and changes are
    saved on this device only, as before. */
 
+import { withUpdates } from '@/plan/updates';
 import { validate } from '@/plan/validate';
 import { render } from '@/ui/render';
-import { key, setState, setSyncNote, state } from '@/ui/state/store';
+import { key, persist, setState, setSyncNote, state } from '@/ui/state/store';
 import { toast } from '@/ui/utils/dom';
 
 const WAIT = 1200;   // ms after the last edit
@@ -18,7 +19,10 @@ const possible = /^https?:$/.test(location.protocol) && /^[a-z0-9-]+$/.test(id);
 const read = k => { try { return localStorage.getItem(key + k); } catch (e) { return null; } };
 const write = (k, v) => { try { v === null ? localStorage.removeItem(key + k) : localStorage.setItem(key + k, v); } catch (e) {} };
 
-let on = false, ver = +read('.ver') || 0, dirty = read('.dirty') === '1', edits = 0, timer = null, busy = false;
+let on = false, ver = +read('.ver') || 0, dirty = read('.dirty') === '1', edits = 0, timer = null, busy = false, auto = false;
+
+/* sort.money's plan updates (src/plan/updates.js): applied to the plan on screen and saved like any other change */
+function update() { const next = withUpdates(state); if (!next) return false; setState(next); persist(); render(); return true; }
 
 function note(text) { setSyncNote(text); document.querySelectorAll('[data-sync]').forEach(el => (el.textContent = text)); }
 const when = iso => { const d = iso ? new Date(iso) : new Date(); return d.toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); };
@@ -34,6 +38,7 @@ function apply(copy) {
   setVer(copy.version); setDirty(false);
   render();
   note('Saved online · ' + when(copy.savedAt));
+  update();
   return true;
 }
 
@@ -69,8 +74,8 @@ async function pull(first) {
   let r;
   try { r = await fetch(url, { credentials: 'same-origin', cache: 'no-store' }); } catch (e) { if (on) note('Offline. Changes are saved on this device.'); return; }
   if (!r.ok || !(r.headers.get('Content-Type') || '').includes('json')) return;   // no online saving here: stay on this device
-  const copy = await r.json();
-  on = true;
+  const copy = await r.json(), wasAuto = auto;
+  on = true; auto = false;
   if (!copy.version) {                                   // nothing online yet: upload this device's copy if it was edited here
     if (read('') !== null) { setDirty(true); return push(); }
     note('Changes save online.');
@@ -79,14 +84,16 @@ async function pull(first) {
   if (copy.version === ver) { if (dirty) return push(); note('Saved online · ' + when(copy.savedAt)); return; }
   // a newer copy was saved on another device: it wins
   if (first && ver === 0 && read('') !== null) write('.before-online', read(''));   // this device's own edits, kept aside
-  const lost = dirty && ver !== 0;
+  const lost = dirty && ver !== 0 && !wasAuto;
   if (apply(copy) && lost) toast('This plan was changed on another device, so its latest version is shown. Please make your last change again.');
 }
 
 export function startSync() {
-  if (!possible) return;
+  if (!possible) { update(); return; }
   window.addEventListener('sm-change', () => { edits++; setDirty(true); if (!on) return; note('Saving…'); clearTimeout(timer); timer = setTimeout(push, WAIT); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') push(); else pull(false); });
   window.addEventListener('online', () => pull(false));
+  const was = dirty;
+  if (update() && !was) auto = true;   // only an update changed this device's copy: no "changed on another device" message
   pull(true);
 }

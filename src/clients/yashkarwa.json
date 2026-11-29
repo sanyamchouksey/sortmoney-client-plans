@@ -435,5 +435,124 @@
   "links": {
     "workbook": "https://docs.google.com/spreadsheets/d/106aQM82GJYFcOo5OimW7g19jtOADf1hajqWfxTVzJ40/edit",
     "folder": "https://drive.google.com/drive/folders/1jkRfOtT01qrDS85NYFZGCc659OIgOqCC"
-  }
+  },
+  "emergencyFund": "",
+  "liquidNames": {},
+  "owners": {
+    "salary": "Yash · Axis current",
+    "basic": "Rashmi · HDFC savings",
+    "yearly": ""
+  },
+  "updates": [
+    {
+      "id": "2026-11-29-cashflow-investing",
+      "set": {
+        "invest": 340000,
+        "retInvest": 140000,
+        "emergencyCash": 1200000,
+        "emergencyFund": "Bank of India Liquid Fund",
+        "liquidNames": {
+          "Travel": "Nippon India Money Market Fund",
+          "Gadgets & home upkeep": "Axis Money Market Fund",
+          "Shopping": "UTI Money Market Fund"
+        },
+        "retMix": {
+          "equity": 100,
+          "debt": 0,
+          "gold": 0,
+          "cash": 0
+        },
+        "retFunds": [
+          {
+            "name": "Invesco India Large & Mid Cap Fund",
+            "kind": "Equity",
+            "monthly": 30000,
+            "value": 0,
+            "note": "Large & mid cap."
+          },
+          {
+            "name": "Parag Parikh Flexi Cap Fund",
+            "kind": "Equity",
+            "monthly": 30000,
+            "value": 0,
+            "note": "Flexi cap."
+          },
+          {
+            "name": "HDFC Flexi Cap Fund",
+            "kind": "Equity",
+            "monthly": 30000,
+            "value": 0,
+            "note": "Flexi cap."
+          },
+          {
+            "name": "Bandhan Small Cap Fund",
+            "kind": "Equity",
+            "monthly": 30000,
+            "value": 0,
+            "note": "Small cap: among the best performers over 5 years, P/E about 15."
+          },
+          {
+            "name": "Invesco QQQ (Nasdaq-100, US)",
+            "kind": "Equity",
+            "monthly": 20000,
+            "value": 0,
+            "note": "US investing: may rise as we grow familiar with it."
+          }
+        ]
+      },
+      "monthlyFrom": {
+        "Salary account": [
+          "Transport & fuel",
+          "Subscriptions & software",
+          "LIC premium",
+          "Bank & card charges",
+          "Classes & entertainment"
+        ]
+      },
+      "goals": [
+        {
+          "match": "home",
+          "hold": true,
+          "monthly": 0,
+          "suggest": null,
+          "note": "On hold from November 2026: the ₹2 L a month goes to building the business instead."
+        },
+        {
+          "add": {
+            "name": "Building the business",
+            "amount": 4800000,
+            "year": 2028,
+            "inflation": 0,
+            "note": "Business reserve: ₹2 L a month into Quantum Liquid Fund. Target amount and date to confirm.",
+            "alloc": 0,
+            "monthly": 200000,
+            "mix": {
+              "equity": 0,
+              "debt": 0,
+              "gold": 0,
+              "cash": 100
+            },
+            "funds": [
+              {
+                "name": "Quantum Liquid Fund",
+                "kind": "Cash / liquid",
+                "monthly": 200000,
+                "value": 0,
+                "note": "About ₹530 Cr AUM: one of the oldest and lowest-risk liquid funds, slightly lower returns."
+              }
+            ],
+            "loan": {
+              "on": false,
+              "down": 20,
+              "rate": 8.5,
+              "years": 20
+            },
+            "suggest": null,
+            "hold": false
+          }
+        }
+      ],
+      "fitSavings": true
+    }
+  ]
 }

@@ -39,6 +39,7 @@ export function highlightItems(s = state) {
   if (pr.firstGap) add('bad', 'Money runs short at age ' + pr.firstGap.age, 'In ' + pr.firstGap.year + ', investments no longer cover spending and goal costs.', 'future', 'proj');
   else if (retOk) add('good', 'Money lasts to age ' + s.end, 'Investments cover spending every year of the plan.', 'future', 'proj');
   s.goals.map((g, i) => ({ g, i, q: goalPlan(g, s) })).sort((a, b) => a.g.year - b.g.year).forEach(({ g, i, q }) => {
+    if (g.hold) return;
     const want = q.suggest ?? q.need, short = want !== null ? want - g.monthly : 0;
     if (q.ok) add('good', esc(g.name) + ' is on track', 'For ' + g.year + ', with ' + money(g.monthly) + ' a month.', 'gopen|' + i, 'dash', 'goals', 'proj');
     else add(q.share >= P.NEARLY ? 'warn' : 'bad', esc(g.name) + ': ' + Math.round(q.share) + '% of the way', (short > 1 ? 'About ' + money(short) + ' a month more' : 'A little more') + ' gets it there by ' + g.year + '.', 'gopen|' + i, 'dash', 'goals', 'proj');

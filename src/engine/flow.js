@@ -9,11 +9,11 @@ import { totals } from '@/engine/totals';
 import { LIQUID } from '@/plan/lists';
 
 export function moneyFlow(s){
-  const t=totals(s),pots=s.budget.filter(b=>b.annual),mon=s.budget.filter(b=>!b.annual);
-  const funds=LIQUID.map(name=>{const p=pots.filter(b=>b.fund===name);return{name,pots:p,monthly:sum(p,b=>b.amount)}});
+  const t=totals(s),pots=s.budget.filter(b=>b.annual),mon=s.budget.filter(b=>!b.annual&&b.account!=='Salary account'),own=s.budget.filter(b=>!b.annual&&b.account==='Salary account');
+  const funds=LIQUID.map(name=>{const p=pots.filter(b=>b.fund===name);return{name,scheme:s.liquidNames?.[name]||'',pots:p,monthly:sum(p,b=>b.amount)}});
   const kept=pots.filter(b=>!LIQUID.includes(b.fund));
-  return{t,
+  return{t,own,
     basic:['Essential','Required','Additional'].map(k=>({name:k,monthly:sum(mon.filter(b=>b.priority===k),b=>b.amount)})),
     funds,kept:{pots:kept,monthly:sum(kept,b=>b.amount)},toFunds:sum(funds,f=>f.monthly),
-    invest:[{name:'Retirement',monthly:retMonthly(s)},...s.goals.filter(g=>g.monthly>0).map(g=>({name:g.name,monthly:g.monthly})),{name:unallocated(s)<0?'Beyond monthly investing':'Not given a job yet',monthly:unallocated(s),spare:true}].filter(x=>Math.abs(x.monthly)>=1||!x.spare)};
+    invest:[{name:'Retirement',monthly:retMonthly(s),funds:(s.retFunds||[]).filter(f=>f.monthly>0)},...s.goals.filter(g=>g.monthly>0).map(g=>({name:g.name,monthly:g.monthly,funds:(g.funds||[]).filter(f=>f.monthly>0)})),{name:unallocated(s)<0?'Beyond monthly investing':'Not given a job yet',monthly:unallocated(s),spare:true}].filter(x=>Math.abs(x.monthly)>=1||!x.spare)};
 }
