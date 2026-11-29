@@ -31,7 +31,22 @@ if ('IntersectionObserver' in window) {
   pics.forEach(p => io.observe(p));
 } else pics.forEach(p => p.classList.add('play'));
 
-/* 4. Early list */
+/* 4. The main picture: starts as the pile, comes together once when it scrolls into view; Before / With a plan replay it */
+const pic = document.getElementById('pic'), piccap = document.getElementById('piccap'), segs = document.querySelectorAll('.toppic [data-s]');
+if (pic) {
+  const CAPS = { before: '<b>Each piece on its own, all over the place.</b> Spending leaks, tax bills fly about, cover is too small, the loan weighs you down and investments stay small. Your goals get what is left.',
+               after: '<b>Everything works together for your goals.</b> Spending trimmed, loans lighter, tax lower, cover the right size, investing maximised. Each choice is checked against the others, and more of your money flows into what matters.' };
+  const show = st => { pic.classList.toggle('before', st === 'before'); segs.forEach(b => b.classList.toggle('on', b.dataset.s === st)); piccap.innerHTML = CAPS[st]; };
+  let touched = false;
+  segs.forEach(b => b.addEventListener('click', () => { touched = true; show(b.dataset.s); }));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) show('after');
+  else {
+    show('before');
+    new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { setTimeout(() => { if (!touched) show('after'); }, 700); io.disconnect(); } }, { threshold: .5 }).observe(pic);
+  }
+}
+
+/* 5. Early list */
 const form = document.getElementById('early');
 if (form) form.addEventListener('submit', async ev => {
   ev.preventDefault();
