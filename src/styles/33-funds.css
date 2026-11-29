@@ -29,3 +29,12 @@
 .fd-nums .fd-size b{font-size:14px;font-weight:500;color:#4a4458;margin-top:4px}
 .nav-short{display:none}nav button span.nav-short,nav button span.nav-long{font-size:inherit}
 @media(max-width:600px){.nav-long{display:none}.nav-short{display:inline}.fd-sum{grid-template-columns:1fr 1fr}.fd-sum b{font-size:18px}}
+/* the switch for the yearly raise in SIPs (src/ui/sections/retirement.js) */
+.steprow{margin:6px 0 2px}
+.steptoggle{display:inline-flex;align-items:center;gap:9px;cursor:pointer;font-size:13.5px;font-weight:500}
+.steptoggle input{position:absolute;opacity:0;width:1px;height:1px}
+.st-track{width:36px;height:20px;background:#d6d0e0;position:relative;flex:none;transition:background .15s}
+.st-track:after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;background:#fff;transition:left .15s}
+.steptoggle input:checked+.st-track{background:var(--purple)}
+.steptoggle input:checked+.st-track:after{left:19px}
+.steptoggle input:focus-visible+.st-track{outline:2px solid var(--purple);outline-offset:2px}
