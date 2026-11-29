@@ -13,6 +13,7 @@ import { esc } from '@/ui/utils/dom';
 import { money, monthName } from '@/ui/utils/format';
 
 const KEEP = 'Yearly spends account', fundLabel = f => f + ' liquid fund';
+export const potLabel = f => state.liquidNames?.[f] ? state.liquidNames[f] + ' (' + f + ')' : fundLabel(f);
 /* whose account each one is, when the plan names them (seed "owners": salary, basic, yearly) */
 export const ownerOf = k => SEED.owners?.[k] || '';
 const who = k => ownerOf(k) ? `<span class="mf-owner">${esc(ownerOf(k))}</span>` : '';
@@ -48,9 +49,9 @@ export function yearlySplit(e) {
   const parts = [...f.funds.map((x, i) => ({ name: fundLabel(x.name), sub: x.scheme, v: x.monthly, c: FUND_SHADES[i] })), { name: 'Stays in account 2', v: f.kept.monthly, c: '#d9d2e0' }];
   const bar = `<div class="mf-bar" role="img" aria-label="${parts.map(p => p.name + ' ' + Math.round(p.v / total * 100) + '%').join(', ')}">${parts.filter(p => p.v > 0).map(p => `<span style="flex:${p.v};background:${p.c}"></span>`).join('')}</div>
    <div class="mf-barkey">${parts.map(p => `<div><i style="background:${p.c}"></i><span>${esc(p.name)}${p.sub ? `<em>${esc(p.sub)}</em>` : ''}</span><b>${money(p.v, true)}</b><small>${Math.round(p.v / total * 100)}% · ${money(p.v * 12, true)} a year</small></div>`).join('')}</div>`;
-  const opts = [KEEP, ...LIQUID.map(fundLabel)];
+  const opts = [KEEP, ...LIQUID.map(potLabel)];
   const rows = s.budget.map((b, i) => ({ b, i })).filter(x => x.b.annual).map(({ b, i }) => {
-    const v = e.budget[i].amount, where = b.fund ? fundLabel(b.fund) : KEEP;
+    const v = e.budget[i].amount, where = b.fund ? potLabel(b.fund) : KEEP;
     return [nmc(b.name), vc(money(v, true), 'm'), vc(money(v * 12, true), 'm'), sIn(`data-fund="${i}"`, opts, where, 'Where ' + b.name + ' is kept')];
   });
   return bar + `<div class="mf-split">${lrows('minmax(0,1fr) 96px 110px 270px', ['Pot', '>Per month', '>A year', 'Kept in'], rows, 'one')}</div>` +

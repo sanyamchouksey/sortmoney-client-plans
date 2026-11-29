@@ -554,5 +554,54 @@
       ],
       "fitSavings": true
     }
-  ]
+  ],
+  "fundNotes": {
+    "Nippon India Money Market Fund": {
+      "kind": "Money market fund",
+      "size": "₹18,000 Cr",
+      "why": "One of the largest money market funds, so money goes in and comes out easily, even in a busy market. It holds the Travel pot."
+    },
+    "Axis Money Market Fund": {
+      "kind": "Money market fund",
+      "size": "₹18,000 Cr",
+      "why": "Just as large, and from a different fund house than the Travel pot. It holds the Gadgets & home upkeep pot."
+    },
+    "UTI Money Market Fund": {
+      "kind": "Money market fund",
+      "size": "₹15,000 Cr",
+      "why": "A large fund from a third fund house, so no single company holds all the pot money. It holds the Clothes & shopping pot."
+    },
+    "Quantum Liquid Fund": {
+      "kind": "Liquid fund",
+      "size": "₹530 Cr",
+      "goal": "A reserve for the business, building up by ₹2 L a month so it is there when the business needs it",
+      "purpose": "The business may need this money at short notice, so it must not fall in value. Liquid funds hold loans of up to 91 days only, and money usually reaches the bank the next working day.",
+      "why": "One of the oldest liquid funds, run for the lowest risk: it lends only to the safest borrowers. Returns are slightly lower than bigger liquid funds, a fair price for safety with business money."
+    },
+    "Bank of India Liquid Fund": {
+      "kind": "Liquid fund",
+      "size": "₹2,300 Cr",
+      "why": "A steady, mid-sized liquid fund with no red flags in what it holds. It sits with a different fund house from the pots and the business reserve, so emergency money is kept apart from everything else."
+    },
+    "Invesco India Large & Mid Cap Fund": {
+      "kind": "Large & mid cap",
+      "why": "The core of the long-term money. It must hold at least 35% in India’s 100 largest companies and 35% in the next 150, mixing steadiness with growth."
+    },
+    "Parag Parikh Flexi Cap Fund": {
+      "kind": "Flexi cap",
+      "why": "Free to pick companies of any size, and can hold some shares outside India too. Known for a patient, long-term style."
+    },
+    "HDFC Flexi Cap Fund": {
+      "kind": "Flexi cap",
+      "why": "A second flexi cap from a different fund house, so the long-term result doesn’t rest on one fund manager’s choices."
+    },
+    "Bandhan Small Cap Fund": {
+      "kind": "Small cap",
+      "why": "Small companies can grow the fastest, but swing the most, so this is about a fifth of the long-term money, not more. One of the best-performing small cap funds over the last 5 years, and still reasonably priced (P/E about 15)."
+    },
+    "Invesco QQQ (Nasdaq-100, US)": {
+      "kind": "US index ETF",
+      "why": "Tracks the Nasdaq-100: the 100 largest non-financial companies on the US Nasdaq exchange, such as Apple, Microsoft and Nvidia. It adds a second country and the dollar. It starts at ₹20,000 a month and may rise as you get used to US investing."
+    }
+  }
 }

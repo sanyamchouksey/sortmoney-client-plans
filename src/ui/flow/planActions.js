@@ -19,6 +19,8 @@ export function planAction2(a){
  if(a==='gret'){goTo('goals',{fold:'gret'});return true}
  if(a==='owe'){goTo('own',{fold:'owe'});return true}
  if(a.startsWith('gopen|')){goTo('goals',{fold:'g'+a.slice(6)});return true}
+ if(a.startsWith('flowfold|')){goTo('cash',{fold:a.slice(9)});return true}
+ if(a.startsWith('fdjump|')){goTo('funds',{fold:a.slice(7)});return true}
  if(a.startsWith('popen|')){goTo('protect',{fold:a.slice(6)});return true}
  if(a.startsWith('edit|')){const k=a.slice(5);setEditL(editL===k?'':k);render();return true}
  if(a.startsWith('add|')){addItem(a.slice(4));return true}
