@@ -9,6 +9,7 @@
                   row goes back to account 1
      goals        [{ match, hold, monthly, suggest, note }]: change goals whose name contains `match`
                   (case does not matter); [{ add: {goal} }] adds a goal, or updates the one with the same name
+     removeGoals  [names]: remove goals whose name contains any of these (case does not matter)
      fitSavings   true: if savings are given out beyond what is listed, lower the retirement savings to fit */
 
 import { savings } from '@/engine/standing';
@@ -28,6 +29,7 @@ export function withUpdates(plan) {
       const own = (u.monthlyFrom['Salary account'] || []);
       s.budget = s.budget.map(b => b.annual ? b : { ...b, account: own.some(n => n.toLowerCase() === b.name.toLowerCase()) ? 'Salary account' : 'Basic spends account' });
     }
+    if (Array.isArray(u.removeGoals)) s.goals = s.goals.filter(x => !u.removeGoals.some(m => has(x.name, m)));
     for (const g of Array.isArray(u.goals) ? u.goals : []) {
       if (g.add) {
         const i = s.goals.findIndex(x => x.name.toLowerCase() === g.add.name.toLowerCase());

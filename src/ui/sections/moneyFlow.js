@@ -26,7 +26,7 @@ const drop = label => `<i class="mf-drop" aria-hidden="true"><span>${label}</spa
 
 export function flowChart(e) {
   const f = moneyFlow(e), t = f.t, w = e.salary + e.spouse + e.freelance + e.other;
-  const funds = f.funds.map((x, i) => `<li><div class="mf-kid mf-fund" style="--fc:${FUND_SHADES[i]}"><div class="mf-fhead"><span class="mf-kname">${esc(fundLabel(x.name))}</span>${amt(x.monthly)}</div>${x.scheme ? `<div class="mf-scheme">${esc(x.scheme)}</div>` : ''}
+  const funds = f.funds.map((x, i) => `<li><div class="mf-kid mf-fund" style="--fc:${FUND_SHADES[i]}"><div class="mf-fhead"><span class="mf-kname">${x.scheme ? `<mark class="mf-fundname">${esc(x.scheme)}</mark>` : esc(fundLabel(x.name))}</span>${amt(x.monthly)}</div>${x.scheme ? `<div class="mf-scheme">For the ${esc(x.name)} pot</div>` : ''}
    <div class="mf-fpots">${x.pots.length ? x.pots.map(b => `<span>${esc(b.name)}</span>`).join('') : '<em>No pot kept here yet</em>'}</div>
    <div class="mf-swap"><span>↓ SIP from account 2</span><span>↑ Redeem to account 2</span></div></div></li>`).join('');
   const kept = `<li><div class="mf-kid mf-stay"><div class="mf-fhead"><span class="mf-kname">Stays in account 2</span>${amt(f.kept.monthly)}</div><div class="mf-fpots">${f.kept.pots.map(b => `<span>${esc(b.name)}</span>`).join('') || '<em>Nothing</em>'}</div></div></li>`;

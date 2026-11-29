@@ -40,7 +40,7 @@ export function fundsView() {
     'Money for bills that come a few times a year: ' + mf.funds.filter(x => x.monthly > 0).map(x => `<b>${x.pots.map(p => esc(p.name)).join(', ')}</b>`).join('; ') + '. Each goes in by SIP from account 2 on the 1st, and is taken out back to account 2 when its bill is due.',
     'These bills are months away, not years, so the money must not fall in value. Money market funds hold short loans of up to a year to banks and large companies: very low risk, and usually a little more than a savings account. Using a different fund house for each pot spreads the risk.',
     pots, ['See it in Money flow', 'flowfold|mfsplit']]);
-  if (s.emergencyFund || s.emergencyCash > 0) G.push(['fd-emergency', 'Emergency money', 'for a job loss or a medical bill',
+  if (s.emergencyFund) G.push(['fd-emergency', 'Emergency money', 'for a job loss or a medical bill',
     'A cushion of ' + money(s.emergencyCash || 0) + ' for a job loss, a medical bill or an urgent repair, kept apart from everything else so it is never spent by accident.',
     'It has to be there at a day’s notice, whatever the markets are doing. Liquid funds hold loans of up to 91 days only, so the value barely moves; money usually reaches the bank the next working day, and up to ₹50,000 can be taken out instantly.',
     s.emergencyFund ? [{ name: s.emergencyFund, kind: 'Liquid fund', lump: s.emergencyCash || 0 }] : [], ['See it in Protection', 'popen|pem']]);

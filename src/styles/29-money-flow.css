@@ -146,3 +146,7 @@ b.t-salary,b.t-basic,b.t-yearly,b.t-invest{font-weight:600}
 .mf-sips li{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
 .mf-sips span{color:#4a4458;min-width:0;overflow-wrap:anywhere}.mf-sips b{color:var(--t-invest);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mf-barkey em{display:block;font-style:normal;font-size:10.5px;color:var(--muted)}
+
+/* the exact fund names stand out */
+.mf-fundname{background:#fff3c4;color:var(--ink);padding:1px 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.mf-sips span{color:var(--ink);font-weight:600;font-size:12px}

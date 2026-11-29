@@ -436,8 +436,12 @@
     "workbook": "https://docs.google.com/spreadsheets/d/106aQM82GJYFcOo5OimW7g19jtOADf1hajqWfxTVzJ40/edit",
     "folder": "https://drive.google.com/drive/folders/1jkRfOtT01qrDS85NYFZGCc659OIgOqCC"
   },
-  "emergencyFund": "",
-  "liquidNames": {},
+  "emergencyFund": "Bank of India Liquid Fund",
+  "liquidNames": {
+    "Travel": "Nippon India Money Market Fund",
+    "Gadgets & home upkeep": "Axis Money Market Fund",
+    "Shopping": "UTI Money Market Fund"
+  },
   "owners": {
     "salary": "Yash · Axis current",
     "basic": "Rashmi · HDFC savings",
@@ -551,6 +555,32 @@
             "hold": false
           }
         }
+      ],
+      "fitSavings": true
+    },
+    {
+      "id": "2026-11-30-funds-and-home",
+      "set": {
+        "emergencyCash": 1200000,
+        "emergencyFund": "Bank of India Liquid Fund",
+        "liquidNames": {
+          "Travel": "Nippon India Money Market Fund",
+          "Gadgets & home upkeep": "Axis Money Market Fund",
+          "Shopping": "UTI Money Market Fund"
+        }
+      },
+      "monthlyFrom": {
+        "Salary account": [
+          "Transport & fuel",
+          "Subscriptions & software",
+          "LIC premium",
+          "Bank & card charges",
+          "Classes & entertainment"
+        ]
+      },
+      "removeGoals": [
+        "home",
+        "house"
       ],
       "fitSavings": true
     }

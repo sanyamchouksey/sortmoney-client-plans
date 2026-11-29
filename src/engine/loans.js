@@ -22,5 +22,5 @@ export function goalLoan(g, s) {
 
 /* All goal EMIs paid in a calendar year (₹ for the year). */
 export function emiInYear(s, year) {
-  return (s.goals || []).reduce((a, g) => { const l = goalLoan(g, s); return a + (l.on && year >= l.from && year <= l.to ? l.emi * 12 : 0); }, 0);
+  return (s.goals || []).reduce((a, g) => { if (g.hold) return a; const l = goalLoan(g, s); return a + (l.on && year >= l.from && year <= l.to ? l.emi * 12 : 0); }, 0);
 }
