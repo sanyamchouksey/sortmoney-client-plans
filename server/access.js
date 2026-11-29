@@ -8,7 +8,9 @@
    - Only the page code and styles (no client figures) are open to everyone: /_next/static/…, /plan-app.js,
      and the Vihaan plan's simulation API (/vihaan/api/v1/simulations).
    - A plan can also be plain pages in public/<client>/ (Vihaan: public/vihaan/), behind the same gate.
-   - Everything else, including the home page that lists the clients, is "not found" online.
+   - The public home page of sortmoney.co (/, /home/…, /early-list, /home-event) is open to everyone: server/home.js.
+     The Next.js page that lists the clients is never served online.
+   - Everything else is "not found" online.
    - Sample plans (SAMPLES below, for example /corporatesample) hold made-up figures and open without a password.
      They have no online copy, so each visitor's changes stay in their own browser and the sample stays as it is.
    - Adviser tools (TOOLS below, for example /concentrationcheck) are plain pages in public/<tool>/, built in SortMomey.
@@ -18,6 +20,7 @@
 
 import { PASSWORDS } from './passwords.js';
 import { planData } from './plans.js';
+import { home, isHome } from './home.js';
 
 // /vihaan/api/v1/simulations runs portfolio simulations from market data only (no client figures); it stays open so a
 // copy of the Vihaan pages opened from disk can still call it (server/vihaan/api.js).
@@ -73,6 +76,7 @@ ${wrong ? '<p class="err" role="alert">That password didn’t match. Please try 
 export async function gate({ request, next, env }) {
   const url = new URL(request.url), path = url.pathname;
   if (PUBLIC.some(r => r.test(path))) return next();
+  if (isHome(path)) return home(request, env, next);
 
   // /yashkarwa, /yashkarwa.txt, /yashkarwa/… all belong to the plan "yashkarwa"
   const id = (path.split('/')[1] || '').replace(/\.(html|txt)$/, '').toLowerCase();

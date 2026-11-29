@@ -1,0 +1,437 @@
+<!doctype html>
+<!-- TODO(compliance): sort.money is not SEBI-registered yet; every registration-dependent string is behind SORT.REGISTERED
+     in config.js. After registration, every advertisement (this page included) needs approval or reporting through BASL,
+     as applicable once the Common Advertisement Code is notified. Have the final copy reviewed before each change. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sort.money — Plan your money as one picture</title>
+<meta name="description" content="See how looking at all your money together helps you decide what to spend, what to protect and what to change.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sortmoney.co/">
+<meta property="og:title" content="sort.money — Plan your money as one picture">
+<meta property="og:description" content="See how looking at all your money together helps you decide what to spend, what to protect and what to change.">
+<meta property="og:image" content="https://sortmoney.co/home/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/home/pebbles.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* sort.money design language: tokens from difference.sortmoney.co (house style v2, ~/Desktop/Sort.style) */
+:root{
+  --font:'Montserrat','Montserrat Fallback',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ink:#1b2a35; --muted:#6a6477; --paper:#fff;
+  --line:#e7e0ed; --edge:#ebe5f0; --row-line:#f1ebf6; --track:#ede6f4;
+  --purple:#8629ec; --purple-deep:#6417bd; --purple-hover:#7a1fe0;
+  --purple-2:#b98af5; --purple-3:#ddc9fa; --purple-4:#cfc6da;
+  --lilac:#f0e5ff; --hover:#f4ecff; --selected:#f1e7ff;
+  --ctl-bg:#f7f2ff; --ctl-edge:#d9c5f5; --ctl-line:#b594ea;
+  --green:#00e29a; --green-ink:#009467; --green-tint:#e6fcf4; --green-border:#8ef0cc;
+  --pink:#ff2782;  --pink-ink:#e8006f;  --pink-tint:#ffedf4;  --pink-border:#ffb3d2;
+  --amber:#ff9e1b; --amber-ink:#b86800; --amber-tint:#fff4e3; --amber-border:#ffd08f;
+  --cyan:#00b2d4;  --cyan-ink:#00768d;  --cyan-tint:#e3f8fc;
+}
+/* size-adjusted fallback so the page does not jump when Montserrat arrives */
+@font-face{font-family:'Montserrat Fallback';src:local('Arial');size-adjust:112%;ascent-override:86%;descent-override:22%;line-gap-override:0%}
+*,*::before,*::after{box-sizing:border-box;border-radius:0!important}
+html,body{margin:0}
+body{font:400 15px/1.5 var(--font);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+svg text{font-family:var(--font)}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 6px}
+.top img{display:block;width:132px;height:auto}
+.top nav{display:flex;gap:8px}
+@media (max-width:600px){.top nav{display:none}.top{padding:10px 0 2px}.top img{width:116px}}
+
+/* buttons: anything clickable looks like one */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;background:var(--purple);color:#fff;font-size:14px;font-weight:600;line-height:1.3;text-decoration:none;border:1px solid var(--purple);box-shadow:0 2px 0 var(--purple-deep);cursor:pointer;text-align:center}
+.btn:hover{background:var(--purple-hover)}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.light{background:#fff;color:#38264d;border-color:var(--ctl-line);box-shadow:0 2px 0 var(--ctl-edge)}
+.btn.light:hover{background:var(--hover)}
+.btn.sm{padding:7px 12px;font-size:12px}
+.arrow::after{content:'';width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-left:2px}
+
+/* expanders: <details> whose summary is a button */
+details.x{margin-top:10px}
+details.x>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;font-size:14px;font-weight:600;background:#fff;color:#38264d;border:1px solid var(--ctl-line);box-shadow:0 2px 0 var(--ctl-edge)}
+details.x>summary::-webkit-details-marker{display:none}
+details.x>summary:hover{background:var(--hover)}
+details.x>summary::after{content:'';width:10px;min-width:10px;height:6px;flex:0 0 auto;background:var(--purple);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .15s}
+details.x[open]>summary::after{transform:rotate(180deg)}
+details.x[open]>summary{background:var(--selected)}
+.xbody{border:1px solid var(--ctl-line);border-top:0;padding:12px 14px;font-size:14px}
+.xbody p+p{margin-top:8px}
+
+/* tags and boxes */
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.2px;padding:3px 8px;color:var(--cyan-ink);background:#fff;border:1.5px solid color-mix(in srgb,var(--cyan) 55%,#fff);box-shadow:0 2px 0 color-mix(in srgb,var(--cyan) 30%,#fff)}
+.box{background:#fff;border:1.5px solid color-mix(in srgb,var(--c,var(--purple)) 55%,#fff);box-shadow:0 2px 0 color-mix(in srgb,var(--c,var(--purple)) 30%,#fff);padding:12px 14px}
+
+/* sections */
+section{padding:22px 0 6px}
+section+section{border-top:1px solid var(--row-line);margin-top:18px}
+.kicker{font-size:12px;font-weight:600;color:var(--purple);margin-bottom:6px}
+h1{font:600 clamp(22px,5.6vw,30px)/1.18 var(--font);letter-spacing:-.4px;margin:8px 0 6px}
+h2{font:600 clamp(19px,4.6vw,23px)/1.25 var(--font);letter-spacing:-.3px;margin-bottom:10px}
+.sub{font-size:14px;color:var(--muted);max-width:560px}
+.lead{font-size:15px}
+
+/* hero */
+.hero{padding-top:6px}
+.story{margin-top:12px;display:grid;gap:12px}
+.story ol{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14px}
+.story li{display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:start}
+.story li b.n{font-size:11px;font-weight:700;color:var(--purple);border:1.5px solid var(--purple-3);display:grid;place-items:center;height:20px}
+.story q{quotes:none;font-weight:600}
+.story q::before{content:'“'}.story q::after{content:'”'}
+.ill{display:block;width:100%;height:auto;max-width:360px}
+@media (min-width:680px){.story{grid-template-columns:1fr 330px;align-items:center;gap:20px}}
+.then{font-size:13px;color:var(--muted);margin-top:10px;font-style:italic}
+
+/* animation: plays once on scroll-in, under 600 ms; reduced motion shows the final state */
+.grow{transform-box:fill-box;transform-origin:50% 100%;transition:transform .5s ease-out}
+.slide{transform-box:fill-box;transition:transform .5s ease-out,opacity .5s ease-out}
+.js .ill:not(.play) .grow{transform:scaleY(0)}
+.js .ill:not(.play) .slide{transform:translate(-40px,30px);opacity:0}
+@media (prefers-reduced-motion:reduce){.grow,.slide{transition:none!important}.js .ill .grow,.js .ill .slide{transform:none!important;opacity:1!important}}
+
+/* who is on your side */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.vs .box{padding:10px 12px}
+.vs h3{font-size:14px;font-weight:700;margin:6px 0 4px;line-height:1.3}
+.vs dl{margin:0;font-size:13px;line-height:1.4}
+.vs dt{font-size:11px;color:var(--muted);margin-top:8px}
+.vs dd{margin:1px 0 0}
+.vs svg{display:block;width:100%;height:auto}
+.one{margin-top:12px;font-size:14px}
+.one b{color:var(--green-ink)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* what's on your mind */
+.minds{display:grid;gap:10px;margin-top:4px}
+.minds details.x{margin:0}
+.minds summary{justify-content:flex-start!important;font-size:15px!important;padding:12px 14px!important}
+.minds summary svg{width:40px;height:40px;flex:0 0 40px}
+.minds summary span{flex:1}
+
+/* how it works */
+.steps{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:13px;font-weight:600;text-align:center}
+.steps li small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+
+/* next step */
+.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.beside{font-size:13px;color:var(--muted);margin-top:8px}
+form.early{margin-top:12px;display:grid;gap:10px;max-width:460px}
+form.early label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+form.early input,form.early select{width:100%;padding:10px 12px;background:var(--ctl-bg);border:1px solid var(--ctl-line);box-shadow:0 2px 0 var(--ctl-edge);font-size:15px}
+form.early input:focus,form.early select:focus{background:#fff;border-color:var(--purple);outline:none}
+form.early .consent{font-size:12px;color:var(--muted)}
+.ok{color:var(--green-ink);font-weight:600;font-size:14px}
+.err{color:var(--pink-ink);font-size:13px}
+[hidden]{display:none!important}
+
+/* registration switch: static fallback is the unregistered copy */
+[data-registered="true"]{display:none!important}
+.reg [data-registered="true"]{display:revert!important}
+.reg [data-registered="false"]{display:none!important}
+
+footer{margin-top:30px;border-top:1px solid var(--line);padding:18px 0 34px;font-size:12px;color:var(--muted)}
+footer .links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px}
+footer a{color:var(--ink)}
+footer p+p{margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/" aria-label="sort.money home"><img src="/home/logo.svg" width="132" height="41" alt="sort.money"></a>
+  <nav aria-label="Tools">
+    <a class="btn light sm" href="#how">How it works</a>
+    <a class="btn light sm arrow" href="https://difference.sortmoney.co" data-track="see_numbers_click">See the numbers</a>
+  </nav>
+</header>
+
+<main>
+<!-- Beat 1: the decision -->
+<section class="hero" aria-labelledby="h1">
+  <span class="tag">Example family</span>
+  <h1 id="h1">Can we take that weekend trip and still pay the school fees on time?</h1>
+  <p class="sub" data-registered="false">sort.money helps you see which money is already spoken for, what you can enjoy today, and what to change when life gets in the way.</p>
+  <p class="sub" data-registered="true">Your sort.money adviser helps you see which money is already spoken for, what you can enjoy today, and what to change when life gets in the way.</p>
+  <div class="story">
+    <ol>
+      <li><b class="n">1</b><span>After bills, loan payments and usual savings, this family has <b class="num">₹14,000</b> left this month. The trip costs <b class="num">₹4,000</b>.</span></li>
+      <li><b class="n">2</b><span><q>We have enough in the bank to book it. But how much of that belongs to the school?</q></span></li>
+      <li><b class="n">3</b><span>Together they check the fee, when it's due and what's already saved. They set aside <b class="num">₹10,000</b> each payday for school.</span></li>
+      <li><b class="n">4</b><span><q>Yes. With the school money set aside, we can spend ₹4,000 on the trip.</q></span></li>
+    </ol>
+    <!-- I-1 -->
+    <svg class="ill" viewBox="0 -12 340 190" role="img" aria-label="₹14,000 left this month, split into ₹10,000 set aside for school and ₹4,000 for the trip">
+      <text x="67" y="40" text-anchor="middle" font-size="11" fill="#6a6477">Left this month</text>
+      <rect x="8" y="50" width="118" height="80" fill="#fff" stroke="#1b2a35" stroke-width="2"/>
+      <path d="M8 50 67 90 126 50" fill="none" stroke="#1b2a35" stroke-width="2" stroke-linejoin="miter"/>
+      <text x="67" y="120" text-anchor="middle" font-size="18" font-weight="700" fill="#1b2a35">₹14,000</text>
+      <path d="M120 48C140 10 180 -4 205 20M120 48C160 -16 262 -14 291 20" fill="none" stroke="#b594ea" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="square"/>
+      <path d="M176 30V150H234V30M262 30V150H320V30" fill="none" stroke="#1b2a35" stroke-width="2" stroke-linecap="square"/>
+      <rect class="grow" x="178" y="42" width="54" height="107" fill="#8629ec"/>
+      <rect class="grow" x="264" y="106" width="54" height="43" fill="#00e29a"/>
+      <g fill="none" stroke="#fff" stroke-width="2"><path d="M201 70v-4a4 4 0 0 1 8 0v4"/><rect x="198" y="70" width="14" height="11" fill="#fff"/></g>
+      <text x="205" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">₹10,000</text>
+      <text x="291" y="133" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2a35">₹4,000</text>
+      <text x="205" y="169" text-anchor="middle" font-size="12" font-weight="600" fill="#1b2a35">School</text>
+      <text x="291" y="169" text-anchor="middle" font-size="12" font-weight="600" fill="#1b2a35">Trip</text>
+    </svg>
+  </div>
+  <details class="x" data-track="why_10000_open">
+    <summary>Why ₹10,000?</summary>
+    <div class="xbody"><p>The fee is <b class="num">₹1,20,000</b>. They already have <b class="num">₹30,000</b> saved. That leaves ₹90,000 across nine paydays, so ₹10,000 each payday.</p></div>
+  </details>
+</section>
+
+<!-- Beat 2: when life changes -->
+<section aria-labelledby="h2b" style="margin-top:8px">
+  <div class="kicker" id="h2b">When life changes <span class="tag" style="margin-left:6px">Example family</span></div>
+  <details class="x" data-track="scooter_open">
+    <summary>What if the scooter needs a ₹3,000 repair?</summary>
+    <div class="xbody">
+      <!-- I-2 -->
+      <svg class="ill" viewBox="0 0 340 172" role="img" aria-label="The ₹3,000 repair comes out of the trip money, leaving ₹1,000. The ₹10,000 school money stays locked and untouched.">
+        <path d="M30 26V146H88V26M126 26V146H184V26" fill="none" stroke="#1b2a35" stroke-width="2" stroke-linecap="square"/>
+        <rect x="32" y="38" width="54" height="107" fill="#8629ec"/>
+        <g fill="none" stroke="#fff" stroke-width="2"><path d="M55 66v-4a4 4 0 0 1 8 0v4"/><rect x="52" y="66" width="14" height="11" fill="#fff"/></g>
+        <text x="59" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">₹10,000</text>
+        <rect x="128" y="102" width="54" height="32" fill="none" stroke="#e8006f" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <rect class="grow" x="128" y="134" width="54" height="11" fill="#00e29a"/>
+        <text x="155" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2a35">₹1,000</text>
+        <path d="M186 110C212 106 226 92 236 82M226 80h11v11" fill="none" stroke="#e8006f" stroke-width="2" stroke-linecap="square"/>
+        <g class="slide"><circle cx="278" cy="66" r="34" fill="#e8006f" stroke="#1b2a35" stroke-width="2"/>
+        <text x="278" y="71" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">₹3,000</text></g>
+        <text x="278" y="122" text-anchor="middle" font-size="12" font-weight="600" fill="#1b2a35">Scooter repair</text>
+        <text x="59" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="#1b2a35">School</text>
+        <text x="155" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="#1b2a35">Trip</text>
+      </svg>
+      <p style="margin-top:8px">They keep the school money aside. That leaves <b class="num">₹1,000</b> for the weekend. They choose a day out nearby and look at the trip again next payday.</p>
+    </div>
+  </details>
+  <p class="then">A calculator gives you the first answer. A plan helps you with the second.</p>
+</section>
+
+<!-- Beat 3: who is on your side -->
+<section aria-labelledby="h3b">
+  <span class="tag">Example family</span>
+  <h2 id="h3b" style="margin-top:8px">The bank suggests a ₹50,000-a-year policy for their daughter's education. Should they take it?</h2>
+  <p class="lead">Looking at everything together changes the answer. The family has no pure life insurance. Her education is 12 years away. The policy locks the money in. Separating protection from saving does both jobs better.</p>
+  <!-- I-3 -->
+  <svg class="ill" style="max-width:420px;margin-top:12px" viewBox="0 0 340 214" role="img" aria-label="The same ₹50,000 a year. The bank's policy: ₹5 lakh of cover and the money locked in. Kept separate: ₹1 crore of cover, and the education money stays free.">
+    <text x="80" y="14" text-anchor="middle" font-size="12" font-weight="600" fill="#6a6477">The bank's policy</text>
+    <text x="260" y="14" text-anchor="middle" font-size="12" font-weight="600" fill="#6a6477">Kept separate</text>
+    <path d="M170 24V206" stroke="#e7e0ed" stroke-width="1.5"/>
+    <path d="M46 98A34 34 0 0 1 114 98Z" fill="#ede6f4" stroke="#1b2a35" stroke-width="2"/>
+    <text x="80" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2a35">₹5 lakh</text>
+    <path d="M198 98A62 62 0 0 1 322 98Z" fill="#e6fcf4" stroke="#009467" stroke-width="2"/>
+    <text x="260" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="#009467">₹1 crore</text>
+    <g fill="#fff" stroke="#1b2a35" stroke-width="2">
+      <circle cx="66" cy="110" r="6"/><rect x="59" y="118" width="14" height="22"/><circle cx="90" cy="110" r="6"/><rect x="83" y="118" width="14" height="22"/><circle cx="106" cy="122" r="4"/><rect x="101" y="128" width="10" height="12"/>
+      <circle cx="246" cy="110" r="6"/><rect x="239" y="118" width="14" height="22"/><circle cx="270" cy="110" r="6"/><rect x="263" y="118" width="14" height="22"/><circle cx="286" cy="122" r="4"/><rect x="281" y="128" width="10" height="12"/>
+    </g>
+    <path d="M20 140H150M200 140H330" stroke="#1b2a35" stroke-width="2"/>
+    <g stroke="#1b2a35" stroke-width="2" fill="#fff"><rect x="24" y="186" width="42" height="8"/><rect x="24" y="176" width="42" height="8"/><rect x="24" y="166" width="42" height="8"/></g>
+    <g fill="none" stroke="#1b2a35" stroke-width="2"><path d="M41 160v-5a4 4 0 0 1 8 0v5"/><rect x="38" y="158" width="14" height="10" fill="#fff"/></g>
+    <text x="74" y="176" font-size="11" font-weight="600" fill="#1b2a35">₹50,000 a year</text>
+    <text x="74" y="190" font-size="11" fill="#6a6477">locked in</text>
+    <g stroke="#1b2a35" stroke-width="2" fill="#fff"><rect x="196" y="186" width="34" height="8"/></g>
+    <path d="M213 184V152" stroke="#009467" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <text x="213" y="206" text-anchor="middle" font-size="10" fill="#6a6477">cover</text>
+    <path d="M262 164V196H316V164" fill="none" stroke="#1b2a35" stroke-width="2" stroke-linecap="square"/>
+    <g stroke="#1b2a35" stroke-width="1.5" fill="#00e29a"><rect x="270" y="186" width="38" height="8"/><rect x="270" y="177" width="38" height="8"/><rect x="270" y="168" width="38" height="8"/></g>
+    <text x="289" y="208" text-anchor="middle" font-size="10" font-weight="600" fill="#1b2a35">Her education</text>
+    <text x="289" y="160" text-anchor="middle" font-size="10" fill="#009467">not locked</text>
+  </svg>
+  <p class="one">The difference, in one line: for about the same ₹50,000 a year, family cover goes from ₹5 lakh to <b>₹1 crore</b>, and the education money is not locked in.</p>
+
+  <h3 style="font-size:15px;margin-top:18px">What to look for in anyone who advises you</h3>
+  <div class="vs">
+    <div class="box" style="--c:var(--purple-4)">
+      <!-- I-4 left -->
+      <svg viewBox="0 0 160 122" role="img" aria-label="A salesperson holds one product. The product company pays them a commission.">
+        <path d="M8 104V60l18 12V60l18 12V46h12v58Z" fill="#fff" stroke="#1b2a35" stroke-width="2" stroke-linejoin="miter"/>
+        <path d="M60 56C78 36 98 36 110 50M101 50h10V40" fill="none" stroke="#1b2a35" stroke-width="1.5" stroke-linecap="square"/>
+        <text x="86" y="30" text-anchor="middle" font-size="11" fill="#1b2a35">commission</text>
+        <circle cx="128" cy="62" r="8" fill="#fff" stroke="#1b2a35" stroke-width="2"/>
+        <rect x="116" y="74" width="24" height="30" fill="#fff" stroke="#1b2a35" stroke-width="2"/>
+        <rect x="100" y="80" width="20" height="16" fill="#ede6f4" stroke="#1b2a35" stroke-width="2"/>
+        <path d="M4 104H156" stroke="#1b2a35" stroke-width="2"/>
+      </svg>
+      <h3>Bank, agent or app</h3>
+      <dl>
+        <dt>Who pays them</dt><dd>The product company, through commission</dd>
+        <dt>What they look at</dt><dd>The product they're selling</dd>
+        <dt>When they check in</dt><dd>When there's something to sell</dd>
+      </dl>
+    </div>
+    <div class="box" style="--c:var(--purple)">
+      <!-- I-4 right -->
+      <svg viewBox="0 0 160 122" role="img" aria-label="An adviser sits with the family and looks at spending, loans, cover, goals and tax together. The family pays the adviser a fee.">
+        <path d="M14 22H146M80 22V52" stroke="#b594ea" stroke-width="1.5"/>
+        <g fill="#fff" stroke="#1b2a35" stroke-width="1.5">
+          <rect x="6" y="14" width="16" height="12"/>
+          <circle cx="44" cy="20" r="4.5"/><circle cx="51" cy="20" r="4.5"/>
+          <path d="M72 24a8 8 0 0 1 16 0Z"/>
+          <path d="M107 12v16M107 12h10v7h-10"/>
+          <path d="M138 12h14v16l-3.5-2-3.5 2-3.5-2-3.5 2Z"/>
+        </g>
+        <circle cx="32" cy="60" r="8" fill="#fff" stroke="#1b2a35" stroke-width="2"/>
+        <rect x="20" y="72" width="24" height="22" fill="#fff" stroke="#1b2a35" stroke-width="2"/>
+        <circle cx="112" cy="60" r="7" fill="#fff" stroke="#1b2a35" stroke-width="2"/>
+        <rect x="102" y="71" width="20" height="23" fill="#fff" stroke="#1b2a35" stroke-width="2"/>
+        <circle cx="136" cy="60" r="7" fill="#fff" stroke="#1b2a35" stroke-width="2"/>
+        <rect x="126" y="71" width="20" height="23" fill="#fff" stroke="#1b2a35" stroke-width="2"/>
+        <path d="M10 94H152" stroke="#1b2a35" stroke-width="2"/>
+        <path d="M118 104H48M56 99l-8 5 8 5" fill="none" stroke="#1b2a35" stroke-width="1.5" stroke-linecap="square"/>
+        <text x="84" y="120" text-anchor="middle" font-size="11" fill="#1b2a35">fee</text>
+      </svg>
+      <h3 data-registered="false">A fee-only adviser</h3>
+      <h3 data-registered="true">Your sort.money adviser</h3>
+      <dl>
+        <dt>Who pays them</dt><dd>Only you, a fixed fee</dd>
+        <dt>What they look at</dt><dd>All your money: spending, loans, cover, goals, tax</dd>
+        <dt>When they check in</dt><dd>Every year, and whenever life changes</dd>
+      </dl>
+    </div>
+  </div>
+  <p class="note" data-registered="false">We're building sort.money to work this way.</p>
+  <p class="note" data-registered="true">When markets fall, we help you stay with the plan you made together.</p>
+</section>
+
+<!-- Beat 4: what's on your mind -->
+<section aria-labelledby="h4b">
+  <h2 id="h4b">What's on your mind?</h2>
+  <div class="minds">
+    <details class="x" data-track="mind_q_1">
+      <summary>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 18 16 6h14v14L18 32Z" fill="#fff" stroke="#1b2a35" stroke-width="2" stroke-linejoin="miter"/><circle cx="25" cy="11" r="2" fill="#1b2a35"/><path d="M17 33s-4 4.5 0 5.5c4-1 0-5.5 0-5.5Z" fill="#e8006f"/></svg>
+        <span>Am I paying more than I need to?</span>
+      </summary>
+      <div class="xbody">
+        <p><span class="tag">Example</span></p>
+        <p>₹10 lakh in a fund that pays a commission costs about 1% a year more than the same fund without the commission. That is about <b class="num" style="color:var(--pink-ink)">₹10,000</b> this year, for the same fund.</p>
+        <p><a class="btn light sm arrow" href="https://difference.sortmoney.co/#funds">Check your own charges</a></p>
+      </div>
+    </details>
+    <details class="x" data-track="mind_q_2">
+      <summary>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="9" width="30" height="27" fill="#fff" stroke="#1b2a35" stroke-width="2"/><path d="M5 16h30M12 5v7M28 5v7" stroke="#1b2a35" stroke-width="2"/><g fill="#1b2a35"><rect x="9" y="20" width="5" height="5"/><rect x="17.5" y="20" width="5" height="5"/><rect x="9" y="28" width="5" height="5"/><rect x="26" y="28" width="5" height="5"/></g><rect x="26" y="20" width="5" height="5" fill="none" stroke="#b86800" stroke-width="1.5" stroke-dasharray="2 1.5"/><rect x="17.5" y="28" width="5" height="5" fill="none" stroke="#b86800" stroke-width="1.5" stroke-dasharray="2 1.5"/></svg>
+        <span>Could we manage a break between jobs?</span>
+      </summary>
+      <div class="xbody">
+        <p><span class="tag">Example family</span></p>
+        <p>Essential bills are <b class="num">₹40,000</b> a month. Savings set aside are <b class="num">₹2,40,000</b>. That covers about six months.</p>
+        <p>Check which insurance ends with the job. Health cover from an employer usually stops on the last day, so a family policy of your own matters.</p>
+        <p><a class="btn light sm arrow" href="https://difference.sortmoney.co/#cash">See how much spare cash you need</a></p>
+      </div>
+    </details>
+    <details class="x" data-track="mind_q_3">
+      <summary>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 11h12l3 3h17v21H4Z" fill="#fff" stroke="#1b2a35" stroke-width="2" stroke-linejoin="miter"/><circle cx="15" cy="25" r="4" fill="none" stroke="#1b2a35" stroke-width="2"/><path d="M19 25h12M27 25v4M31 25v3" stroke="#1b2a35" stroke-width="2"/></svg>
+        <span>Would my family know what to do in an emergency?</span>
+      </summary>
+      <div class="xbody">
+        <p>Would they know where the policy papers are, who to call to make a claim, and where the documents are kept? Most families find a gap or two.</p>
+        <p><a class="btn light sm arrow" href="https://difference.sortmoney.co/#family">Take the family protection check (10 questions)</a></p>
+      </div>
+    </details>
+  </div>
+  <p class="note">One decision usually touches spending, savings, insurance and goals. That's why we look at all of it together.</p>
+  <p style="margin-top:12px"><a class="btn light arrow" href="https://difference.sortmoney.co" data-track="see_numbers_click">Comfortable with numbers? See the numbers</a></p>
+</section>
+
+<!-- Beat 5: how it works -->
+<section id="how" aria-labelledby="h5b">
+  <h2 id="h5b">How it works</h2>
+  <p class="lead">Bring a decision. Work through your options together. Leave with an action and a date to look at it again.</p>
+  <details class="x" data-track="how_it_works_open">
+    <summary>The three steps</summary>
+    <div class="xbody">
+      <!-- I-6 -->
+      <svg class="ill" style="max-width:none" viewBox="0 0 340 62" aria-hidden="true">
+        <path d="M78 32H140M206 32H262" stroke="#b594ea" stroke-width="1.5"/>
+        <path d="M36 12h44v28H56l-8 8v-8H36Z" fill="#fff" stroke="#1b2a35" stroke-width="2" stroke-linejoin="miter"/>
+        <g fill="#fff" stroke="#1b2a35" stroke-width="2"><rect x="148" y="10" width="28" height="38"/><rect x="166" y="16" width="28" height="38"/></g>
+        <text x="180" y="41" text-anchor="middle" font-size="15" font-weight="700" fill="#8629ec">₹</text>
+        <rect x="270" y="8" width="36" height="46" fill="#fff" stroke="#1b2a35" stroke-width="2"/>
+        <path d="M276 20l3 3 5-6M276 32l3 3 5-6" fill="none" stroke="#009467" stroke-width="2" stroke-linecap="square"/>
+        <path d="M289 20h12M289 32h12M276 45h25" stroke="#1b2a35" stroke-width="2"/>
+      </svg>
+      <ol class="steps">
+        <li>Tell us what's on your mind</li>
+        <li>See your options in rupees</li>
+        <li>Get a dated action list</li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<!-- Beat 6: next step -->
+<section id="next" aria-labelledby="h6b">
+  <h2 id="h6b">Next step</h2>
+  <div data-registered="false">
+    <p class="lead">Join the early list.</p>
+    <p class="beside">We'll invite you when our advisory service opens.</p>
+    <form class="early" id="early" novalidate>
+      <div><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required></div>
+      <div><label for="ph">Phone</label><input id="ph" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+      <div><label for="mind">What's on your mind?</label>
+        <select id="mind" name="mind">
+          <option value="">Choose one (optional)</option>
+          <option>Spending and saving each month</option>
+          <option>Paying less in charges</option>
+          <option>Insurance and family protection</option>
+          <option>Loans</option>
+          <option>Tax</option>
+          <option>Investing for a goal</option>
+          <option>Something else</option>
+        </select></div>
+      <p class="consent">We'll only contact you about sort.money.</p>
+      <div class="cta"><button class="btn" type="submit">Join the early list</button>
+        <a class="btn light arrow" href="https://difference.sortmoney.co" data-track="see_numbers_click">See the numbers</a></div>
+      <p class="err" id="early-err" role="alert" hidden></p>
+    </form>
+    <p class="ok" id="early-ok" role="status" hidden>Thank you. You're on the list, and we'll be in touch when we open.</p>
+  </div>
+  <div data-registered="true">
+    <div class="cta"><a class="btn" id="talk" href="#">Talk to an adviser</a>
+      <a class="btn light arrow" href="https://difference.sortmoney.co" data-track="see_numbers_click">See the numbers</a></div>
+    <p class="beside"><span data-fill="ADVISER_NAME"></span> SEBI reg. no. <span data-fill="SEBI_REG_NO"></span></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="links">
+    <a href="https://difference.sortmoney.co">See the numbers</a>
+    <a href="https://risk.sortmoney.co">Risk profile</a>
+    <a href="https://funds.sortmoney.co">Fund scorecard</a>
+    <a href="#next">Join the early list</a>
+  </div>
+  <p data-registered="false">sort.money offers financial education and self-guided tools. We are not registered with SEBI as an investment adviser and do not provide personalised investment advice. All examples are fictional and for illustration.</p>
+  <div data-registered="true">
+    <p>SEBI reg. no. <span data-fill="SEBI_REG_NO"></span>. <span data-fill="ADDRESS"></span> Grievances: <span data-fill="GRIEVANCE"></span></p>
+    <p>Registration granted by SEBI, membership of BASL and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors. Investment in securities market are subject to market risks. Read all the related documents carefully before investing.</p>
+    <p>All examples are fictional and for illustration.</p>
+  </div>
+</footer>
+</div>
+<script type="module" src="/home/home.js"></script>
+</body>
+</html>
