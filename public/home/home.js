@@ -1,77 +1,61 @@
-/* sortmoney.co: registration switch, scroll-in pictures, event counts and the early-list form. No other scripts. */
-import { SORT } from './config.js?v=6';
+/* sortmoney.co: main picture, header menu, event counts and the waitlist form. No other scripts. */
+import { SORT } from './config.js?v=9';
 
-const root = document.documentElement;
-root.classList.add('js');
+document.documentElement.classList.add('js');
+if (SORT.REGISTERED) document.documentElement.classList.add('reg');
 
-/* 1. Registration switch (config.js). Without JavaScript the page shows the unregistered copy. */
-if (SORT.REGISTERED) {
-  root.classList.add('reg');
-  for (const el of document.querySelectorAll('[data-fill]')) el.textContent = SORT[el.dataset.fill] || '';
-  const talk = document.getElementById('talk');
-  if (talk && SORT.CONTACT_URL) talk.href = SORT.CONTACT_URL;
-}
-
-/* 2. Event counts: a name and nothing else (no cookies, no personal data), counted per day in our own database */
+/* 1. Event counts: a name and nothing else (no cookies, no personal data) */
 const sent = new Set();
 function track(name) {
-  if (sent.has(name)) return;           // once per visit is enough
+  if (sent.has(name)) return;
   sent.add(name);
   try { navigator.sendBeacon('/home-event', name); } catch (e) { /* not essential */ }
 }
-for (const d of document.querySelectorAll('details[data-track]')) d.addEventListener('toggle', () => { if (d.open) track(d.dataset.track); });
-for (const a of document.querySelectorAll('a[data-track]')) a.addEventListener('click', () => track(a.dataset.track));
 
-/* 3. Pictures play once when they come into view (or when their expander opens) */
-const pics = document.querySelectorAll('svg.ill');
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver(entries => {
-    for (const e of entries) if (e.isIntersecting && e.boundingClientRect.width > 0) { e.target.classList.add('play'); io.unobserve(e.target); }
-  }, { threshold: 0.35 });
-  pics.forEach(p => io.observe(p));
-} else pics.forEach(p => p.classList.add('play'));
-
-/* 4. The main picture: starts as the pile and sorts itself out over about 5 seconds on first view; Before / With a plan replay it quickly */
-const pic = document.getElementById('pic'), piccap = document.getElementById('piccap'), segs = document.querySelectorAll('.hero2 [data-s]');
-if (pic) {
-  const CAPS = { before: '<b>Before:</b> each piece on its own, leaking.',
-               after: '<b>With a plan:</b> every piece optimised, flowing to your goals.' };
-  const show = st => { pic.classList.toggle('before', st === 'before'); segs.forEach(b => b.classList.toggle('on', b.dataset.s === st)); piccap.innerHTML = CAPS[st]; };
-  let touched = false, timers = [];
-  const stopIntro = () => { timers.forEach(clearTimeout); timers = []; pic.classList.remove('intro'); };
-  segs.forEach(b => b.addEventListener('click', () => { touched = true; stopIntro(); show(b.dataset.s); }));
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) show('after');
+/* 2. Main picture: starts "Today (in silos)", switches to "Maximised" once seen; the buttons switch it by hand */
+const engine = document.getElementById('engine');
+if (engine) {
+  const btns = engine.querySelectorAll('[data-mode-btn]'), cap = document.getElementById('classic-cap');
+  const CAPS = { before: 'Today: active in silos, not yet maximised', max: 'Maximised: every piece boosting the rest and powering your goals' };
+  const set = m => { engine.dataset.mode = m; btns.forEach(b => b.classList.toggle('on', b.dataset.modeBtn === m)); cap.textContent = CAPS[m]; };
+  let touched = false;
+  btns.forEach(b => b.addEventListener('click', () => { touched = true; set(b.dataset.modeBtn); }));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) set('max');
   else {
-    show('before');
-    // first load: the pile slowly sorts itself out over about 5 seconds, one piece at a time
+    set('before');
     new IntersectionObserver((es, io) => {
       if (!es[0].isIntersecting) return;
       io.disconnect();
-      timers.push(setTimeout(() => {
-        if (touched) return;
-        pic.classList.add('intro'); pic.classList.remove('before');
-        timers.push(setTimeout(() => { piccap.innerHTML = CAPS.after; segs.forEach(b => b.classList.toggle('on', b.dataset.s === 'after')); }, 3250));
-        timers.push(setTimeout(() => pic.classList.remove('intro'), 4850));
-      }, 450));
-    }, { threshold: .4 }).observe(pic);
+      setTimeout(() => { if (!touched) set('max'); }, 1800);
+    }, { threshold: .4 }).observe(engine);
   }
 }
 
-/* 5. Early list */
+/* 3. Header menu: dropdowns open on click (and on hover with a mouse); Menu button on phones */
+const hdr = document.getElementById('hdr'), menubtn = document.getElementById('menubtn');
+const dds = [...document.querySelectorAll('.dd')];
+const closeAll = except => dds.forEach(d => { if (d !== except) d.classList.remove('open'); });
+dds.forEach(d => d.querySelector('.ddbtn').addEventListener('click', e => { e.stopPropagation(); closeAll(d); d.classList.toggle('open'); }));
+document.addEventListener('click', e => { if (!e.target.closest('.dd')) closeAll(); });
+const closeMenu = () => { hdr.classList.remove('open'); menubtn.textContent = 'Menu'; };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeAll(); closeMenu(); } });
+menubtn.addEventListener('click', () => { hdr.classList.toggle('open'); menubtn.textContent = hdr.classList.contains('open') ? 'Close' : 'Menu'; });
+document.querySelectorAll('#mainnav a[href^="#"]').forEach(a => a.addEventListener('click', () => { closeAll(); closeMenu(); }));
+
+/* 4. Waitlist */
 const form = document.getElementById('early');
 if (form) form.addEventListener('submit', async ev => {
   ev.preventDefault();
   const err = document.getElementById('early-err'), ok = document.getElementById('early-ok');
-  const email = form.email.value.trim(), phone = form.phone.value.trim();
-  err.hidden = true;
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please enter an email address we can reach you on.'; err.hidden = false; form.email.focus(); return; }
-  if (phone && !/^[+\d][\d\s-]{7,15}$/.test(phone)) { err.textContent = 'Please check the phone number, or leave it empty.'; err.hidden = false; form.phone.focus(); return; }
+  const email = form.email.value.trim();
+  err.hidden = true; ok.hidden = true;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please enter a valid email address.'; err.hidden = false; form.email.focus(); return; }
   const btn = form.querySelector('button[type=submit]');
   btn.disabled = true;
   try {
-    const res = await fetch('/early-list', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, phone, mind: form.mind.value }) });
+    const res = await fetch('/early-list', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, phone: '', mind: '' }) });
     if (!res.ok) throw new Error(String(res.status));
-    form.hidden = true; ok.hidden = false;
+    ok.hidden = false; form.reset();
     track('early_list_submit');
   } catch (e) {
     err.textContent = 'That did not go through. Please try again in a moment.'; err.hidden = false;
