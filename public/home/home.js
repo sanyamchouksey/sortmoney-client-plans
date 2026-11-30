@@ -1,5 +1,5 @@
 /* sortmoney.co: registration switch, scroll-in pictures, event counts and the early-list form. No other scripts. */
-import { SORT } from './config.js?v=4';
+import { SORT } from './config.js?v=6';
 
 const root = document.documentElement;
 root.classList.add('js');
@@ -31,11 +31,11 @@ if ('IntersectionObserver' in window) {
   pics.forEach(p => io.observe(p));
 } else pics.forEach(p => p.classList.add('play'));
 
-/* 4. The main picture: starts as the pile and sorts itself out over about 9.5 seconds on first view; Before / With a plan replay it quickly */
+/* 4. The main picture: starts as the pile and sorts itself out over about 5 seconds on first view; Before / With a plan replay it quickly */
 const pic = document.getElementById('pic'), piccap = document.getElementById('piccap'), segs = document.querySelectorAll('.hero2 [data-s]');
 if (pic) {
-  const CAPS = { before: '<b>Each piece on its own.</b> Leaks everywhere, and your goals get what is left.',
-               after: '<b>Everything works together.</b> Each part optimised, and more flows into your goals.' };
+  const CAPS = { before: '<b>Before:</b> each piece on its own, leaking.',
+               after: '<b>With a plan:</b> every piece optimised, flowing to your goals.' };
   const show = st => { pic.classList.toggle('before', st === 'before'); segs.forEach(b => b.classList.toggle('on', b.dataset.s === st)); piccap.innerHTML = CAPS[st]; };
   let touched = false, timers = [];
   const stopIntro = () => { timers.forEach(clearTimeout); timers = []; pic.classList.remove('intro'); };
@@ -43,16 +43,16 @@ if (pic) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) show('after');
   else {
     show('before');
-    // first load: the pile slowly sorts itself out over about 9.5 seconds, one piece at a time
+    // first load: the pile slowly sorts itself out over about 5 seconds, one piece at a time
     new IntersectionObserver((es, io) => {
       if (!es[0].isIntersecting) return;
       io.disconnect();
       timers.push(setTimeout(() => {
         if (touched) return;
         pic.classList.add('intro'); pic.classList.remove('before');
-        timers.push(setTimeout(() => { piccap.innerHTML = CAPS.after; segs.forEach(b => b.classList.toggle('on', b.dataset.s === 'after')); }, 6500));
-        timers.push(setTimeout(() => pic.classList.remove('intro'), 9700));
-      }, 900));
+        timers.push(setTimeout(() => { piccap.innerHTML = CAPS.after; segs.forEach(b => b.classList.toggle('on', b.dataset.s === 'after')); }, 3250));
+        timers.push(setTimeout(() => pic.classList.remove('intro'), 4850));
+      }, 450));
     }, { threshold: .4 }).observe(pic);
   }
 }

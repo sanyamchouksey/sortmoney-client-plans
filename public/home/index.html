@@ -227,14 +227,14 @@ footer{margin-top:40px}
 .vs svg{max-width:240px;margin:0 auto}
 @media (max-width:899px){.hero2{display:flex;flex-direction:column}.htext{display:contents}.hpic{order:5}.prodnav{order:6;margin-top:14px}.hero2 .seg{align-self:flex-start}.piccap{min-height:44px}}
 
-/* ---------- the build on first load (.intro, about 9.5 seconds): one piece at a time, then the links, tags and flow ---------- */
-#pic.intro .blk{transition:transform 1s cubic-bezier(.3,.75,.25,1) var(--sd,0s)}
-#pic.intro .vb,#pic.intro .va{transition:opacity .56s ease calc(var(--sd,0s) + .69s)}
-#pic.intro .leak{transition:opacity .63s ease 5.38s}
-#pic.intro .ground{transition:opacity .63s ease 6s}
-#pic.intro .link{transition:opacity .88s ease 6.5s}
-#pic.intro .ptag{transition:opacity .38s ease calc(var(--t) * .625 + 6.38s)}
-#pic.intro.mh:not(.before) .flow{transition:opacity .38s ease 7.5s;animation:flow .63s linear 7.63s 3}
+/* ---------- the build on first load (.intro, about 5 seconds): one piece at a time, then the links, tags and flow ---------- */
+#pic.intro .blk{transition:transform .5s cubic-bezier(.3,.75,.25,1) var(--sd,0s)}
+#pic.intro .vb,#pic.intro .va{transition:opacity .28s ease calc(var(--sd,0s) + .34s)}
+#pic.intro .leak{transition:opacity .31s ease 2.69s}
+#pic.intro .ground{transition:opacity .31s ease 3s}
+#pic.intro .link{transition:opacity .44s ease 3.25s}
+#pic.intro .ptag{transition:opacity .19s ease calc(var(--t) * .3125 + 3.19s)}
+#pic.intro.mh:not(.before) .flow{transition:opacity .19s ease 3.75s;animation:flow .5s linear 3.81s 3}
 @media (prefers-reduced-motion:reduce){#pic.intro *{transition:none!important;animation:none!important}}
 
 /* who is on your side: pictures and three aligned comparison rows */
@@ -279,6 +279,23 @@ footer{margin-top:40px}
 @media (min-width:900px){.nextbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start;padding:30px 32px}.nextbox form.early{margin-top:0}}
 @media (max-width:600px){.steps3{gap:8px}.steps3 li{padding:30px 6px 12px}.steps3 b{font-size:13px}.steps3 svg{width:48px;height:36px}}
 footer .links a{font-weight:600}
+
+/* hero left half: a three-step flow; buttons and caption sit under the picture */
+.flow3{list-style:none;margin:20px 0 0;padding:0;max-width:440px}
+.flow3 li.f1,.flow3 li.f2,.flow3 li.f3{padding:12px 16px;background:#fff;border:1.5px solid var(--c);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 45%,#fff)}
+.flow3 b{display:block;font-size:18px;line-height:1.25;letter-spacing:-.2px}
+.flow3 span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.flow3 .f1{--c:var(--purple-4)}
+.flow3 .f2{--c:var(--purple-2)}.flow3 .f2 b{color:var(--purple-deep)}
+.flow3 .f3{--c:var(--green-border);background:var(--green-tint)!important}.flow3 .f3 b{color:var(--green-ink)}
+.flow3 .farr{position:relative;height:36px;display:flex;align-items:center;padding-left:40px;font-size:13px;font-weight:600;color:var(--purple)}
+.flow3 .farr i{position:absolute;left:22px;top:0;bottom:6px;width:2px;background:var(--purple-2)}
+.flow3 .farr i::after{content:'';position:absolute;left:-5px;bottom:-6px;border:6px solid transparent;border-top:7px solid var(--purple-2);border-bottom:0}
+.picctl{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:10px}
+.hero2 .picctl .seg{margin-top:0;align-self:center}
+.picctl .piccap{max-width:440px;min-height:24px;margin-top:8px}
+.hero2 .prodnav{margin-top:20px}
+@media (max-width:899px){.flow3{order:6;max-width:none}.hero2 .prodnav{order:7}}
 </style>
 <noscript><style>#pic.before .blk{transform:none!important}#pic.before .va,#pic.before .link,#pic.before .ptag{opacity:1!important}#pic.before .vb,#pic.before .leak,#pic.before .ground{opacity:0!important}#pic.before .goal rect{fill:#00e29a!important}</style></noscript>
 </head>
@@ -297,9 +314,13 @@ footer .links a{font-weight:600}
 <section class="hero2" aria-labelledby="h0">
   <div class="htext">
     <h1 id="h0">All your money, working together for your goals</h1>
-    <p class="sub">Spending, loans, tax, cover and investing, planned as one. So more of your money reaches what matters.</p>
-    <div class="seg" role="group" aria-label="Show your money"><button type="button" data-s="before" class="on">Before</button><button type="button" data-s="after">With a plan</button></div>
-    <p class="piccap" id="piccap" aria-live="polite"><b>Each piece on its own.</b> Leaks everywhere, and your goals get what is left.</p>
+    <ol class="flow3" aria-label="How it comes together">
+      <li class="f1"><b>All your money, in one place</b><span>Spending, loans, tax, cover, investing</span></li>
+      <li class="farr" aria-hidden="true"><i></i>planned as one</li>
+      <li class="f2"><b>Everything works together</b><span>Each part optimised</span></li>
+      <li class="farr" aria-hidden="true"><i></i>so</li>
+      <li class="f3"><b>More reaches your goals</b><span>Home, education, retirement</span></li>
+    </ol>
     <nav class="prodnav" aria-label="What we do">
       <a href="#investpro">sort.<b>investpro</b></a><a href="#retireright">sort.<b>retireright</b></a><a href="#taxsmart">sort.<b>taxsmart</b></a><a href="#cashflow">sort.<b>cashflow</b></a><a href="#life">sort.<b>life</b></a>
     </nav>
@@ -321,27 +342,27 @@ footer .links a{font-weight:600}
  <g class="leak" stroke="#cfc6da" stroke-width="1.5" fill="none"><path d="M58 168h10M72 173h12M180 146h10M194 151h12M286 182h10M300 187h10"/></g>
  <g class="leak" fill="#e8006f"><path d="M228 236s-4 5 0 6c4-1 0-6 0-6Z"/><path d="M96 246s-4 5 0 6c4-1 0-6 0-6Z"/></g>
 
- <g transform="translate(36 238)"><g class="blk" style="--b:translate(34px,-118px) rotate(-12deg);--d:0.05s;--sd:0.38s">
+ <g transform="translate(36 238)"><g class="blk" style="--b:translate(34px,-118px) rotate(-12deg);--d:0.05s;--sd:0.19s">
   <g class="vb"><rect x="-18" y="-10" width="36" height="24" fill="#fff" stroke="#1b2a35" stroke-width="2"/><path d="M-18 -4H18" stroke="#1b2a35" stroke-width="2"/><g fill="#e8006f" stroke="#1b2a35" stroke-width="1.5"><circle cx="12" cy="-18" r="4"/><circle cx="22" cy="-26" r="4"/><circle cx="4" cy="-28" r="4"/></g></g><g class="va"><rect x="-18" y="-10" width="36" height="24" fill="#e6fcf4" stroke="#009467" stroke-width="2"/><path d="M-18 -4H18M8 2h10v6H8Z" fill="none" stroke="#009467" stroke-width="2"/></g>
   <text x="0" y="34" text-anchor="middle" font-size="11" font-weight="600">Spending</text></g></g>
- <g transform="translate(106 238)"><g class="blk" style="--b:translate(-46px,24px);--d:0.10s;--sd:3s">
+ <g transform="translate(106 238)"><g class="blk" style="--b:translate(-46px,24px);--d:0.10s;--sd:1.5s">
   <g class="vb"><path d="M-22 18-15-10h30l7 28Z" fill="#ffedf4" stroke="#1b2a35" stroke-width="2"/><path d="M-8 -10a8 8 0 0 1 16 0" fill="none" stroke="#1b2a35" stroke-width="2"/><text x="0" y="10" text-anchor="middle" font-size="12" font-weight="700" fill="#e8006f">₹</text></g><g class="va"><path d="M-12 18-8 4h16l4 14Z" fill="#e6fcf4" stroke="#009467" stroke-width="2"/><path d="M-5 4a5 5 0 0 1 10 0" fill="none" stroke="#009467" stroke-width="2"/></g>
   <text x="0" y="34" text-anchor="middle" font-size="11" font-weight="600">Loans</text></g></g>
- <g transform="translate(176 238)"><g class="blk" style="--b:translate(14px,-143px) rotate(10deg);--d:0.15s;--sd:1.25s">
+ <g transform="translate(176 238)"><g class="blk" style="--b:translate(14px,-143px) rotate(10deg);--d:0.15s;--sd:0.63s">
   <g class="vb"><path d="M-12 -24H12V22l-4-3-4 3-4-3-4 3-4-3-4 3Z" fill="#ffedf4" stroke="#1b2a35" stroke-width="2"/><path d="M-6 -16h12M-6 -9h12M-6 -2h12M-6 5h12M-6 12h8" stroke="#e8006f" stroke-width="1.5"/></g><g class="va"><path d="M-12 -4H12V18l-4-3-4 3-4-3-4 3-4-3-4 3Z" fill="#e6fcf4" stroke="#009467" stroke-width="2"/><path d="M-6 3h12M-6 9h8" stroke="#009467" stroke-width="1.5"/></g>
   <text x="0" y="34" text-anchor="middle" font-size="11" font-weight="600">Tax</text></g></g>
- <g transform="translate(246 238)"><g class="blk" style="--b:translate(44px,-108px) rotate(35deg);--d:0.20s;--sd:2.13s">
+ <g transform="translate(246 238)"><g class="blk" style="--b:translate(44px,-108px) rotate(35deg);--d:0.20s;--sd:1.06s">
   <g class="vb"><path d="M-8 4A8 8 0 0 1 8 4Z" fill="#ede6f4" stroke="#1b2a35" stroke-width="2"/><path d="M0 4V18" stroke="#1b2a35" stroke-width="2"/><path d="M14 -2s-3 4 0 5c3-1 0-5 0-5ZM-14 6s-3 4 0 5c3-1 0-5 0-5Z" fill="#e8006f"/></g><g class="va"><path d="M-21 4A21 21 0 0 1 21 4Z" fill="#e6fcf4" stroke="#009467" stroke-width="2"/><path d="M0 4V16a4 4 0 0 1-8 0" fill="none" stroke="#009467" stroke-width="2"/></g>
   <text x="0" y="34" text-anchor="middle" font-size="11" font-weight="600">Cover</text></g></g>
- <g transform="translate(316 238)"><g class="blk" style="--b:translate(-196px,26px);--d:0.25s;--sd:3.88s">
+ <g transform="translate(316 238)"><g class="blk" style="--b:translate(-196px,26px);--d:0.25s;--sd:1.94s">
   <g class="vb"><g fill="#ede6f4" stroke="#1b2a35" stroke-width="2"><rect x="-14" y="10" width="7" height="8"/><rect x="-3" y="6" width="7" height="12"/><rect x="8" y="12" width="7" height="6"/></g></g><g class="va"><g fill="#00e29a" stroke="#009467" stroke-width="2"><rect x="-14" y="6" width="7" height="12"/><rect x="-3" y="-4" width="7" height="22"/><rect x="8" y="-16" width="7" height="34"/></g></g>
   <text x="0" y="34" text-anchor="middle" font-size="11" font-weight="600">Investing</text></g></g>
- <g class="blk" style="--b:translate(42px,110px);--d:0s;--sd:4.75s">
+ <g class="blk" style="--b:translate(42px,110px);--d:0s;--sd:2.38s">
   <g class="va"><rect x="124" y="122" width="112" height="53" fill="#00e29a"/><g fill="#00e29a" stroke="#1b2a35" stroke-width="1.5"><circle cx="164" cy="114" r="5"/><circle cx="180" cy="110" r="5"/><circle cx="196" cy="114" r="5"/><circle cx="112" cy="132" r="5"/><circle cx="248" cy="136" r="5"/></g></g>
   <g class="vb"><rect x="124" y="160" width="112" height="15" fill="#ede6f4"/><path d="M200 180s-4 5 0 6c4-1 0-6 0-6Z" fill="#e8006f"/></g>
   <path d="M122 120V176H238V120M116 120H244" fill="none" stroke="#1b2a35" stroke-width="2"/>
   <text x="180" y="145" text-anchor="middle" font-size="12" font-weight="700">Your money</text><text x="180" y="160" text-anchor="middle" font-size="10" fill="#1b2a35">income and savings</text></g>
- <g class="blk goal" style="--b:translate(146px,241px) scale(.36);--d:.3s;--sd:5.63s">
+ <g class="blk goal" style="--b:translate(146px,241px) scale(.36);--d:.3s;--sd:2.81s">
   <rect x="90" y="10" width="180" height="50" fill="#00e29a" stroke="#1b2a35" stroke-width="2"/><path d="M108 50V22l14 5-14 5" fill="#fff" stroke="#1b2a35" stroke-width="2" stroke-linejoin="miter"/><text x="186" y="33" text-anchor="middle" font-size="15" font-weight="700">Your goals</text><text x="186" y="50" text-anchor="middle" font-size="10" font-weight="500">home, education, retirement</text></g>
 
  <g fill="#009467">
@@ -351,7 +372,9 @@ footer .links a{font-weight:600}
   <g class="ptag" style="--t:1.60s"><path d="M217 293l2.5 2.5 5-5" fill="none" stroke="#009467" stroke-width="2"/><text x="228" y="296" font-size="10" font-weight="600">right size</text></g>
   <g class="ptag" style="--t:1.75s"><path d="M288 296l4-5 4 5Z"/><text x="298" y="296" font-size="10" font-weight="700">maximised</text></g>
  </g>
-</svg></div>
+</svg>
+    <div class="picctl"><div class="seg" role="group" aria-label="Show your money"><button type="button" data-s="before" class="on">Before</button><button type="button" data-s="after">With a plan</button></div>
+    <p class="piccap" id="piccap" aria-live="polite"><b>Before:</b> each piece on its own, leaking.</p></div></div>
 </section>
 
 <section class="band" id="products" aria-labelledby="hp">
@@ -621,6 +644,6 @@ footer .links a{font-weight:600}
   </div>
 </footer>
 </div>
-<script type="module" src="/home/home.js?v=4"></script>
+<script type="module" src="/home/home.js?v=6"></script>
 </body>
 </html>
