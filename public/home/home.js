@@ -1,5 +1,5 @@
 /* sortmoney.co: registration switch, scroll-in pictures, event counts and the early-list form. No other scripts. */
-import { SORT } from './config.js';
+import { SORT } from './config.js?v=4';
 
 const root = document.documentElement;
 root.classList.add('js');
@@ -31,18 +31,29 @@ if ('IntersectionObserver' in window) {
   pics.forEach(p => io.observe(p));
 } else pics.forEach(p => p.classList.add('play'));
 
-/* 4. The main picture: starts as the pile, comes together once when it scrolls into view; Before / With a plan replay it */
-const pic = document.getElementById('pic'), piccap = document.getElementById('piccap'), segs = document.querySelectorAll('.toppic [data-s]');
+/* 4. The main picture: starts as the pile and sorts itself out over about 9.5 seconds on first view; Before / With a plan replay it quickly */
+const pic = document.getElementById('pic'), piccap = document.getElementById('piccap'), segs = document.querySelectorAll('.hero2 [data-s]');
 if (pic) {
-  const CAPS = { before: '<b>Each piece on its own, all over the place.</b> Spending leaks, tax bills fly about, cover is too small, the loan weighs you down and investments stay small. Your goals get what is left.',
-               after: '<b>Everything works together for your goals.</b> Spending trimmed, loans lighter, tax lower, cover the right size, investing maximised. Each choice is checked against the others, and more of your money flows into what matters.' };
+  const CAPS = { before: '<b>Each piece on its own.</b> Leaks everywhere, and your goals get what is left.',
+               after: '<b>Everything works together.</b> Each part optimised, and more flows into your goals.' };
   const show = st => { pic.classList.toggle('before', st === 'before'); segs.forEach(b => b.classList.toggle('on', b.dataset.s === st)); piccap.innerHTML = CAPS[st]; };
-  let touched = false;
-  segs.forEach(b => b.addEventListener('click', () => { touched = true; show(b.dataset.s); }));
+  let touched = false, timers = [];
+  const stopIntro = () => { timers.forEach(clearTimeout); timers = []; pic.classList.remove('intro'); };
+  segs.forEach(b => b.addEventListener('click', () => { touched = true; stopIntro(); show(b.dataset.s); }));
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) show('after');
   else {
     show('before');
-    new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { setTimeout(() => { if (!touched) show('after'); }, 700); io.disconnect(); } }, { threshold: .5 }).observe(pic);
+    // first load: the pile slowly sorts itself out over about 9.5 seconds, one piece at a time
+    new IntersectionObserver((es, io) => {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      timers.push(setTimeout(() => {
+        if (touched) return;
+        pic.classList.add('intro'); pic.classList.remove('before');
+        timers.push(setTimeout(() => { piccap.innerHTML = CAPS.after; segs.forEach(b => b.classList.toggle('on', b.dataset.s === 'after')); }, 6500));
+        timers.push(setTimeout(() => pic.classList.remove('intro'), 9700));
+      }, 900));
+    }, { threshold: .4 }).observe(pic);
   }
 }
 
