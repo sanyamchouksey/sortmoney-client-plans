@@ -87,6 +87,12 @@ svg text{font-family:var(--font)}
 .ddpanel b{font-size:13.5px}
 .ddpanel span{grid-column:1/-1;font-size:12px;color:var(--muted)}
 .ddpanel em{font-style:normal;font-size:10px;font-weight:800;text-transform:uppercase;padding:2px 7px;border-radius:3px;background:var(--green-soft);color:var(--green-deep);border:1px solid var(--green-line)}
+.ddpanel.wide{min-width:620px;grid-template-columns:1fr 1fr}
+.dd.open .ddpanel.wide{display:grid}
+@media (hover:hover) and (min-width:920px){.dd:hover .ddpanel.wide{display:grid}}
+.ddhead{grid-column:1/-1;margin:6px 12px 2px;font:700 10.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--purple-deep)}
+.ddhead:first-child{margin-top:2px}
+@media (max-width:919px){.ddpanel.wide{min-width:0;grid-template-columns:1fr}}
 .ddpanel em.paid{background:var(--amber-soft);color:var(--amber-deep);border-color:var(--amber-line)}
 .ddpanel a.soon{cursor:default}.ddpanel a.soon:hover{background:none}
 .menubtn{display:none}
@@ -233,10 +239,20 @@ footer a:hover{color:var(--green)}
     <nav class="nav" id="mainnav">
       <div class="dd">
         <button class="ddbtn" type="button">Free calculators ▾</button>
-        <div class="ddpanel">
+        <div class="ddpanel wide">
+          <p class="ddhead">Start here</p>
           <a href="https://risk.sortmoney.co" target="_blank" rel="noopener"><b>Risk profile</b><em>Free</em><span>How much risk suits you</span></a>
           <a href="https://funds.sortmoney.co" target="_blank" rel="noopener"><b>Fund scorecard</b><em>Free</em><span>Compare mutual funds by score</span></a>
-          <a href="https://difference.sortmoney.co" target="_blank" rel="noopener"><b>Wealth Check</b><em>Free</em><span>See what maximising adds</span></a>
+          <a href="https://funds.sortmoney.co" target="_blank" rel="noopener"><b>Portfolio overlap</b><em>Free</em><span>In Fund scorecard: shared stocks across funds</span></a>
+          <a href="https://difference.sortmoney.co" target="_blank" rel="noopener"><b>Wealth Check</b><em>Free</em><span>All areas together: what you could gain</span></a>
+          <p class="ddhead">Wealth Check, one area at a time</p>
+          <a href="https://difference.sortmoney.co/#funds" target="_blank" rel="noopener"><b>Better investments</b><em>Free</em><span>Your funds against better-scoring ones</span></a>
+          <a href="https://difference.sortmoney.co/#taxes" target="_blank" rel="noopener"><b>Smarter taxes</b><em>Free</em><span>Tax you may be paying extra</span></a>
+          <a href="https://difference.sortmoney.co/#harvest" target="_blank" rel="noopener"><b>Booking gains on time</b><em>Free</em><span>Use the yearly ₹1.25 lakh tax-free gain</span></a>
+          <a href="https://difference.sortmoney.co/#cash" target="_blank" rel="noopener"><b>Idle cash</b><em>Free</em><span>Money sitting in a savings account</span></a>
+          <a href="https://difference.sortmoney.co/#loans" target="_blank" rel="noopener"><b>Costly loans</b><em>Free</em><span>Loans and card dues costing you most</span></a>
+          <a href="https://difference.sortmoney.co/#insurance" target="_blank" rel="noopener"><b>Insurance policies</b><em>Free</em><span>Policies that cost more than they cover</span></a>
+          <a href="https://difference.sortmoney.co/#small" target="_blank" rel="noopener"><b>Small savings</b><em>Free</em><span>Fees, subscriptions and rewards</span></a>
         </div>
       </div>
       <div class="dd">

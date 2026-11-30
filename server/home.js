@@ -7,6 +7,8 @@
      POST /home-event    ← an event name (text) → D1 table home_events, one counter per name per day.
                            No cookies, no IP addresses, nothing personal.
 
+   Each sign-up is also emailed to NOTIFY_TO through Resend once the RESEND_API_KEY secret is set (see notify below).
+
    Read the list in the Cloudflare dashboard (D1 → sortmoney-client-plans → Console):
      SELECT * FROM early_list ORDER BY created_at DESC;
      SELECT * FROM home_events ORDER BY day DESC, name; */
@@ -64,6 +66,28 @@ export async function home(request, env, next) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: 'Please enter a valid email.' }, 400);
   if (phone && !/^[+\d][\d\s-]{7,15}$/.test(phone)) return json({ error: 'Please check the phone number.' }, 400);
   if (!MINDS.has(mind)) return json({ error: 'Unknown choice.' }, 400);
-  await db.prepare('INSERT INTO early_list (email, phone, mind, created_at) VALUES (?, ?, ?, ?)').bind(email, phone || null, mind || null, new Date().toISOString()).run();
+  const at = new Date();
+  await db.prepare('INSERT INTO early_list (email, phone, mind, created_at) VALUES (?, ?, ?, ?)').bind(email, phone || null, mind || null, at.toISOString()).run();
+  await notify(env, email, phone, mind, at);
   return json({ ok: true });
+}
+
+/* An email to Sanyam for every sign-up, sent through Resend (free plan). Needs the Pages secret RESEND_API_KEY from a
+   Resend account opened with NOTIFY_TO: Resend's test sender (onboarding@resend.dev) only delivers to the account's
+   own address, so no DNS set-up is needed. Without the secret nothing is sent; a failed email never loses a sign-up. */
+const NOTIFY_TO = 'sanyam.chouksey18@gmail.com';
+async function notify(env, email, phone, mind, at) {
+  if (!env.RESEND_API_KEY) return;
+  const when = at.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' });
+  const lines = [`New waitlist sign-up on sortmoney.co`, ``, `Email: ${email}`];
+  if (phone) lines.push(`Phone: ${phone}`);
+  if (mind) lines.push(`On their mind: ${mind}`);
+  lines.push(`When: ${when} IST`);
+  try {
+    await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: 'sort.money waitlist <onboarding@resend.dev>', to: [env.NOTIFY_TO || NOTIFY_TO], reply_to: email, subject: `Waitlist: ${email}`, text: lines.join('\n') })
+    });
+  } catch (e) { /* the sign-up is already saved */ }
 }
