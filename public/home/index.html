@@ -194,15 +194,25 @@ details.x[open]>summary{background:var(--purple-soft);box-shadow:none;border-bot
 .sec-dark{padding:68px 0;background:#8629ec;color:#fff}
 .sec-dark .sec-kicker{color:#fff;opacity:.85}
 .cmp-grid{display:grid;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;box-shadow:0 7px 0 var(--green-line);background:#fff;margin-top:28px}
-@media (min-width:860px){.cmp-grid{grid-template-columns:220px 1fr 1fr}}
-.cmp-cell{padding:16px 20px;border-bottom:1.5px solid var(--line);font-size:14.5px}
-.cmp-k{font:700 11.5px var(--mono);text-transform:uppercase;color:var(--purple-deep);background:var(--cream);display:flex;align-items:center}
+@media (min-width:860px){.cmp-grid{grid-template-columns:230px 1fr 1fr}}
+.cmp-cell{padding:20px 24px;border-bottom:1.5px solid var(--line);display:flex;align-items:center;gap:14px}
+.cmp-cell p{margin:0}
+.cmp-cell p b{display:block;font-size:18px;font-weight:800;line-height:1.25;color:var(--ink)}
+.cmp-cell p span{display:block;margin-top:3px;font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.cmp-k{font:800 16px var(--font);color:var(--purple-deep);background:var(--cream)}
 .cmp-bad{background:var(--pink-soft);border-left:1.5px solid var(--line)}
-.cmp-good{background:var(--green-soft);border-left:2px solid var(--green-deep)}
-.cmp-head{font-weight:800;font-size:15px;border-bottom:2px solid var(--ink)}
-.cmp-bad .mark{color:var(--pink-deep);font-weight:800;margin-right:8px}
-.cmp-good .mark{color:var(--green-deep);font-weight:800;margin-right:8px}
+.cmp-good{background:var(--green-soft);border-left:3px solid var(--green-deep)}
+.cmp-head{font:800 19px var(--font);border-bottom:2px solid var(--ink);flex-wrap:wrap;gap:8px 10px}
+.cmp-head .pill{font-style:normal;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:4px 9px;border-radius:3px}
+.pill.bad{background:#fff;color:var(--pink-deep);border:1.5px solid var(--pink-line)}
+.pill.good{background:#fff;color:var(--green-deep);border:1.5px solid var(--green-line)}
+.cmp-cell .mark{flex:0 0 28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-weight:800;font-size:15px}
+.cmp-bad .mark{background:#fff;color:var(--pink-deep);border:1.5px solid var(--pink-line)}
+.cmp-good .mark{background:var(--green);color:var(--ink);border:1.5px solid var(--green-deep)}
 .cmp-grid .cmp-cell:nth-last-child(-n+3){border-bottom:0}
+@media (max-width:859px){.cmp-head:not(.cmp-k){display:none}.cmp-k.cmp-head{display:none}.cmp-k{border-bottom:0;padding-bottom:8px}
+  .cmp-bad,.cmp-good{border-left:0;flex-wrap:wrap}.cmp-bad::before,.cmp-good::before{content:attr(data-col);flex-basis:100%;font:700 11px var(--mono);text-transform:uppercase;color:var(--muted)}
+  .cmp-grid .cmp-cell:nth-last-child(-n+3){border-bottom:1.5px solid var(--line)}.cmp-grid .cmp-cell:last-child{border-bottom:0}}
 
 .vault{display:grid;gap:32px;border:2px solid rgba(255,255,255,.22);border-radius:var(--r);padding:36px 28px;background:rgba(255,255,255,.08)}
 @media (min-width:900px){.vault{grid-template-columns:1fr 1fr;padding:44px}}
@@ -368,31 +378,31 @@ footer a:hover{color:var(--green)}
       <div class="band-copy">
         <div class="band-meta"><span class="bnum">01</span><span class="btag">sort.<b>investment</b></span></div>
         <h3>Funds picked for your risk and purpose—backed by a transparent score.</h3>
-        <div class="bstat"><b>+₹7.1 lakh</b><span>in the last 10 years on ₹25,000/month: better funds vs the average fund</span></div>
+        <div class="bstat"><b>+₹1 crore</b><span>in 20 years on ₹25,000/month: better funds vs the average fund</span></div>
         <ul class="pts">
           <li>Picked for your risk and purpose, not commissions</li>
           <li>Backed by a transparent fund scoring mechanism</li>
           <li>Reviewed every year, without sales pressure</li>
         </ul>
-        <details class="x"><summary>How we worked this out</summary><div class="xbody">Across 8 active equity categories (large, flexi, large &amp; mid, mid, small, multi cap, ELSS, value/contra), the top 5 funds by our score returned 17.2% a year over the last 10 years; the average active fund returned 15.7%. ₹25,000 a month for those 10 years (₹30 lakh put in) grows to about ₹79.8 lakh at 17.2% and ₹72.7 lakh at 15.7%. Both as Direct plans, data to 20 Nov 2026, using each group's yearly return as the SIP's return. Today's top funds are ranked partly on these same past returns, and past returns do not guarantee future ones.</div></details>
+        <details class="x"><summary>How we worked this out</summary><div class="xbody">Across 8 active equity categories (large, flexi, large &amp; mid, mid, small, multi cap, ELSS, value/contra), the top 5 funds by our score returned 17.2% a year over the last 10 years; the average active fund returned 15.7%. Carried over 20 years of ₹25,000 a month (₹60 lakh put in), 17.2% grows to about ₹5.19 crore and 15.7% to about ₹4.18 crore: about ₹1 crore more. Both as Direct plans, data to 20 Nov 2026, using each group's yearly return as the SIP's return. This assumes the last 10 years' returns carry on for 20, which may not happen. Today's top funds are also ranked partly on these same past returns, and past returns do not guarantee future ones.</div></details>
         <div style="margin-top:20px"><a class="btn3d light sm arrow" href="https://funds.sortmoney.co" target="_blank" rel="noopener">Open Fund Scorecard</a></div>
       </div>
       <div class="band-art" style="--art-bg:#fcfbff">
-        <svg viewBox="0 0 380 236" role="img" aria-label="Last 10 years on ₹25,000 a month: average fund ₹72.7 lakh, better funds ₹79.8 lakh (+₹7.1 L)">
+        <svg viewBox="0 0 380 236" role="img" aria-label="20 years of ₹25,000 a month: average fund ₹4.18 crore, better funds ₹5.19 crore (+₹1 cr)">
           <line x1="22" y1="186" x2="358" y2="186" stroke="#1b2a35" stroke-width="2.4"/>
-          <rect x="58" y="104" width="90" height="82" rx="3" fill="#e6e1f2" stroke="#1b2a35" stroke-width="2.2"/>
-          <rect x="228" y="104" width="90" height="82" rx="3" fill="#e6e1f2" stroke="#1b2a35" stroke-width="2.2"/>
-          <rect x="228" y="54" width="90" height="50" rx="3" fill="#00e29a" stroke="#1b2a35" stroke-width="2.2"/>
-          <text x="273" y="84" text-anchor="middle" font-size="14" font-weight="800" fill="#1b2a35">+₹7.1 L</text>
-          <text x="103" y="92" text-anchor="middle" font-size="14" font-weight="800" fill="#1b2a35">₹72.7 L</text>
-          <text x="273" y="42" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1b2a35">₹79.8 L</text>
-          <text x="103" y="150" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">₹30 L put in</text>
-          <text x="273" y="150" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">₹30 L put in</text>
+          <rect x="58" y="72" width="90" height="114" rx="3" fill="#e6e1f2" stroke="#1b2a35" stroke-width="2.2"/>
+          <rect x="228" y="72" width="90" height="114" rx="3" fill="#e6e1f2" stroke="#1b2a35" stroke-width="2.2"/>
+          <rect x="228" y="44" width="90" height="28" rx="3" fill="#00e29a" stroke="#1b2a35" stroke-width="2.2"/>
+          <text x="273" y="63" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1b2a35">+₹1 cr</text>
+          <text x="103" y="60" text-anchor="middle" font-size="14" font-weight="800" fill="#1b2a35">₹4.18 cr</text>
+          <text x="273" y="34" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1b2a35">₹5.19 cr</text>
+          <text x="103" y="134" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">₹60 L put in</text>
+          <text x="273" y="134" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">₹60 L put in</text>
           <text x="103" y="207" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2a35">Average fund (15.7%)</text>
           <text x="103" y="223" text-anchor="middle" font-size="10.5" fill="#616b78">average active fund</text>
           <text x="273" y="207" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2a35">Better funds (17.2%)</text>
           <text x="273" y="223" text-anchor="middle" font-size="10.5" fill="#008258">top 5 by our score</text>
-          <text x="190" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#616b78">Last 10 years, ₹25,000 a month</text>
+          <text x="190" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#616b78">20 years, ₹25,000 a month, at 10-year returns</text>
         </svg>
       </div>
     </div>
@@ -443,7 +453,8 @@ footer a:hover{color:var(--green)}
           <text x="318" y="145" text-anchor="middle" font-size="13" font-weight="800" fill="#1b2a35">₹4.7 cr</text>
           <text x="318" y="158" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1b2a35">at 60</text>
           <line x1="10" y1="176" x2="260" y2="176" stroke="#94a3b8" stroke-width="1.5"/>
-          <g font-size="10" font-weight="600" fill="#616b78" text-anchor="middle"><text x="10" y="190" text-anchor="start">Today, 35</text><text x="70" y="190">5 yrs</text><text x="160" y="190">15 yrs</text><text x="260" y="190">25 yrs</text></g>
+          <g stroke="#94a3b8" stroke-width="1.5"><line x1="10" y1="172" x2="10" y2="180"/><line x1="70" y1="172" x2="70" y2="180"/><line x1="160" y1="172" x2="160" y2="180"/><line x1="260" y1="172" x2="260" y2="180"/></g>
+          <g font-size="10" font-weight="700" fill="#616b78" text-anchor="middle"><text x="10" y="192">35</text><text x="70" y="192">40</text><text x="160" y="192">50</text><text x="260" y="192">60</text><text x="276" y="192" text-anchor="start">your age</text></g>
           <g font-size="10" font-weight="700" fill="#374957"><rect x="10" y="200" width="10" height="10" fill="#8629ec"/><text x="25" y="209">Growth funds</text><rect x="110" y="200" width="10" height="10" fill="#00b2d4"/><text x="125" y="209">Safer funds as the date comes close</text></g>
         </svg>
         <svg class="rv rv-ret" viewBox="0 0 380 198" role="img" aria-label="₹1 crore corpus monthly income at 7%, 8%, 10%">
@@ -571,18 +582,18 @@ footer a:hover{color:var(--green)}
       <h2 style="font-size:clamp(28px,3.6vw,42px);font-weight:800;letter-spacing:-1px">Who is actually on your side?</h2>
       <p style="margin-top:8px;color:var(--muted);font-size:15.5px">When advice is “free”, you pay inside every product. A flat fee with no commissions means we answer only to you.</p>
       <div class="cmp-grid">
-        <div class="cmp-cell cmp-k cmp-head">Criteria</div>
-        <div class="cmp-cell cmp-bad cmp-head">Bank, agent or app <span style="color:var(--pink-deep)">(appears FREE)</span></div>
-        <div class="cmp-cell cmp-good cmp-head">sort.money (flat fee, no commissions)</div>
-        <div class="cmp-cell cmp-k">Who pays them</div>
-        <div class="cmp-cell cmp-bad"><span class="mark">✗</span>The product company, via hidden recurring commissions</div>
-        <div class="cmp-cell cmp-good"><span class="mark">✓</span>Only you—a clear, flat annual fee</div>
-        <div class="cmp-cell cmp-k">What they look at</div>
-        <div class="cmp-cell cmp-bad"><span class="mark">✗</span>The single fund, policy, or loan they want to sell</div>
-        <div class="cmp-cell cmp-good"><span class="mark">✓</span>All 5 interconnected levers: spending, loans, tax, cover, investing</div>
-        <div class="cmp-cell cmp-k">When they call</div>
-        <div class="cmp-cell cmp-bad"><span class="mark">✗</span>When there’s a new NFO or policy target to hit</div>
-        <div class="cmp-cell cmp-good"><span class="mark">✓</span>Every year, and whenever your life or income changes</div>
+        <div class="cmp-cell cmp-k cmp-head"></div>
+        <div class="cmp-cell cmp-bad cmp-head">Bank, agent or app <em class="pill bad">Appears FREE</em></div>
+        <div class="cmp-cell cmp-good cmp-head">sort.money <em class="pill good">Flat fee</em></div>
+        <div class="cmp-cell cmp-k">Who pays them?</div>
+        <div class="cmp-cell cmp-bad" data-col="Bank, agent or app"><span class="mark">✗</span><p><b>The product company</b><span>through commissions hidden in what you buy, every year</span></p></div>
+        <div class="cmp-cell cmp-good" data-col="sort.money"><span class="mark">✓</span><p><b>Only you</b><span>one clear, flat yearly fee</span></p></div>
+        <div class="cmp-cell cmp-k">What do they look at?</div>
+        <div class="cmp-cell cmp-bad" data-col="Bank, agent or app"><span class="mark">✗</span><p><b>One product</b><span>the fund, policy or loan they want to sell</span></p></div>
+        <div class="cmp-cell cmp-good" data-col="sort.money"><span class="mark">✓</span><p><b>All of your money</b><span>spending, loans, tax, cover and investing, together</span></p></div>
+        <div class="cmp-cell cmp-k">When do they call?</div>
+        <div class="cmp-cell cmp-bad" data-col="Bank, agent or app"><span class="mark">✗</span><p><b>When they have a target</b><span>a new fund launch or a policy to sell</span></p></div>
+        <div class="cmp-cell cmp-good" data-col="sort.money"><span class="mark">✓</span><p><b>When it helps you</b><span>every year, and when your life or income changes</span></p></div>
       </div>
     </div>
   </section>
