@@ -94,6 +94,7 @@ svg text{font-family:var(--font)}
 .ddhead:first-child{margin-top:2px}
 @media (max-width:919px){.ddpanel.wide{min-width:0;grid-template-columns:1fr}}
 .rtoggle{margin-bottom:16px}
+@media (min-width:960px){.band-copy h3{white-space:nowrap}}
 #retirement[data-rv="plan"] .rv-ret,#retirement[data-rv="ret"] .rv-plan{display:none}
 .ddpanel em.paid{background:var(--amber-soft);color:var(--amber-deep);border-color:var(--amber-line)}
 .ddpanel a.soon{cursor:default}.ddpanel a.soon:hover{background:none}
@@ -103,7 +104,7 @@ svg text{font-family:var(--font)}
 .hero{min-height:calc(100vh - 62px);min-height:calc(100svh - 62px);display:flex;flex-direction:column;justify-content:center;padding:32px 0 34px}
 .hero>.wrap{width:100%}
 @media (min-width:980px){
-  .hero>.wrap,.hdr>.wrap{max-width:min(1640px,94vw)}
+  .hero>.wrap,.hdr>.wrap,main section>.wrap,footer>.wrap{max-width:min(1640px,94vw)}
   .hero .engine-svg{max-height:min(640px,calc(100vh - 290px))}
   .hero .hero-grid h1{font-size:clamp(38px,min(4.4vw,7.8vh),84px)}
   .hero .hero-grid h1 .accent{font-size:clamp(20px,min(2.05vw,3.8vh),38px);white-space:nowrap}
@@ -169,7 +170,7 @@ svg text{font-family:var(--font)}
 .bnum{font-size:clamp(42px,4vw,56px);font-weight:300;line-height:.85;letter-spacing:-2px;color:var(--b-num, var(--purple-2))}
 .btag{display:inline-flex;padding:6px 14px;border:1.5px solid var(--ink);border-radius:var(--r);background:var(--b-soft);font:700 15.5px var(--font)}
 .btag b{color:var(--b-ink)}
-.band-copy h3{font-size:clamp(22px,2.5vw,31px);font-weight:800;line-height:1.18;letter-spacing:-.6px;margin-bottom:16px}
+.band-copy h3{font-size:clamp(22px,2.4vw,34px);font-weight:800;line-height:1.18;letter-spacing:-.6px;margin-bottom:16px}
 .bstat{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;padding:11px 16px;margin-bottom:18px;background:var(--b-soft);border-left:4px solid var(--b-accent);border-radius:2px}
 .bstat b{font-size:clamp(24px,2.6vw,32px);font-weight:800;color:var(--b-ink);letter-spacing:-.5px}
 .bstat span{font-size:13.5px;color:var(--ink-2);font-weight:500}
@@ -287,7 +288,7 @@ footer a:hover{color:var(--green)}
         <div>
           <span class="eyebrow"><i></i> Holistic Money Architecture</span>
           <h1>All your money, maximised.<span class="accent">Every part lifting every other part.</span></h1>
-          <p class="hero-sub">You’re already paying EMIs, filing taxes, buying insurance, and doing SIPs—just in separate silos. We connect all five pieces so each one actively boosts the rest on the <strong>same salary</strong>.</p>
+          <p class="hero-sub">EMIs, taxes, insurance, SIPs: today each runs on its own. We join them up, so each lifts the rest on the <strong>same salary</strong>.</p>
           <div class="hero-actions">
             <a class="btn3d" href="#next">Join the waitlist</a>
             <a class="btn3d light arrow" href="https://difference.sortmoney.co" target="_blank" rel="noopener">Try free Wealth Check</a>
@@ -295,7 +296,7 @@ footer a:hover{color:var(--green)}
           <div class="trust-row">
             <div class="trust-chip"><small>Fee Model</small><b>Flat Annual Fee</b></div>
             <div class="trust-chip"><small>Commissions</small><b>₹0, direct plans only</b></div>
-            <div class="trust-chip"><small>Approach</small><b>5-Way Synergy</b></div>
+            <div class="trust-chip"><small>Approach</small><b>All 5, together</b></div>
           </div>
         </div>
 
@@ -367,8 +368,7 @@ footer a:hover{color:var(--green)}
   <section class="intro-strip" id="pillars">
     <div class="wrap">
       <span class="sec-kicker">How We Maximise Your Money</span>
-      <h2>Five ways we maximise every rupee you earn.</h2>
-      <p>Full-width, distraction-free breakdown—every chart gets the room it deserves.</p>
+      <h2>Five ways we maximise every rupee.</h2>
     </div>
   </section>
 
@@ -377,13 +377,9 @@ footer a:hover{color:var(--green)}
     <div class="wrap band-grid">
       <div class="band-copy">
         <div class="band-meta"><span class="bnum">01</span><span class="btag">sort.<b>investment</b></span></div>
-        <h3>Funds picked for your risk and purpose—backed by a transparent score.</h3>
-        <div class="bstat"><b>+₹1 crore</b><span>in 20 years on ₹25,000/month: better funds vs the average fund</span></div>
-        <ul class="pts">
-          <li>Picked for your risk and purpose, not commissions</li>
-          <li>Backed by a transparent fund scoring mechanism</li>
-          <li>Reviewed every year, without sales pressure</li>
-        </ul>
+        <h3>Better funds, not commissions.</h3>
+        <div class="bstat"><b>+₹1 crore</b><span>in 20 years on ₹25,000 a month</span></div>
+        <ul class="pts"><li>Picked by a transparent score</li><li>Reviewed every year</li></ul>
         <details class="x"><summary>How we worked this out</summary><div class="xbody">Across 8 active equity categories (large, flexi, large &amp; mid, mid, small, multi cap, ELSS, value/contra), the top 5 funds by our score returned 17.2% a year over the last 10 years; the average active fund returned 15.7%. Carried over 20 years of ₹25,000 a month (₹60 lakh put in), 17.2% grows to about ₹5.19 crore and 15.7% to about ₹4.18 crore: about ₹1 crore more. Both as Direct plans, data to 20 Nov 2026, using each group's yearly return as the SIP's return. This assumes the last 10 years' returns carry on for 20, which may not happen. Today's top funds are also ranked partly on these same past returns, and past returns do not guarantee future ones.</div></details>
         <div style="margin-top:20px"><a class="btn3d light sm arrow" href="https://funds.sortmoney.co" target="_blank" rel="noopener">Open Fund Scorecard</a></div>
       </div>
@@ -415,23 +411,15 @@ footer a:hover{color:var(--green)}
         <div class="band-meta"><span class="bnum">02</span><span class="btag">sort.<b>retirement</b></span></div>
         <div class="seg3d rtoggle" role="group" aria-label="Choose your stage"><button type="button" data-rv="plan" class="on">Planning ahead</button><button type="button" data-rv="ret">Already retired</button></div>
         <div class="rv rv-plan">
-        <h3>Planning ahead: each goal gets its own plan, and retirement is one of them.</h3>
-        <div class="bstat"><b>₹4.7 crore</b><span>at 60 from ₹25,000 a month started at 35 (at 12% a year)</span></div>
-        <ul class="pts">
-          <li>Home, education, retirement: each with its own amount and date</li>
-          <li>Growth funds early, safer funds as each date comes close</li>
-          <li>Checked every year, and raised as your income grows</li>
-        </ul>
+        <h3>Every goal, its own plan.</h3>
+        <div class="bstat"><b>₹4.7 crore</b><span>at 60, from ₹25,000 a month started at 35</span></div>
+        <ul class="pts"><li>Home, education, retirement: each with a date</li><li>Safer funds as each date comes close</li></ul>
         <details class="x"><summary>How we worked this out</summary><div class="xbody">₹25,000 a month for 25 years at an assumed 12% a year grows to about ₹4.74 crore. With prices rising 6% a year, that is about ₹1.1 crore in today's money, which is why we plan every goal in today's rupees. 12% is an assumption for illustration, not a promise.</div></details>
         </div>
         <div class="rv rv-ret">
-        <h3>Already retired: a tested strategy that protects your corpus first.</h3>
-        <div class="bstat"><b>₹27 to 85 lakh</b><span>more income from a ₹1 cr corpus over 25 years</span></div>
-        <ul class="pts">
-          <li>Protecting your retirement fund is the core thesis</li>
-          <li>Tested strategy matched to your risk profile</li>
-          <li>Aims for 1%–3% over FDs while rising with inflation</li>
-        </ul>
+        <h3>Income that lasts 25 years.</h3>
+        <div class="bstat"><b>+₹27 to 85 lakh</b><span>more income from a ₹1 crore corpus</span></div>
+        <ul class="pts"><li>Your corpus protected first</li><li>1–3% a year over FDs, rising with prices</li></ul>
         </div>
         <div style="margin-top:20px"><a class="btn3d light sm arrow" href="https://risk.sortmoney.co" target="_blank" rel="noopener">Find your risk profile</a></div>
       </div>
@@ -478,13 +466,9 @@ footer a:hover{color:var(--green)}
     <div class="wrap band-grid">
       <div class="band-copy">
         <div class="band-meta"><span class="bnum">03</span><span class="btag">sort.<b>taxes</b></span></div>
-        <h3>Tax is the combined result of everything—plan it all year, not just in March.</h3>
-        <div class="bstat"><b>Plan &amp; file</b><span>year-round with empanelled CAs, flat fee</span></div>
-        <ul class="pts">
-          <li>Plan in April and adjust all year—no March rush</li>
-          <li>Linked to your spending, loans, cover, and liquid fund</li>
-          <li>Our engine suggests the best way to harvest LTCG exemption</li>
-        </ul>
+        <h3>Tax, planned all year.</h3>
+        <div class="bstat"><b>Plan &amp; file</b><span>with our CAs, for a flat fee</span></div>
+        <ul class="pts"><li>Planned in April, not rushed in March</li><li>Tax-free gains booked every year</li></ul>
       </div>
       <div class="band-art" style="--art-bg:#fcfbff">
         <svg viewBox="0 0 390 176" role="img" aria-label="Filing once vs Year-round tax planning">
@@ -510,13 +494,9 @@ footer a:hover{color:var(--green)}
     <div class="wrap band-grid">
       <div class="band-copy">
         <div class="band-meta"><span class="bnum">04</span><span class="btag">sort.<b>cashflow</b></span></div>
-        <h3>End the credit-card drag. Put your emergency fund &amp; salary to work.</h3>
-        <div class="bstat"><b>Every rupee</b><span>ring-fenced—idle cash moved to liquid funds</span></div>
-        <ul class="pts">
-          <li>Shrinks costly loans by pairing spending with investing math</li>
-          <li>Moves idle emergency cash into higher-yield liquid funds</li>
-          <li>Automates investing on payday before lifestyle creep hits</li>
-        </ul>
+        <h3>Make every salary work.</h3>
+        <div class="bstat"><b>Every rupee</b><span>gets a job on payday</span></div>
+        <ul class="pts"><li>Investing goes out first, on payday</li><li>Idle cash moved to liquid funds</li></ul>
       </div>
       <div class="band-art" style="--art-bg:#ffffff">
         <svg viewBox="0 0 380 168" role="img" aria-label="Salary today vs Salary maximised">
@@ -544,13 +524,9 @@ footer a:hover{color:var(--green)}
     <div class="wrap band-grid">
       <div class="band-copy">
         <div class="band-meta"><span class="bnum">05</span><span class="btag">sort.<b>money</b></span></div>
-        <h3>One joined-up system for your whole life—and protection for your family.</h3>
-        <div class="bstat"><b>Regret-free</b><span>spending, right-sized cover, and compounding wealth</span></div>
-        <ul class="pts">
-          <li>Cover sized from your real dependents, spending, and loans</li>
-          <li>Includes Will, nominee audit, and family claims support</li>
-          <li>Updated every year and whenever life milestones change</li>
-        </ul>
+        <h3>All of it, working as one.</h3>
+        <div class="bstat"><b>One plan</b><span>for spending, cover and wealth</span></div>
+        <ul class="pts"><li>Cover sized to your family</li><li>Will, nominees and claims support</li></ul>
       </div>
       <div class="band-art" style="--art-bg:#fcfbff">
         <svg viewBox="0 0 380 210" role="img" aria-label="Inputs into sort.money leading to family outcomes">
@@ -580,7 +556,7 @@ footer a:hover{color:var(--green)}
     <div class="wrap">
       <span class="sec-kicker">Incentive Check</span>
       <h2 style="font-size:clamp(28px,3.6vw,42px);font-weight:800;letter-spacing:-1px">Who is actually on your side?</h2>
-      <p style="margin-top:8px;color:var(--muted);font-size:15.5px">When advice is “free”, you pay inside every product. A flat fee with no commissions means we answer only to you.</p>
+      <p style="margin-top:8px;color:var(--muted);font-size:15.5px">“Free” advice is paid for inside every product you buy.</p>
       <div class="cmp-grid">
         <div class="cmp-cell cmp-k cmp-head"></div>
         <div class="cmp-cell cmp-bad cmp-head">Bank, agent or app <em class="pill bad">Appears FREE</em></div>
@@ -603,8 +579,8 @@ footer a:hover{color:var(--green)}
       <div class="vault">
         <div>
           <span class="sec-kicker">Early Access</span>
-          <h2 style="font-size:clamp(28px,3.5vw,40px);font-weight:800;letter-spacing:-1px;line-height:1.1">Start maximising today. Get invited first.</h2>
-          <p style="margin-top:12px;color:#e2d6f7;font-size:15px">Use our free self-guided calculators right now, and reserve your spot for when advisory opens.</p>
+          <h2 style="font-size:clamp(28px,3.5vw,40px);font-weight:800;letter-spacing:-1px;line-height:1.1">Get invited first.</h2>
+          <p style="margin-top:12px;color:#e2d6f7;font-size:15px">Try the free tools now. Join the list to hear when we open.</p>
           <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:12px">
             <a class="btn3d light sm arrow" href="https://difference.sortmoney.co" target="_blank" rel="noopener">Wealth Check</a>
             <a class="btn3d light sm arrow" href="https://funds.sortmoney.co" target="_blank" rel="noopener">Fund Scorecard</a>
