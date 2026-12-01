@@ -61,3 +61,10 @@ if (form) form.addEventListener('submit', async ev => {
     err.textContent = 'That did not go through. Please try again in a moment.'; err.hidden = false;
   } finally { btn.disabled = false; }
 });
+
+/* 5. sort.retirement: "Planning ahead" or "Already retired" */
+const rsec = document.getElementById('retirement');
+if (rsec) rsec.querySelectorAll('.rtoggle button').forEach(b => b.addEventListener('click', () => {
+  rsec.dataset.rv = b.dataset.rv;
+  rsec.querySelectorAll('.rtoggle button').forEach(x => x.classList.toggle('on', x === b));
+}));
