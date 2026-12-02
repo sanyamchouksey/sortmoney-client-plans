@@ -10,7 +10,7 @@ import { SEED } from '@/plan/seed';
 import { head } from '@/ui/layout/pageHeader';
 import { btn } from '@/ui/parts/basics';
 import { fold } from '@/ui/parts/folds';
-import { folds, month, state } from '@/ui/state/store';
+import { folds, month, persist, state } from '@/ui/state/store';
 import { esc } from '@/ui/utils/dom';
 import { money } from '@/ui/utils/format';
 
@@ -22,14 +22,14 @@ function card(f) {
   const n = fundNote(f.name), why = n.why || f.note || '', kind = n.kind || f.kind || '';
   return `<article class="fd-card"><header><h4>${esc(f.name)}</h4>${kind ? `<span class="fd-kind">${esc(kind)}</span>` : ''}</header>
    <div class="fd-nums">${f.monthly > 0 ? `<div><b>${money(f.monthly, true)}</b><small>a month</small></div>` : ''}${f.lump > 0 ? `<div><b>${money(f.lump, true)}</b><small>kept here</small></div>` : ''}${n.size ? `<div class="fd-size"><b>${esc(n.size)}</b><small>fund size</small></div>` : ''}</div>
-   ${why ? `<p class="fd-why"><span>Why we picked it</span>${esc(why)}</p>` : '<p class="fd-why muted">Reason to come.</p>'}</article>`;
+   <label class="iv-why"><span>Why we picked it</span><textarea data-fundwhy="${esc(key(f.name))}" rows="${Math.min(8, Math.max(3, Math.ceil(String(state.fundWhy?.[key(f.name)] ?? why).length / 42)))}" placeholder="Type why this fund is in the plan. It saves when you click away.">${esc(state.fundWhy?.[key(f.name)] ?? why)}</textarea></label></article>`;
 }
 
 function group(id, title, sub, purpose, kindWhy, funds, go) {
   if (!funds.length) return '';
   const m = sum(funds, f => f.monthly || 0), l = sum(funds, f => f.lump || 0);
   return fold(id, title, sub, [m ? money(m, true) + ' a month' : '', l ? money(l, true) + ' kept' : ''].filter(Boolean).join(', '),
-    `<div class="fd-purpose"><div><span class="fd-label">What it is for</span><p>${purpose}</p></div>${kindWhy ? `<div><span class="fd-label">Why this kind of fund</span><p>${kindWhy}</p></div>` : ''}<div class="fd-go">${btn(go[0], go[1], true, true)}</div></div>
+    `<details class="fd-more"><summary>What it is for${kindWhy ? ', and why this kind of fund' : ''}</summary><div class="fd-purpose"><div><span class="fd-label">What it is for</span><p>${purpose}</p></div>${kindWhy ? `<div><span class="fd-label">Why this kind of fund</span><p>${kindWhy}</p></div>` : ''}<div class="fd-go">${btn(go[0], go[1], true, true)}</div></div></details>
      <div class="fd-grid">${funds.map(card).join('')}</div>`);
 }
 
@@ -58,3 +58,9 @@ export function fundsView() {
     (G.length ? sumRow + G.map(g => group(...g)).join('') : `<section class="panel"><p class="note">The funds will be listed here once we have chosen them together.</p></section>`) +
     `<p class="note" style="margin-top:14px">Fund sizes are as of November 2026. Past returns don’t promise future ones; we review these funds with you every year.</p>`;
 }
+
+/* "Why we picked it" is typed straight into the card and saved with the plan (state.fundWhy, keyed by fund name). */
+document.addEventListener('change', e => {
+  const k = e.target.dataset.fundwhy; if (k === undefined) return;
+  state.fundWhy = { ...(state.fundWhy || {}), [k]: e.target.value.slice(0, 1000) }; persist();
+});

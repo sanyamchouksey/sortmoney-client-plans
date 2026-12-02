@@ -80,6 +80,9 @@ export async function gate({ request, next, env }) {
 
   // /yashkarwa, /yashkarwa.txt, /yashkarwa/… all belong to the plan "yashkarwa"
   const id = (path.split('/')[1] || '').replace(/\.(html|txt)$/, '').toLowerCase();
+  // /DrGauravsorted → /drgauravsorted: plan addresses are lower case, so a capitalised link still opens the plan
+  const first = path.split('/')[1] || '';
+  if (first !== first.toLowerCase() && Object.hasOwn(PASSWORDS, id)) return Response.redirect(new URL('/' + first.toLowerCase() + path.slice(first.length + 1) + url.search, url).toString(), 301);
   if (SAMPLES.has(id)) {
     if (path === '/' + id + '/data' || request.method !== 'GET' && request.method !== 'HEAD') return notFound();
     const res = await next(), out = new Response(res.body, res);

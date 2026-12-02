@@ -8,3 +8,5 @@ out/
 # Cloudflare local dev (wrangler): local secrets
 .wrangler/
 .dev.vars*
+/Dr. Gaurav/*
+!/Dr. Gaurav/README.md

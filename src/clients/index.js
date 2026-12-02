@@ -9,5 +9,6 @@
 
 import corporatesample from '@/clients/corporatesample.json';
 import yashkarwa from '@/clients/yashkarwa.json';
+import drgauravsorted from '@/clients/drgauravsorted.json';
 
-export const CLIENTS = { yashkarwa, corporatesample };
+export const CLIENTS = { yashkarwa, drgauravsorted, corporatesample };

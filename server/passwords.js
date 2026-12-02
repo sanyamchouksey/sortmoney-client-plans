@@ -17,5 +17,10 @@ export const PASSWORDS = {
     "salt": "6607dacfd6b0793ec0bedcb7d83bd9d6",
     "iterations": 30000,
     "hash": "752c7f5525700ef1d6dcf643acaa712644579d1a0f4946e96b764f19893ff419"
+  },
+  "drgauravsorted": {
+    "salt": "c80d1e35b3acfe001e96f118302112af",
+    "iterations": 30000,
+    "hash": "4a0ff60494703130acd8696badab7631b48c46c5956681f181667a830b1ed55a"
   }
 };
