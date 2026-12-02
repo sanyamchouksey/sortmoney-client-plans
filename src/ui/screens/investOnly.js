@@ -36,12 +36,22 @@ const pctNote = () => { const t = Math.round(totalPct() * 10) / 10; return t ===
 const stepSwitch = () => `<label class="steptoggle iv-raise"><input type="checkbox" data-steptoggle ${state.stepOn ? 'checked' : ''}><span class="st-track"></span>Raise the SIP by ${state.step || 5}% each year</label>`;
 
 /* ---------- Suggested funds ---------- */
+/* One fund per row, like the other plans' Suggested funds: name and kind, then allocation, the monthly amount and the
+   expected return in fixed columns, then why we picked it. A written reason shows as text with an Edit link. */
+const whyBox = (f, i, open) => open || !f.why
+  ? `<span>Why we picked it</span><textarea data-inv="f|${i}|why" rows="${Math.min(8, Math.max(2, Math.ceil((f.why || '').length / 80)))}" placeholder="Type why this fund is in the plan. It saves when you click away.">${esc(f.why)}</textarea>`
+  : `<span>Why we picked it</span><p>${esc(f.why)}</p><button class="fr-edit" data-invwhy="${i}">Edit</button>`;
 function fundCard(f, i, v) {
-  return `<article class="fd-card iv-card">
-   <header><input class="iv-name" data-inv="f|${i}|name" value="${esc(f.name)}" placeholder="Fund name" aria-label="Fund name"><button class="iv-x" data-invact="del|${i}" title="Remove this fund" aria-label="Remove this fund">×</button></header>
-   <input class="iv-kind" data-inv="f|${i}|kind" value="${esc(f.kind)}" placeholder="Kind of fund, for example Flexi cap" aria-label="Kind of fund">
-   <div class="iv-nums">${field('f|' + i + '|pct', f.pct, 'Allocation', '%')}<div class="iv-calc"><span>A month</span><b>${money(v.monthly * (f.pct || 0) / 100, true)}</b></div>${field('f|' + i + '|ret', f.ret, 'Expected return', '% a year')}</div>
-   <label class="iv-why"><span>Why we picked it</span><textarea data-inv="f|${i}|why" rows="${Math.min(8, Math.max(3, Math.ceil((f.why || '').length / 42)))}" placeholder="Type why this fund is in the plan. It saves when you click away.">${esc(f.why)}</textarea></label>
+  return `<article class="fr iv-row">
+   <div class="fr-top">
+    <div class="fr-name"><input class="iv-name" data-inv="f|${i}|name" value="${esc(f.name)}" placeholder="Fund name" aria-label="Fund name"><input class="iv-kind" data-inv="f|${i}|kind" value="${esc(f.kind)}" placeholder="Kind of fund, for example Flexi cap" aria-label="Kind of fund"></div>
+    <label class="fr-c fr-ret"><span class="iv-in"><input data-inv="f|${i}|pct" inputmode="decimal" value="${esc(fmtIn(f.pct))}" aria-label="Allocation %"><i>%</i></span><small>allocation</small></label>
+    <div class="fr-c"><b>${money(v.monthly * (f.pct || 0) / 100, true)}</b><small>a month</small></div>
+    <div class="fr-c fr-empty"></div>
+    <label class="fr-c fr-ret"><span class="iv-in"><input data-inv="f|${i}|ret" inputmode="decimal" value="${esc(fmtIn(f.ret))}" aria-label="Expected return, % a year"><i>%</i></span><small>return a year</small></label>
+    <button class="iv-x" data-invact="del|${i}" title="Remove this fund" aria-label="Remove this fund">×</button>
+   </div>
+   <div class="fr-why">${whyBox(f, i)}</div>
   </article>`;
 }
 
@@ -50,7 +60,7 @@ export function invFundsView() {
   return head('', 'Suggested funds', `Where the ${money(v.monthly, true)} a month goes. Set each fund’s share and the return you expect from it; Projections uses these figures.`, '') +
     `<section class="panel iv-top">${field('monthly', v.monthly, 'Monthly SIP', '₹ a month', 'wide')}<div class="iv-calc"><span>Funds</span><b>${v.funds.length}</b></div><div class="iv-calc"><span>Allocation</span><b>${Math.round(totalPct() * 10) / 10}%</b>${pctNote()}</div><div class="iv-calc"><span>Expected return, overall</span><b>${p.wret.toFixed(1)}% a year</b><small>weighted by allocation</small></div></section>` +
     `<details class="fd-more"><summary>What this money is for, and why these kinds of funds</summary><div class="fd-purpose"><div><span class="fd-label">What it is for</span><p>Long-term wealth: money you will not need for about ${v.years} years, invested every month by SIP.</p></div><div><span class="fd-label">Why this kind of fund</span><p>Over 10 years and more, shares have grown faster than anything else, and there is time to ride out the falls. Spreading across company sizes and fund styles means no single fund decides the outcome.</p></div></div></details>` +
-    `<div class="fd-grid">${v.funds.map((f, i) => fundCard(f, i, v)).join('')}</div>` +
+    `<section class="panel"><div class="fr-list">${v.funds.map((f, i) => fundCard(f, i, v)).join('')}</div></section>` +
     (v.funds.length < MAXF ? `<p style="margin-top:12px"><button class="btn light sm" data-invact="add">Add a fund</button></p>` : '') +
     `<p class="note" style="margin-top:14px">Expected returns are assumptions, not promises. Past returns don’t promise future ones; we review these funds with you every year.</p>`;
 }
@@ -93,7 +103,7 @@ document.addEventListener('change', e => {
   else if (k.startsWith('f|')) {
     const [, i, f] = k.split('|'), fund = v.funds[+i]; if (!fund) return;
     if (f === 'name' || f === 'kind') fund[f] = raw.trim().slice(0, 80);
-    else if (f === 'why') { fund.why = raw.slice(0, 1000); persist(); return; }   // no redraw, so typing elsewhere isn't interrupted
+    else if (f === 'why') { fund.why = raw.slice(0, 1000); persist(); setTimeout(render, 0); return; }
     else if (ok) fund[f] = clip(Math.round(n * 100) / 100, f === 'ret' ? -50 : 0, 100);
   }
   persist(); render(); refocus(next);
@@ -111,3 +121,11 @@ document.addEventListener('click', e => {
 const inSample = el => el instanceof Element && el.closest('.sample-screen');
 for (const type of ['change', 'input', 'submit']) document.addEventListener(type, e => { if (!inSample(e.target)) return; e.stopImmediatePropagation(); e.preventDefault(); if (type === 'change') render(); }, true);
 document.addEventListener('click', e => { const b = inSample(e.target) && e.target.closest('[data-action],[data-invact],input,select,textarea,label'); if (b && !/^(popen|flowfold|fdjump)\|/.test(b.dataset.action || '')) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+
+/* Edit on a written reason: open it as a box to type in, right where it is */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-invwhy]'); if (!b || !state.inv) return;
+  const i = +b.dataset.invwhy, f = state.inv.funds[i], box = b.closest('.fr-why'); if (!f) return;
+  box.innerHTML = whyBox(f, i, true); const ta = box.querySelector('textarea'); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+  ta.addEventListener('blur', () => setTimeout(render, 0), { once: true });
+});

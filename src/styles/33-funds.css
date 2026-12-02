@@ -106,3 +106,51 @@ nav button.off.active{opacity:.75;background:#8b8597;border-color:#8b8597;box-sh
 .samplenote button{all:unset;cursor:pointer;color:var(--purple);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .sample-screen input,.sample-screen select,.sample-screen textarea,.sample-screen [data-action],.sample-screen label{pointer-events:none}
 .sample-screen [data-action^="popen"],.sample-screen [data-action^="flowfold"],.sample-screen [data-action^="fdjump"]{pointer-events:auto}
+/* Expected return on each goal and retirement fund (Suggested funds) */
+.fd-ret{flex-direction:row;align-items:center;gap:10px}
+.fd-ret>span:first-child{font-size:12px;color:var(--muted)}
+.fd-ret input::placeholder{color:#b5adc2;font-weight:400}
+.fd-retline{margin:0 0 10px;font-size:13.5px;padding:8px 12px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--purple)}
+/* Suggested funds, readable rows: one fund per row, figures in fixed columns, the reason as plain text */
+.fr-bar{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px 20px;margin:0 0 6px}
+.fr-bar .fd-more{margin:0;flex:1 1 100%}
+.fr-bar .fd-more[open]{order:2}
+.fr-retline{margin:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:13px}
+.fr-retline span{color:var(--muted)}
+.fr-retline b{font-size:16px;font-weight:600}
+.fr-retline small{color:var(--muted);font-size:12px}
+.fr-list{display:flex;flex-direction:column}
+.fr{padding:16px 0 16px;border-top:1px solid var(--line)}
+.fr:first-child{border-top:0}
+.fr-top{display:grid;grid-template-columns:minmax(0,1fr) 120px 80px 110px 130px;gap:16px;align-items:start}
+.fr-name h4{margin:0;font-size:16px;font-weight:600;line-height:1.35}
+.fr-name span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.fr-c{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.fr-c b{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.35}
+.fr-c small{font-size:11.5px;color:var(--muted)}
+.fr-size b{font-weight:500;color:#4a4458}
+.fr-ret .iv-in{gap:4px}
+.fr-ret input{width:70px;text-align:right;padding:5px 8px;font-weight:600}
+.fr-ret input::placeholder{color:#b5adc2;font-weight:400}
+.fr-ret i{font-style:normal;font-size:13px;color:var(--muted)}
+.fr-why{margin-top:8px;max-width:760px;font-size:13.5px;line-height:1.6;color:#3a3546}
+.fr-why>span{font-size:11px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:#21795f;margin-right:8px}
+.fr-why p{display:inline;margin:0}
+.fr-why p.muted{color:var(--muted)}
+.fr-edit{all:unset;cursor:pointer;margin-left:8px;font-size:12px;font-weight:600;color:var(--purple);text-decoration:underline;text-underline-offset:3px}
+.fr-why textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:13.5px;line-height:1.55;padding:8px 10px}
+.fr-why .note{display:block;margin-top:4px}
+@media(max-width:760px){
+ .fr-top{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px}
+ .fr-name{grid-column:1/-1}
+ .fr-c{align-items:flex-start;text-align:left}
+ .fr-empty{display:none}
+}
+/* Dr Gaurav's funds (investment-only plans): the same rows, with boxes to type in */
+.iv-row .fr-top{grid-template-columns:minmax(0,1fr) 100px 110px 0 100px 28px}
+.iv-row .fr-name{display:flex;flex-direction:column;gap:6px}
+.iv-row .iv-name{font-size:15px;font-weight:600;padding:6px 9px}
+.iv-row .iv-kind{font-size:12.5px;padding:5px 9px;max-width:320px}
+.iv-row .fr-ret input{width:64px}
+.iv-row .iv-x{margin-top:2px}
+@media(max-width:760px){.iv-row .fr-top{grid-template-columns:repeat(3,minmax(0,1fr)) 28px}.iv-row .fr-name{grid-column:1/-1}}
