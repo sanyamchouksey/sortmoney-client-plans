@@ -14,7 +14,8 @@
      SELECT * FROM home_events ORDER BY day DESC, name; */
 
 const EVENTS = new Set(['why_10000_open', 'scooter_open', 'mind_q_1', 'mind_q_2', 'mind_q_3', 'see_numbers_click', 'early_list_submit', 'how_it_works_open']);
-const MINDS = new Set(['', 'Spending and saving each month', 'Paying less in charges', 'Insurance and family protection', 'Loans', 'Tax', 'Investing for a goal', 'Something else']);
+const MINDS = new Set(['', 'Spending and saving each month', 'Paying less in charges', 'Insurance and family protection', 'Loans', 'Tax', 'Investing for a goal', 'Something else',
+  'Paying less in commissions & fees', 'Planning taxes all year', 'Retirement & goal planning', 'Insurance, Will & family readiness']);
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
 

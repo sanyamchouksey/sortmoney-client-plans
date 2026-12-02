@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- TODO(compliance): sort.money is not SEBI-registered yet. Keep the footer disclosure; no "adviser" or registration claims until
-     SORT.REGISTERED is true in config.js. Have the final copy reviewed before each change. -->
+     SORT.REGISTERED is true in config.js. Have the final copy reviewed before each change. Source: SortMomey/home (from draft 11.html). -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -18,223 +18,294 @@
 <link rel="icon" href="/home/pebbles.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --purple:#8629ec; --purple-deep:#5913aa; --purple-soft:#f5efff; --purple-line:#d3b8f7; --purple-2:#b98af5;
-  --pink:#ff2782; --pink-deep:#b80052; --pink-soft:#fff0f6; --pink-line:#ffb8d6;
-  --cyan:#00b2d4; --cyan-deep:#00758c; --cyan-soft:#e8f9fd; --cyan-line:#9de6f5;
-  --amber:#ff9e1b; --amber-deep:#b36400; --amber-soft:#fff6e8; --amber-line:#ffd596;
-  --green:#00e29a; --green-deep:#008258; --green-soft:#e8fdf5; --green-line:#8ff0cc;
-  --ink:#1b2a35; --ink-2:#374957; --muted:#616b78;
-  --paper:#ffffff; --hero-bg:#f6f2fc; --cream:#fcfbff; --line:#e4dff0;
   --font:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,monospace;
-  --r:4px;
+  --ink:#1b2a35; --muted:#5f5a6d; --paper:#ffffff; --lilac:#faf7fe; --lilac-2:#f3ebfd;
+  --line:#e6dff0; --ctl-line:#b594ea; --ctl-edge:#d5c1f5;
+  --purple:#8629ec; --purple-deep:#5b12b0; --purple-dark:#260059; --purple-hover:#761ede;
+  --hover:#f4ecff; --selected:#efe4ff;
+  --green:#00e29a; --green-ink:#00875d; --green-tint:#e8fcf5; --green-border:#7be8c2;
+  --pink:#ff2782; --pink-ink:#d80063; --pink-tint:#fff0f6; --pink-border:#ffb3d2;
+  --amber:#ff9e1b; --amber-ink:#b86800; --amber-tint:#fff6e8;
+  --cyan:#00b2d4; --cyan-ink:#00768d; --cyan-tint:#e6f9fd;
+  --chrome-h:66px;
 }
-
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font:400 15px/1.55 var(--font);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+*,*::before,*::after{box-sizing:border-box;border-radius:0!important}
+html{margin:0;scroll-behavior:smooth;scroll-snap-type:y proximity;scroll-padding-top:var(--chrome-h)}
+body{margin:0;font:400 15.5px/1.62 var(--font);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
-h1,h2,h3,h4,p{margin:0}
-.wrap{max-width:1320px;margin:0 auto;padding:0 32px}
-@media (max-width:680px){.wrap{padding:0 18px}}
+:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px;width:100%}
 svg text{font-family:var(--font)}
 
-.hero-checks{
-  background-color:var(--hero-bg);
-  background-image:
-    radial-gradient(circle at 84% 16%, rgba(134,41,236,.07), transparent 36%),
-    radial-gradient(circle at 12% 78%, rgba(0,226,154,.07), transparent 34%),
-    linear-gradient(to right, rgba(134,41,236,.095) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(134,41,236,.095) 1px, transparent 1px);
-  background-size:100% 100%, 100% 100%, 34px 34px, 34px 34px;
-}
 
-.btn3d{
-  display:inline-flex;align-items:center;justify-content:center;gap:9px;
-  padding:12px 22px;font:700 13.5px/1.2 var(--font);text-decoration:none;
-  border-radius:var(--r);border:2px solid var(--ink);background:var(--purple);color:#fff;cursor:pointer;
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.28), 0 5px 0 var(--purple-deep);
-  transition:transform .1s ease, box-shadow .1s ease, background .15s;
-}
-.btn3d:hover{background:#9239f5;transform:translateY(-2px);box-shadow:inset 0 2px 0 rgba(255,255,255,.32), 0 7px 0 var(--purple-deep)}
-.btn3d:active{transform:translateY(4px);box-shadow:0 1px 0 var(--purple-deep)}
-.btn3d.light{background:#fff;color:var(--ink);box-shadow:inset 0 2px 0 #fff, 0 5px 0 #c7bdd9}
-.btn3d.light:hover{background:var(--purple-soft);box-shadow:inset 0 2px 0 #fff, 0 7px 0 #b7a6d6}
-.btn3d.light:active{transform:translateY(4px);box-shadow:0 1px 0 #c7bdd9}
-.btn3d.mint{background:var(--green);color:var(--ink);box-shadow:inset 0 2px 0 rgba(255,255,255,.45), 0 5px 0 var(--green-deep)}
-.btn3d.mint:hover{background:#18efa9;box-shadow:inset 0 2px 0 rgba(255,255,255,.5), 0 7px 0 var(--green-deep)}
-.btn3d.mint:active{transform:translateY(4px);box-shadow:0 1px 0 var(--green-deep)}
-.btn3d.sm{padding:9px 15px;font-size:12.5px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.26), 0 4px 0 var(--purple-deep)}
-.btn3d.light.sm{box-shadow:inset 0 1.5px 0 #fff, 0 4px 0 #c7bdd9}
-.arrow::after{content:'→';font-weight:800;margin-left:2px}
-
-.hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--line)}
-.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:62px}
-.logo{display:inline-flex;align-items:center;text-decoration:none}
+/* Header */
+.hdr{background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:66px}
+.logo{display:inline-flex;align-items:center;text-decoration:none;flex-shrink:0}
 .nav{display:flex;align-items:center;gap:6px}
-.navlink,.ddbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;font:600 13.5px var(--font);color:var(--ink);background:none;border:0;text-decoration:none;cursor:pointer;border-radius:var(--r)}
-.navlink:hover,.ddbtn:hover,.dd.open .ddbtn{background:var(--purple-soft);color:var(--purple)}
+.nav>a:not(.btn),.ddbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;font-size:13.5px;font-weight:600;color:var(--ink);background:none;border:0;text-decoration:none;cursor:pointer;border-bottom:2px solid transparent}
+.nav>a:not(.btn):hover,.ddbtn:hover,.dd.open .ddbtn{border-bottom-color:var(--purple);color:var(--purple)}
 .dd{position:relative}
-.ddpanel{display:none;position:absolute;top:calc(100% + 8px);left:0;min-width:290px;background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:0 6px 0 var(--purple-line);padding:8px;z-index:60}
-.dd.open .ddpanel{display:grid;gap:4px}
-@media (hover:hover) and (min-width:920px){.dd:hover .ddpanel{display:grid;gap:4px}.ddpanel::before{content:'';position:absolute;left:0;right:0;top:-10px;height:10px}}
-.ddpanel a{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:10px 12px;text-decoration:none;color:var(--ink);border-radius:3px}
-.ddpanel a:hover{background:var(--purple-soft)}
-.ddpanel b{font-size:13.5px}
-.ddpanel span{grid-column:1/-1;font-size:12px;color:var(--muted)}
-.ddpanel em{font-style:normal;font-size:10px;font-weight:800;text-transform:uppercase;padding:2px 7px;border-radius:3px;background:var(--green-soft);color:var(--green-deep);border:1px solid var(--green-line)}
-.ddpanel.wide{min-width:620px;grid-template-columns:1fr 1fr}
-.dd.open .ddpanel.wide{display:grid}
-@media (hover:hover) and (min-width:920px){.dd:hover .ddpanel.wide{display:grid}}
-.ddhead{grid-column:1/-1;margin:6px 12px 2px;font:700 10.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--purple-deep)}
+.ddpanel{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:290px;background:#fff;border:1.5px solid var(--purple);box-shadow:0 4px 0 var(--ctl-edge);padding:6px;z-index:50}
+.dd.open .ddpanel{display:grid}
+@media (hover:hover) and (min-width:900px){.dd:hover .ddpanel{display:grid}}
+.ddpanel a{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none}
+.ddpanel a:hover{background:var(--hover);color:var(--purple)}
+.ddpanel em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;background:var(--green-tint);color:var(--green-ink);border:1px solid var(--green-border)}
+.ddpanel.wide{min-width:560px;grid-template-columns:1fr 1fr;column-gap:4px}
+.ddhead{grid-column:1/-1;margin:8px 12px 2px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--purple-deep)}
 .ddhead:first-child{margin-top:2px}
-@media (max-width:919px){.ddpanel.wide{min-width:0;grid-template-columns:1fr}}
-.rtoggle{margin-bottom:16px}
-@media (min-width:960px){.band-copy h3{white-space:nowrap}}
-#retirement[data-rv="plan"] .rv-ret,#retirement[data-rv="ret"] .rv-plan{display:none}
-.ddpanel em.paid{background:var(--amber-soft);color:var(--amber-deep);border-color:var(--amber-line)}
-.ddpanel a.soon{cursor:default}.ddpanel a.soon:hover{background:none}
-.menubtn{display:none}
-@media (max-width:919px){.menubtn{display:inline-flex}.nav{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;align-items:stretch;background:#fff;border-bottom:2px solid var(--ink);padding:14px 24px 20px;gap:6px}.hdr.open .nav{display:flex}.ddpanel{position:static;border:0;box-shadow:none;border-left:2px solid var(--purple-line);margin-left:10px;padding:4px 0 4px 10px}}
-
-.hero{min-height:calc(100vh - 62px);min-height:calc(100svh - 62px);display:flex;flex-direction:column;justify-content:center;padding:32px 0 34px}
-.hero>.wrap{width:100%}
-@media (min-width:980px){
-  .hero>.wrap,.hdr>.wrap,main section>.wrap,footer>.wrap{max-width:min(1640px,94vw)}
-  .hero .engine-svg{max-height:min(640px,calc(100vh - 290px))}
-  .hero .hero-grid h1{font-size:clamp(38px,min(4.4vw,7.8vh),84px)}
-  .hero .hero-grid h1 .accent{font-size:clamp(20px,min(2.05vw,3.8vh),38px);white-space:nowrap}
-  .hero .hero-sub{font-size:clamp(15.5px,min(1.15vw,2vh),20px);max-width:600px}
-  .trust-row{max-width:600px}
+.ddpanel em.paid{background:var(--amber-tint);color:var(--amber-ink);border-color:#ffd596}
+.ddpanel a.soon{cursor:default}.ddpanel a.soon:hover{background:none;color:var(--ink)}
+.menubtn{display:none;background:#fff;border:1.5px solid var(--ctl-line);box-shadow:0 3px 0 var(--ctl-edge);padding:8px 14px;font-size:12px;font-weight:700;text-transform:uppercase;cursor:pointer}
+@media (max-width:899px){
+  .menubtn{display:inline-flex}
+  .nav{display:none;position:absolute;top:66px;left:0;right:0;background:#fff;border-bottom:1.5px solid var(--purple);flex-direction:column;align-items:stretch;padding:14px 24px}
+  .hdr.open .nav{display:flex}
+  .ddpanel.wide{min-width:0;grid-template-columns:1fr}
+  .ddpanel{position:static;border:0;box-shadow:none;border-left:2px solid var(--ctl-edge);margin-left:8px}
 }
-.hero-grid{display:grid;gap:32px;align-items:center}
-@media (min-width:980px){.hero-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.12fr);gap:48px}}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:4px 10px;margin-bottom:12px;background:#fff;border:1.5px solid var(--ink);border-radius:var(--r);box-shadow:3px 3px 0 var(--green);font:700 10.5px var(--mono);text-transform:uppercase}
-.eyebrow i{display:inline-block;width:7px;height:7px;background:var(--purple);border-radius:1px}
-.hero h1{font-size:clamp(32px,4.2vw,54px);font-weight:800;line-height:1.05;letter-spacing:-1.5px}
-.hero h1 .accent{display:block;color:var(--purple);margin-top:6px;font-weight:700;font-size:clamp(20px,2.4vw,30px);letter-spacing:-.5px;line-height:1.2}
-.hero-sub{margin-top:14px;font-size:15.5px;color:var(--ink-2);max-width:490px;line-height:1.55}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;max-width:490px}
-.trust-chip{background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:8px 11px}
-.trust-chip small{display:block;font:700 9.5px var(--mono);text-transform:uppercase;color:var(--muted)}
-.trust-chip b{display:block;font-size:12px;margin-top:2px}
 
-.dock-wrap{margin-top:28px;display:flex;justify-content:center}
-.float-dock{display:inline-flex;flex-wrap:wrap;justify-content:center;background:#fff;border:2px solid var(--purple);border-radius:var(--r);box-shadow:0 5px 0 var(--purple-line), 0 14px 28px -10px rgba(134,41,236,.24);overflow:hidden;animation:dockFloat 5.5s ease-in-out infinite}
-@keyframes dockFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-.float-dock:hover{animation-play-state:paused}
-.dock-item{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;font:700 13.5px var(--font);color:var(--ink);text-decoration:none;border-right:1.5px solid var(--line)}
-.dock-item:last-child{border-right:0}
-.dock-item b{color:var(--purple)}
-.dock-dot{width:8px;height:8px;border-radius:2px}
-.dock-item:hover{background:var(--purple-soft)}
-@media (max-width:740px){.float-dock{display:grid;grid-template-columns:repeat(2,1fr);width:100%}.dock-item{border-bottom:1px solid var(--line);padding:11px 12px;font-size:12.5px}.dock-item:last-child{grid-column:1/-1;border-bottom:0;justify-content:center}}
-
-.engine-card{background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:0 7px 0 var(--purple-line);overflow:hidden}
-.engine-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--purple-soft);border-bottom:1.5px solid var(--line)}
-.engine-label{font:700 10.5px var(--mono);text-transform:uppercase;color:var(--purple-deep)}
-.seg3d{display:inline-flex;background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:0 3px 0 var(--ink);overflow:hidden}
-.seg3d button{border:0;padding:7px 13px;font:700 11.5px var(--font);background:#fff;color:var(--ink);cursor:pointer}
-.seg3d button+button{border-left:2px solid var(--ink)}
-.seg3d button.on{background:var(--purple);color:#fff}
-.engine-stage{padding:10px 14px 8px}
-.engine-svg{display:block;width:100%;height:auto;max-height:356px}
-.c-links,.c-arcs,.c-tags,.c-money-full,.c-goals-hi{transition:opacity .45s ease}
-.c-silo-walls,.c-before-tags,.c-money-low,.c-goals-muted{transition:opacity .35s ease}
-.engine-card[data-mode="before"] .c-links,.engine-card[data-mode="before"] .c-arcs,.engine-card[data-mode="before"] .c-tags,.engine-card[data-mode="before"] .c-money-full,.engine-card[data-mode="before"] .c-goals-hi{opacity:0}
-.engine-card[data-mode="max"] .c-silo-walls,.engine-card[data-mode="max"] .c-before-tags,.engine-card[data-mode="max"] .c-money-low,.engine-card[data-mode="max"] .c-goals-muted{opacity:0}
-.flow-dash{stroke-dasharray:6 7;animation:dashMove 1.4s linear infinite}
-@keyframes dashMove{to{stroke-dashoffset:-26}}
-
-.page-break{border-top:2px solid var(--ink);background:var(--cream)}
-.pebble-bar{display:grid;grid-template-columns:repeat(5,1fr);height:6px;width:100%}
-
-/* FULL-BLEED ARCHITECTURAL EDITORIAL BANDS */
-.intro-strip{padding:64px 0 36px;background:var(--cream)}
-.sec-kicker{display:inline-block;font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--purple);margin-bottom:8px}
-.intro-strip h2{font-size:clamp(30px,3.8vw,46px);font-weight:800;letter-spacing:-1.3px;line-height:1.06;max-width:720px}
-.intro-strip p{margin-top:10px;font-size:16px;color:var(--muted);max-width:580px}
-
-.band{width:100%;border-top:1.5px solid var(--line);padding:56px 0;background:var(--band-bg, #fff)}
-.band-grid{display:grid;gap:36px;align-items:center}
-@media (min-width:960px){
-  .band-grid{grid-template-columns:minmax(0, .92fr) minmax(0, 1.08fr);gap:64px}
-  .band.flip .band-art{order:-1}
+/* FULL-SCREEN PAGE BREAK ARCHITECTURE */
+.screen-page{
+  min-height:calc(100vh - var(--chrome-h));
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:28px 0;
+  scroll-snap-align:start;
+  position:relative;
+  border-top:1px solid var(--line);
 }
-.band-meta{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-.bnum{font-size:clamp(42px,4vw,56px);font-weight:300;line-height:.85;letter-spacing:-2px;color:var(--b-num, var(--purple-2))}
-.btag{display:inline-flex;padding:6px 14px;border:1.5px solid var(--ink);border-radius:var(--r);background:var(--b-soft);font:700 15.5px var(--font)}
-.btag b{color:var(--b-ink)}
-.band-copy h3{font-size:clamp(22px,2.4vw,34px);font-weight:800;line-height:1.18;letter-spacing:-.6px;margin-bottom:16px}
-.bstat{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;padding:11px 16px;margin-bottom:18px;background:var(--b-soft);border-left:4px solid var(--b-accent);border-radius:2px}
-.bstat b{font-size:clamp(24px,2.6vw,32px);font-weight:800;color:var(--b-ink);letter-spacing:-.5px}
-.bstat span{font-size:13.5px;color:var(--ink-2);font-weight:500}
+.screen-page.first-page{border-top:0}
+@media print{
+  .hdr,.page-dots{display:none!important}
+  .screen-page{min-height:auto;break-before:page;page-break-before:always;padding:20px 0}
+  .screen-page.first-page{break-before:auto;page-break-before:auto}
+}
 
-.pts{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14.5px}
-.pts li{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:center}
-.pts li::before{content:'✓';display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:3px;background:var(--green-soft);color:var(--green-deep);font-weight:800;font-size:11px;border:1px solid var(--green-line)}
+/* Page 2 strict single-viewport fit */
+#page-visual{
+  padding:16px 0;
+  background:#fff;
+}
+#page-visual .page2-head{
+  text-align:center;
+  max-width:680px;
+  margin:0 auto 12px;
+}
+#page-visual .sec-kicker{margin-bottom:4px}
+#page-visual .sec-title{font-size:clamp(22px,2.7vw,32px);line-height:1.12}
 
-.band-art{background:var(--art-bg, #fff);border:2px solid var(--ink);border-radius:var(--r);box-shadow:0 8px 0 var(--b-shadow, var(--purple-line));padding:32px 28px;display:flex;align-items:center;justify-content:center}
-.band-art svg{display:block;width:100%;height:auto;max-width:520px}
+/* Subtle Page Footer Strip inside each Pillar Page */
+.page-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.page-foot a{color:var(--purple);text-decoration:none}
+.page-foot a:hover{text-decoration:underline}
 
+/* Right-Side Page Dot Navigator */
+.page-dots{position:fixed;right:16px;top:54%;transform:translateY(-50%);z-index:35;display:none;flex-direction:column;gap:8px;background:rgba(255,255,255,.92);border:1px solid var(--line);padding:8px 6px}
+@media (min-width:1240px){.page-dots{display:flex}}
+.page-dots a{width:10px;height:10px;border:1.5px solid var(--ctl-line);background:#fff;display:block;transition:background .15s,border-color .15s,transform .15s}
+.page-dots a:hover,.page-dots a.active{background:var(--purple);border-color:var(--purple);transform:scale(1.15)}
 
-details.x{margin-top:16px}
-details.x>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:9px 14px;font:700 13px var(--font);background:#fff;border:1.5px solid var(--ink);border-radius:var(--r);box-shadow:0 3px 0 var(--line)}
+/* TACTILE CLICKABLE CONTROLS ONLY */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 22px;background:var(--purple);color:#fff;
+  font-size:13px;font-weight:700;letter-spacing:.04em;
+  text-decoration:none;border:1.5px solid var(--purple);
+  box-shadow:0 4px 0 var(--purple-deep);
+  cursor:pointer;transition:transform .1s,box-shadow .1s,background .15s;
+}
+.btn:hover{background:var(--purple-hover)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--purple-deep)}
+.btn.light{background:#fff;color:var(--ink);border:1.5px solid var(--ctl-line);box-shadow:0 4px 0 var(--ctl-edge)}
+.btn.light:hover{background:var(--hover);border-color:var(--purple)}
+.btn.light:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ctl-edge)}
+.btn.green{background:var(--green);color:var(--ink);border:1.5px solid var(--green-ink);box-shadow:0 4px 0 var(--green-ink)}
+.btn.green:hover{background:#18efb0}
+.btn.green:active{transform:translateY(3px);box-shadow:0 1px 0 var(--green-ink)}
+.btn.on-purple{background:#fff;color:var(--purple-deep);border:1.5px solid #fff;box-shadow:0 4px 0 var(--purple-dark)}
+.btn.on-purple:hover{background:var(--lilac)}
+.btn.sm{padding:9px 15px;font-size:12px;box-shadow:0 3px 0 var(--purple-deep)}
+.btn.light.sm{box-shadow:0 3px 0 var(--ctl-edge)}
+.btn.on-purple.sm{box-shadow:0 3px 0 var(--purple-dark)}
+.arrow::after{content:'→';font-weight:700;margin-left:2px}
+
+details.x{margin-top:14px}
+details.x>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 15px;font-size:13.5px;font-weight:600;background:#fff;color:var(--ink);border:1.5px solid var(--ctl-line);box-shadow:0 3px 0 var(--ctl-edge)}
 details.x>summary::-webkit-details-marker{display:none}
-details.x>summary::after{content:'+';font:700 16px var(--mono);color:var(--purple)}
+details.x>summary:hover{background:var(--hover)}
+details.x>summary::after{content:'+';font-size:17px;font-weight:700;color:var(--purple)}
 details.x[open]>summary::after{content:'−'}
-details.x[open]>summary{background:var(--purple-soft);box-shadow:none;border-bottom-left-radius:0;border-bottom-right-radius:0}
-.xbody{border:1.5px solid var(--ink);border-top:0;padding:12px 14px;font-size:13.5px;color:var(--ink-2);background:#fff;border-bottom-left-radius:var(--r);border-bottom-right-radius:var(--r)}
+details.x[open]>summary{background:var(--selected);box-shadow:none}
+.xbody{border:1.5px solid var(--ctl-line);border-top:0;padding:14px 16px;font-size:14px;color:var(--muted);background:#fff}
 
-.sec-white{padding:68px 0;background:#f8f5fe;border-top:1.5px solid var(--line)}
-.sec-dark{padding:68px 0;background:#8629ec;color:#fff}
-.sec-dark .sec-kicker{color:#fff;opacity:.85}
-.cmp-grid{display:grid;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;box-shadow:0 7px 0 var(--green-line);background:#fff;margin-top:28px}
-@media (min-width:860px){.cmp-grid{grid-template-columns:230px 1fr 1fr}}
-.cmp-cell{padding:20px 24px;border-bottom:1.5px solid var(--line);display:flex;align-items:center;gap:14px}
-.cmp-cell p{margin:0}
-.cmp-cell p b{display:block;font-size:18px;font-weight:800;line-height:1.25;color:var(--ink)}
-.cmp-cell p span{display:block;margin-top:3px;font-size:14.5px;line-height:1.45;color:var(--ink-2)}
-.cmp-k{font:800 16px var(--font);color:var(--purple-deep);background:var(--cream)}
-.cmp-bad{background:var(--pink-soft);border-left:1.5px solid var(--line)}
-.cmp-good{background:var(--green-soft);border-left:3px solid var(--green-deep)}
-.cmp-head{font:800 19px var(--font);border-bottom:2px solid var(--ink);flex-wrap:wrap;gap:8px 10px}
-.cmp-head .pill{font-style:normal;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:4px 9px;border-radius:3px}
-.pill.bad{background:#fff;color:var(--pink-deep);border:1.5px solid var(--pink-line)}
-.pill.good{background:#fff;color:var(--green-deep);border:1.5px solid var(--green-line)}
-.cmp-cell .mark{flex:0 0 28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-weight:800;font-size:15px}
-.cmp-bad .mark{background:#fff;color:var(--pink-deep);border:1.5px solid var(--pink-line)}
-.cmp-good .mark{background:var(--green);color:var(--ink);border:1.5px solid var(--green-deep)}
-.cmp-grid .cmp-cell:nth-last-child(-n+3){border-bottom:0}
-@media (max-width:859px){.cmp-head:not(.cmp-k){display:none}.cmp-k.cmp-head{display:none}.cmp-k{border-bottom:0;padding-bottom:8px}
-  .cmp-bad,.cmp-good{border-left:0;flex-wrap:wrap}.cmp-bad::before,.cmp-good::before{content:attr(data-col);flex-basis:100%;font:700 11px var(--mono);text-transform:uppercase;color:var(--muted)}
-  .cmp-grid .cmp-cell:nth-last-child(-n+3){border-bottom:1.5px solid var(--line)}.cmp-grid .cmp-cell:last-child{border-bottom:0}}
+.seg{display:inline-flex;border:1.5px solid var(--ctl-line);box-shadow:0 3px 0 var(--ctl-edge);background:#fff}
+.seg button{border:0;padding:8px 14px;font-size:12px;font-weight:700;background:#fff;color:var(--ink);cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--ctl-line)}
+.seg button:hover:not(.on){background:var(--hover)}
+.seg button.on{background:var(--purple);color:#fff}
 
-.vault{display:grid;gap:32px;border:2px solid rgba(255,255,255,.22);border-radius:var(--r);padding:36px 28px;background:rgba(255,255,255,.08)}
-@media (min-width:900px){.vault{grid-template-columns:1fr 1fr;padding:44px}}
-form.early{display:grid;gap:14px}
-form.early label{display:block;font:700 11.5px var(--mono);text-transform:uppercase;color:#e2d6f7;margin-bottom:5px}
-form.early input{width:100%;padding:12px 14px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:var(--r);font-size:14.5px}
-.ok{color:var(--green);font-weight:700;font-size:14.5px}
-.err{color:#ffe3ee;font-weight:600;font-size:13px}
+/* HERO PAGE 1 + OPTIONAL VISUAL PAGE 2 */
+.hero-bg{
+  background-color:var(--lilac);
+  background-image:
+    linear-gradient(to right, rgba(134,41,236,.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(134,41,236,.045) 1px, transparent 1px);
+  background-size:28px 28px;
+}
+.eyebrow{display:inline-block;padding:5px 12px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--purple-deep);background:#fff;border:1px solid var(--ctl-edge);box-shadow:3px 3px 0 var(--green-border);margin-bottom:18px}
+
+/* Split Mode (Default: Page 1 Text Only, Page 2 Visual) */
+body.mode-split .hero-grid{display:block;max-width:760px;margin:0 auto;text-align:center}
+body.mode-split .hero-text-col h1{font-size:clamp(40px,5.8vw,68px);line-height:1.04;letter-spacing:-1.8px}
+body.mode-split .hero-text-col h1 span{font-size:clamp(22px,2.8vw,32px);margin-top:14px}
+body.mode-split .hero-sub{margin:20px auto 0;max-width:54ch;font-size:17px}
+body.mode-split .hero-cta{justify-content:center;margin-top:28px}
+body.mode-split .spec-strip{max-width:660px;margin:34px auto 0;text-align:left}
+body.mode-split .hero-inline-visual{display:none}
+body.mode-split #page-visual{display:flex}
+body.mode-split .scroll-cue{display:inline-flex}
+
+/* Combined Mode (Page 1 Text + Visual Together, Page 2 Hidden) */
+body.mode-combined .hero-grid{display:grid;gap:36px;align-items:center}
+@media (min-width:900px){body.mode-combined .hero-grid{grid-template-columns:1fr 1.06fr;gap:48px}}
+body.mode-combined .hero-text-col h1{font-size:clamp(34px,4.5vw,52px);line-height:1.06;letter-spacing:-1.3px}
+body.mode-combined .hero-text-col h1 span{font-size:clamp(20px,2.3vw,26px);margin-top:10px}
+body.mode-combined .hero-inline-visual{display:block}
+body.mode-combined #page-visual{display:none}
+body.mode-combined .scroll-cue{display:none}
+
+.hero-text-col h1{font-weight:700;color:var(--ink)}
+.hero-text-col h1 span{display:block;color:var(--purple);font-weight:600;letter-spacing:-.4px}
+.hero-sub{margin-top:16px;font-size:15.5px;color:var(--muted);max-width:46ch;line-height:1.65}
+.hero-sub strong{color:var(--ink)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.scroll-cue{margin-top:26px;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--purple);text-decoration:none;align-items:center;gap:6px}
+.scroll-cue:hover{text-decoration:underline}
+
+.spec-strip{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-top:28px;background:#fff}
+.spec-cell{padding:12px 14px;border-right:1px solid var(--line)}
+.spec-cell:last-child{border-right:0}
+.spec-cell small{display:block;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.spec-cell b{display:block;font-size:13px;font-weight:700;margin-top:3px;color:var(--ink)}
+
+/* Interactive Diagram Card (Realigned to always fit 100% inside Page 2) */
+.hero-card{background:#fff;border:1px solid var(--ctl-edge);box-shadow:6px 6px 0 var(--lilac-2);padding:16px 18px}
+.hero-card.large{max-width:740px;margin:0 auto;padding:14px 20px}
+.hero-card-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.hero-card-label{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.hero-card svg{display:block;width:100%;height:auto;max-width:420px;margin:0 auto}
+.hero-card.large svg{
+  width:auto;
+  max-width:100%;
+  height:clamp(210px, calc(100vh - 380px), 355px);
+}
+.piccap{text-align:center;font-size:13.5px;color:var(--muted);margin-top:8px;min-height:20px}
+.piccap b{color:var(--ink)}
+
+.pillar-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;margin:14px auto 0;max-width:740px;background:#fff;border:1px solid var(--ctl-edge);padding:6px 8px}
+.pillar-bar a{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none}
+.pillar-bar a:hover{background:var(--lilac);color:var(--purple)}
+.pillar-bar i{width:8px;height:8px;display:inline-block;flex-shrink:0}
+
+.rainbow-bar{display:grid;grid-template-columns:repeat(5,1fr);height:5px;width:100%}
+.rainbow-bar span:nth-child(1){background:var(--amber)}
+.rainbow-bar span:nth-child(2){background:var(--cyan)}
+.rainbow-bar span:nth-child(3){background:var(--purple)}
+.rainbow-bar span:nth-child(4){background:var(--pink)}
+.rainbow-bar span:nth-child(5){background:var(--green)}
+
+/* Animated SVG */
+.blk{transform-box:fill-box;transform-origin:center;transition:transform .85s cubic-bezier(.3,.75,.25,1) var(--d,0s)}
+.mh.before .blk{transform:var(--b)}
+.link{transition:opacity .45s ease .65s}.mh.before .link{opacity:0;transition-delay:0s}
+.goal rect{transition:fill .4s ease .75s}.mh.before .goal rect{fill:#ede6f4;transition-delay:0s}
+.ground{opacity:0;transition:opacity .4s}.mh.before .ground{opacity:1}
+.ptag{opacity:0;transition:opacity .35s ease var(--t,1.1s)}.mh.before .ptag{opacity:0!important}.mh:not(.before) .ptag{opacity:1}
+.vb,.va{transition:opacity .35s ease .6s}.va{opacity:1}.vb{opacity:0}.mh.before .vb{opacity:1}.mh.before .va{opacity:0}
+.flow{stroke-dasharray:6 10;opacity:0}.mh:not(.before) .flow{opacity:1;transition:opacity .3s ease .9s;animation:flow 1s linear 1s 5}
+@keyframes flow{to{stroke-dashoffset:-16}}
+
+/* 5 DEDICATED PILLAR PAGES */
+.pband{background:#fff}
+.pband.alt{background:var(--lilac)}
+.pgrid{display:grid;gap:32px;align-items:center}
+@media (min-width:900px){
+  .pgrid{grid-template-columns:1fr 1.05fr;gap:52px}
+  .pband.flip .pvis{order:-1}
+}
+.phead{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
+.pnum{font-size:42px;font-weight:300;line-height:1;letter-spacing:-1px;color:var(--acc)}
+.ptag-name{font-size:19px;font-weight:700;color:var(--ink)}
+.ptag-name b{color:var(--acc)}
+.pline{font-size:clamp(24px,2.7vw,31px);font-weight:700;line-height:1.18;letter-spacing:-.5px;margin-bottom:14px}
+.callout{background:var(--acc-tint);border-left:4px solid var(--acc);padding:12px 16px;margin-bottom:16px}
+.callout b{display:block;font-size:19px;font-weight:700;color:var(--ink)}
+.callout span{font-size:13.5px;color:var(--muted)}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:14.5px}
+.pts li{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start}
+.pts li::before{content:'✓';display:grid;place-items:center;width:18px;height:18px;background:var(--green-tint);border:1px solid var(--green-border);color:var(--green-ink);font-size:11px;font-weight:700;margin-top:2px}
+.pbtn{margin-top:18px}
+.pvis{background:#fff;border:1px solid var(--line);box-shadow:7px 7px 0 var(--acc-shadow);padding:22px 20px}
+.pvis svg{display:block;width:100%;height:auto;max-width:410px;margin:0 auto}
+
+/* Comparison Page */
+.sec-kicker{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--purple);margin-bottom:8px}
+.sec-title{font-size:clamp(26px,3.6vw,40px);font-weight:700;letter-spacing:-.8px;line-height:1.12}
+.sec-sub{font-size:16px;color:var(--muted);margin-top:8px;max-width:56ch}
+.cmp-card{border:1px solid var(--line);box-shadow:7px 7px 0 var(--green-tint);background:#fff;margin-top:22px}
+.cmp-grid{display:grid}
+@media (min-width:860px){.cmp-grid{grid-template-columns:200px 1fr 1fr}}
+.cmp-h{padding:15px 18px;border-bottom:1px solid var(--line);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--lilac)}
+.cmp-col-a{padding:16px 18px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);background:var(--pink-tint)}
+.cmp-col-b{padding:16px 18px;border-bottom:1px solid var(--line);border-left:1.5px solid var(--green-border);background:var(--green-tint)}
+.cmp-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:2px 7px;margin-left:6px}
+.cmp-badge.pink{background:#fff;color:var(--pink-ink);border:1px solid var(--pink-border)}
+.cmp-badge.green{background:#fff;color:var(--green-ink);border:1px solid var(--green-border)}
+.cmp-cell{padding:15px 18px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+.cmp-cell b{color:var(--ink)}
+.cmp-cell.good{background:#fff;border-left:1.5px solid var(--green-border);color:var(--ink)}
+.fee-grid{display:grid;border:1px solid var(--line);border-top:0;background:var(--lilac)}
+@media (min-width:760px){.fee-grid{grid-template-columns:repeat(3,1fr)}}
+.fee-card{padding:18px;border-right:1px solid var(--line)}
+.fee-card:last-child{border-right:0}
+.fee-card small{display:block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--purple);margin-bottom:5px}
+.fee-card b{display:block;font-size:15.5px;margin-bottom:4px;color:var(--ink)}
+.fee-card p{font-size:13.5px;color:var(--muted)}
+
+/* Early Access Page */
+.early-band{background:var(--purple);color:#fff}
+.early-grid{display:grid;gap:36px;align-items:center}
+@media (min-width:860px){.early-grid{grid-template-columns:1fr 1fr;gap:52px}}
+.early-kicker{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--green);margin-bottom:8px}
+.early-band h2{font-size:clamp(28px,3.6vw,42px);font-weight:700;letter-spacing:-.8px;line-height:1.1}
+.early-band p{margin-top:12px;font-size:15.5px;color:#ede4ff;max-width:44ch}
+.early-form{background:rgba(38,0,89,.28);border:1px solid rgba(255,255,255,.22);padding:26px}
+.early-form label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e9d5ff;margin-bottom:6px}
+.early-form input,.early-form select{width:100%;padding:12px 14px;background:#fff;color:var(--ink);border:1.5px solid var(--purple-dark);font-size:14.5px;margin-bottom:14px}
+.ok{color:var(--green);font-weight:700;font-size:14px;margin-top:10px}
+.err{color:#ffd1e3;font-size:13px;font-weight:600;margin-top:10px}
 [hidden]{display:none!important}
-footer{background:#1e0742;color:#c9b8e6;padding:28px 0 38px;font-size:12px}
+
+footer{background:var(--purple-dark);color:#cbb6e8;padding:28px 0 36px;font-size:12.5px}
 footer .links{display:flex;flex-wrap:wrap;gap:10px 24px;margin-bottom:12px}
-footer a{color:#fff;font-weight:700;text-decoration:none}
+footer a{color:#fff;font-size:12px;font-weight:700;text-decoration:none}
 footer a:hover{color:var(--green)}
 </style>
 </head>
-<body>
+<body class="mode-split">
+
 
 <header class="hdr" id="hdr">
   <div class="wrap hdr-in">
-    <a class="logo" href="#top" aria-label="sort.money home">
-      <svg viewBox="0 0 218 46" width="144" height="30" role="img" aria-label="sort.money">
+    <a class="logo" href="#page-hero" aria-label="sort.money home">
+      <svg viewBox="0 0 218 46" width="142" height="30" role="img" aria-label="sort.money">
         <g transform="translate(2,4) scale(0.46)">
           <path fill="#8629ec" d="M2 69.89C2 69.41 2.22 68.97 2.64 68.49C5.38 66.47 10.34 64.52 17.23 62.76C25.63 61.18 37.93 59.5 54 58.19C70.07 58.64 82.37 60.37 90.77 62.43C97.66 64.84 102.62 67.49 105.36 70.16C106 70.79 106 72.47 105.36 73.14C102.62 74.51 96.07 75.87 84.56 76.92C72.65 77.32 59.46 77.46 45.87 77.44C30.39 77.12 17.23 76.03 7.67 74.03C3.06 71.89 2 70.38 2 69.89Z"/>
           <path fill="#ff2782" d="M13.6 52.72C13.6 51.6 15.61 49.2 21.43 45.75C30.5 42.79 41.93 40.71 54.6 40.13C67.27 41.22 78.7 43.14 87.77 45.41C93.59 47.98 95.6 49.8 95.6 50.67C95.6 51.54 93.59 53.2 87.77 55.28C78.7 56.43 67.27 56.18 54.6 56.07C41.93 56.7 30.5 57 21.43 56.2C15.61 54.67 13.6 53.38 13.6 52.72Z"/>
@@ -247,352 +318,387 @@ footer a:hover{color:var(--green)}
         </text>
       </svg>
     </a>
-    <button class="btn3d light sm menubtn" id="menubtn" type="button">Menu</button>
-    <!-- MENU: add or change links here. An item with class="soon" and no href shows "Coming soon". -->
+    <button class="menubtn" id="menubtn" type="button" aria-expanded="false">Menu</button>
     <nav class="nav" id="mainnav">
+      <!-- MENU: add or change links here. An item with class="soon" and no href shows "Coming soon". -->
       <div class="dd">
         <button class="ddbtn" type="button">Free calculators ▾</button>
         <div class="ddpanel wide">
           <p class="ddhead">Start here</p>
-          <a href="https://risk.sortmoney.co" target="_blank" rel="noopener"><b>Risk profile</b><em>Free</em><span>How much risk suits you</span></a>
-          <a href="https://funds.sortmoney.co" target="_blank" rel="noopener"><b>Fund scorecard</b><em>Free</em><span>Compare mutual funds by score</span></a>
-          <a href="https://funds.sortmoney.co" target="_blank" rel="noopener"><b>Portfolio overlap</b><em>Free</em><span>In Fund scorecard: shared stocks across funds</span></a>
-          <a href="https://difference.sortmoney.co" target="_blank" rel="noopener"><b>Wealth Check</b><em>Free</em><span>All areas together: what you could gain</span></a>
+          <a href="https://risk.sortmoney.co" target="_blank" rel="noopener">Risk profile <em>Free</em></a>
+          <a href="https://funds.sortmoney.co" target="_blank" rel="noopener">Fund scorecard <em>Free</em></a>
+          <a href="https://funds.sortmoney.co" target="_blank" rel="noopener">Portfolio overlap <em>Free</em></a>
+          <a href="https://difference.sortmoney.co" target="_blank" rel="noopener">Wealth Check <em>Free</em></a>
           <p class="ddhead">Wealth Check, one area at a time</p>
-          <a href="https://difference.sortmoney.co/#funds" target="_blank" rel="noopener"><b>Better investments</b><em>Free</em><span>Your funds against better-scoring ones</span></a>
-          <a href="https://difference.sortmoney.co/#taxes" target="_blank" rel="noopener"><b>Smarter taxes</b><em>Free</em><span>Tax you may be paying extra</span></a>
-          <a href="https://difference.sortmoney.co/#harvest" target="_blank" rel="noopener"><b>Booking gains on time</b><em>Free</em><span>Use the yearly ₹1.25 lakh tax-free gain</span></a>
-          <a href="https://difference.sortmoney.co/#cash" target="_blank" rel="noopener"><b>Idle cash</b><em>Free</em><span>Money sitting in a savings account</span></a>
-          <a href="https://difference.sortmoney.co/#loans" target="_blank" rel="noopener"><b>Costly loans</b><em>Free</em><span>Loans and card dues costing you most</span></a>
-          <a href="https://difference.sortmoney.co/#insurance" target="_blank" rel="noopener"><b>Insurance policies</b><em>Free</em><span>Policies that cost more than they cover</span></a>
-          <a href="https://difference.sortmoney.co/#small" target="_blank" rel="noopener"><b>Small savings</b><em>Free</em><span>Fees, subscriptions and rewards</span></a>
+          <a href="https://difference.sortmoney.co/#funds" target="_blank" rel="noopener">Better investments <em>Free</em></a>
+          <a href="https://difference.sortmoney.co/#taxes" target="_blank" rel="noopener">Smarter taxes <em>Free</em></a>
+          <a href="https://difference.sortmoney.co/#harvest" target="_blank" rel="noopener">Booking gains on time <em>Free</em></a>
+          <a href="https://difference.sortmoney.co/#cash" target="_blank" rel="noopener">Idle cash <em>Free</em></a>
+          <a href="https://difference.sortmoney.co/#loans" target="_blank" rel="noopener">Costly loans <em>Free</em></a>
+          <a href="https://difference.sortmoney.co/#insurance" target="_blank" rel="noopener">Insurance policies <em>Free</em></a>
+          <a href="https://difference.sortmoney.co/#small" target="_blank" rel="noopener">Small savings <em>Free</em></a>
         </div>
       </div>
       <div class="dd">
         <button class="ddbtn" type="button">Insurance analysis ▾</button>
         <div class="ddpanel">
-          <a class="soon" aria-disabled="true"><b>Health insurance policy review</b><em class="paid">Paid</em><span>Every clause of your policy, checked. Coming soon</span></a>
+          <a class="soon" aria-disabled="true">Health insurance policy review <em class="paid">Coming soon</em></a>
         </div>
       </div>
-      <a class="navlink" href="#pillars">What we maximise</a>
-      <a class="navlink" href="#side">Who is on your side</a>
-      <a class="btn3d sm" href="#next">Join the waitlist</a>
+      <a href="#investment">5 Pillars</a>
+      <a href="#side">Who is on your side</a>
+      <a class="btn sm" href="#next">Join the waitlist</a>
     </nav>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero hero-checks">
+<!-- Right-side page dot navigator -->
+<nav class="page-dots" id="page-dots" aria-label="Page navigation"></nav>
+
+<main>
+  <!-- PAGE 1: HERO (Text-Only in Split Mode, Text + Visual in Combined Mode) -->
+  <section class="screen-page first-page hero-bg" id="page-hero" data-page-label="Home">
     <div class="wrap">
       <div class="hero-grid">
-        <div>
-          <span class="eyebrow"><i></i> Holistic Money Architecture</span>
-          <h1>All your money, maximised.<span class="accent">Every part lifting every other part.</span></h1>
-          <p class="hero-sub">EMIs, taxes, insurance, SIPs: today each runs on its own. We join them up, so each lifts the rest on the <strong>same salary</strong>.</p>
-          <div class="hero-actions">
-            <a class="btn3d" href="#next">Join the waitlist</a>
-            <a class="btn3d light arrow" href="https://difference.sortmoney.co" target="_blank" rel="noopener">Try free Wealth Check</a>
+        <div class="hero-text-col">
+          <span class="eyebrow">Holistic Money Architecture</span>
+          <h1>All your money, maximised.<span>Every part lifting every other part.</span></h1>
+          <p class="hero-sub">EMIs, taxes, insurance, SIPs—today each runs on its own. We join them up into one plain-English plan, so each lifts the rest on the <strong>same salary</strong>.</p>
+          <div class="hero-cta">
+            <a class="btn" href="#next">Join the waitlist</a>
+            <a class="btn light arrow" href="https://difference.sortmoney.co" target="_blank" rel="noopener">Try free Wealth Check</a>
           </div>
-          <div class="trust-row">
-            <div class="trust-chip"><small>Fee Model</small><b>Flat Annual Fee</b></div>
-            <div class="trust-chip"><small>Commissions</small><b>₹0, direct plans only</b></div>
-            <div class="trust-chip"><small>Approach</small><b>All 5, together</b></div>
+          <div class="spec-strip">
+            <div class="spec-cell"><small>Fee model</small><b>Flat Annual Fee</b></div>
+            <div class="spec-cell"><small>Commissions</small><b>₹0, Direct plans only</b></div>
+            <div class="spec-cell"><small>Approach</small><b>All 5, together</b></div>
           </div>
+          <div><a class="scroll-cue" href="#page-visual">See how the 5 parts connect ↓</a></div>
         </div>
 
-        <div class="engine-card" id="engine" data-mode="before">
-          <div class="engine-top">
-            <span class="engine-label" id="classic-cap">Today: active in silos, not yet maximised</span>
-            <div class="seg3d" role="group">
-              <button type="button" data-mode-btn="before" class="on">Today (In silos)</button>
-              <button type="button" data-mode-btn="max">Maximised</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: REALIGNED SINGLE-VIEWPORT ILLUSTRATION PAGE (Shown in Split Mode) -->
+  <section class="screen-page" id="page-visual" data-page-label="How It Connects">
+    <div class="wrap">
+      <div class="page2-head">
+        <div class="sec-kicker">The big picture</div>
+        <h2 class="sec-title">Today it runs in silos. Connected, it compounds.</h2>
+      </div>
+        <div class="hero-card large" id="hero-visual-card">
+    <div class="hero-card-top">
+      <span class="hero-card-label" id="hero-status-label">Today: in silos</span>
+      <div class="seg" role="group" aria-label="Toggle financial state">
+        <button type="button" data-s="before" class="on">Today (In silos)</button>
+        <button type="button" data-s="after">Maximised</button>
+      </div>
+    </div>
+    <svg id="pic" class="mh before" viewBox="0 0 360 318" role="img" aria-label="Today in silos vs Maximised plan">
+      <g class="link" fill="none" stroke-linecap="square">
+        <g stroke="#b98af5" stroke-width="2.2"><path d="M36 202V182H316V202"/><path d="M106 202V182M176 202V168M246 202V182"/></g>
+        <g fill="#8629ec"><circle cx="36" cy="182" r="3"/><circle cx="106" cy="182" r="3"/><circle cx="176" cy="182" r="3.5"/><circle cx="246" cy="182" r="3"/><circle cx="316" cy="182" r="3"/></g>
+        <path d="M180 110V60" stroke="#00e29a" stroke-width="12"/>
+      </g>
+      <g fill="none">
+        <path class="flow" d="M36 182H176V168M316 182H176" stroke="#5b12b0" stroke-width="2.2"/>
+        <path class="flow" d="M180 110V60" stroke="#fff" stroke-width="4"/>
+      </g>
+      <path class="ground" d="M8 282H352" stroke="#1b2a35" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <g transform="translate(36 234)"><g class="blk" style="--b:translate(30px,-112px) rotate(-10deg);--d:0.05s"><g class="vb"><rect x="-18" y="-10" width="36" height="24" fill="#fff6e8" stroke="#b86800" stroke-width="2"/></g><g class="va"><rect x="-18" y="-10" width="36" height="24" fill="#e8fcf5" stroke="#00875d" stroke-width="2"/></g><text x="0" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#1b2a35">Spending</text></g></g>
+      <g transform="translate(106 234)"><g class="blk" style="--b:translate(-42px,22px);--d:0.10s"><g class="vb"><path d="M-22 18-15-10h30l7 28Z" fill="#fff0f6" stroke="#d80063" stroke-width="2"/></g><g class="va"><path d="M-12 18-8 4h16l4 14Z" fill="#e8fcf5" stroke="#00875d" stroke-width="2"/></g><text x="0" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#1b2a35">Loans</text></g></g>
+      <g transform="translate(176 234)"><g class="blk" style="--b:translate(14px,-130px) rotate(9deg);--d:0.15s"><g class="vb"><path d="M-12 -22H12V20l-4-3-4 3-4-3-4 3-4-3-4 3Z" fill="#f3ebfd" stroke="#8629ec" stroke-width="2"/></g><g class="va"><path d="M-12 -4H12V18l-4-3-4 3-4-3-4 3-4-3-4 3Z" fill="#e8fcf5" stroke="#00875d" stroke-width="2"/></g><text x="0" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#1b2a35">Tax</text></g></g>
+      <g transform="translate(246 234)"><g class="blk" style="--b:translate(42px,-100px) rotate(28deg);--d:0.20s"><g class="vb"><path d="M-8 4A8 8 0 0 1 8 4Z" fill="#e6f9fd" stroke="#00768d" stroke-width="2"/><path d="M0 4V18" stroke="#00768d" stroke-width="2"/></g><g class="va"><path d="M-21 4A21 21 0 0 1 21 4Z" fill="#e8fcf5" stroke="#00875d" stroke-width="2"/><path d="M0 4V16" stroke="#00875d" stroke-width="2"/></g><text x="0" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#1b2a35">Cover</text></g></g>
+      <g transform="translate(316 234)"><g class="blk" style="--b:translate(-192px,24px);--d:0.25s"><g class="vb"><g fill="#ede6f4" stroke="#5f5a6d" stroke-width="2"><rect x="-14" y="10" width="7" height="8"/><rect x="-3" y="6" width="7" height="12"/><rect x="8" y="12" width="7" height="6"/></g></g><g class="va"><g fill="#00e29a" stroke="#00875d" stroke-width="2"><rect x="-14" y="6" width="7" height="12"/><rect x="-3" y="-4" width="7" height="22"/><rect x="8" y="-16" width="7" height="34"/></g></g><text x="0" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#1b2a35">Investing</text></g></g>
+      <g class="blk" style="--b:translate(42px,106px);--d:0s"><g class="va"><rect x="124" y="118" width="112" height="49" fill="#00e29a"/></g><g class="vb"><rect x="124" y="153" width="112" height="14" fill="#ede6f4"/></g><path d="M122 116V168H238V116M116 116H244" fill="none" stroke="#1b2a35" stroke-width="2"/><text x="180" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2a35">Your money</text><text x="180" y="154" text-anchor="middle" font-size="9.5" fill="#1b2a35">income &amp; savings</text></g>
+      <g class="blk goal" style="--b:translate(146px,234px) scale(.38);--d:.3s"><rect x="90" y="10" width="180" height="50" fill="#00e29a" stroke="#1b2a35" stroke-width="2"/><text x="180" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2a35">Your goals</text><text x="180" y="48" text-anchor="middle" font-size="9.5" fill="#1b2a35">home, education, retirement</text></g>
+      <g fill="#00875d" font-size="9.5" font-weight="700">
+        <text class="ptag" style="--t:.95s" x="36" y="290" text-anchor="middle">▼ trimmed</text>
+        <text class="ptag" style="--t:1.05s" x="106" y="290" text-anchor="middle">▼ lighter</text>
+        <text class="ptag" style="--t:1.15s" x="176" y="290" text-anchor="middle">▼ lower</text>
+        <text class="ptag" style="--t:1.25s" x="246" y="290" text-anchor="middle">✓ right size</text>
+        <text class="ptag" style="--t:1.35s" x="316" y="290" text-anchor="middle">▲ maximised</text>
+      </g>
+    </svg>
+    <p class="piccap" id="piccap"><b>Today:</b> 3% idle cash, autopilot EMIs, March tax rush, SIPs never reviewed.</p>
+  </div>
+      <nav class="pillar-bar" aria-label="Jump to any pillar">
+        <a href="#investment"><i style="background:var(--amber)"></i>01 sort.investment</a>
+        <a href="#retirement"><i style="background:var(--cyan)"></i>02 sort.retirement</a>
+        <a href="#taxes"><i style="background:var(--purple)"></i>03 sort.taxes</a>
+        <a href="#cashflow"><i style="background:var(--pink)"></i>04 sort.cashflow</a>
+        <a href="#money"><i style="background:var(--green)"></i>05 sort.money</a>
+      </nav>
+    </div>
+  </section>
+
+  <div class="rainbow-bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+
+  <!-- PILLAR PAGE 1 OF 5: SORT.INVESTMENT -->
+  <section class="screen-page pband" id="investment" data-page-label="01 Investment" style="--acc:var(--amber-ink);--acc-tint:var(--amber-tint);--acc-shadow:#ffe3ba">
+    <div class="wrap">
+      <div class="pgrid">
+        <div>
+          <div class="phead"><span class="pnum">01</span><span class="ptag-name">sort.<b>investment</b></span></div>
+          <h2 class="pline">Better funds, not commissions.</h2>
+          <div class="callout"><b>+₹1 crore in 20 years</b><span>on ₹25,000 a month, if the 10-year score gap holds</span></div>
+          <ul class="pts">
+            <li>Picked by a transparent score on returns, risk &amp; cost</li>
+            <li>Direct plans only—zero distributor commissions</li>
+            <li>Reviewed again every year so laggards don’t linger</li>
+          </ul>
+          <details class="x"><summary>How we worked this out</summary><div class="xbody">At 10-year historical category returns on ₹25,000/mo over 20 years: average funds (15.7%) grew to ~₹4.18 cr while top-scored Direct funds (17.2%) reached ~₹5.19 cr. Past returns don’t guarantee future results.</div></details>
+          <p class="pbtn"><a class="btn light sm arrow" href="https://funds.sortmoney.co" target="_blank" rel="noopener">Open Fund Scorecard</a></p>
+        </div>
+        <div class="pvis">
+          <svg viewBox="0 0 340 218" role="img" aria-label="Average fund ₹4.18 cr vs Better funds ₹5.19 cr (+₹1 cr)">
+            <defs><pattern id="hA" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e8fcf5"/><rect width="3" height="6" fill="#00e29a"/></pattern></defs>
+            <path d="M20 174H320" stroke="#1b2a35" stroke-width="1.8"/>
+            <rect x="58" y="68" width="84" height="106" fill="#ede6f4" stroke="#5f5a6d" stroke-width="1.5"/>
+            <rect x="198" y="68" width="84" height="106" fill="#00e29a" stroke="#00875d" stroke-width="1.5"/>
+            <rect x="198" y="28" width="84" height="40" fill="url(#hA)" stroke="#00875d" stroke-width="1.8"/>
+            <text x="240" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2a35">+₹1 cr</text>
+            <text x="100" y="59" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2a35">₹4.18 cr</text>
+            <text x="240" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2a35">₹5.19 cr</text>
+            <text x="100" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#1b2a35">Average fund</text>
+            <text x="100" y="206" text-anchor="middle" font-size="10" fill="#5f5a6d">15.7%, average active fund</text>
+            <text x="240" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#1b2a35">Better funds</text>
+            <text x="240" y="206" text-anchor="middle" font-size="10" fill="#5f5a6d">17.2%, top 5 by our score</text>
+          </svg>
+        </div>
+      </div>
+      <div class="page-foot"><span>Pillar 01 of 05: Investing</span><a href="#retirement">Next: 02 sort.retirement ↓</a></div>
+    </div>
+  </section>
+
+  <!-- PILLAR PAGE 2 OF 5: SORT.RETIREMENT -->
+  <section class="screen-page pband alt flip" id="retirement" data-page-label="02 Retirement" style="--acc:var(--cyan-ink);--acc-tint:var(--cyan-tint);--acc-shadow:#c2f0f9">
+    <div class="wrap">
+      <div class="pgrid">
+        <div>
+          <div class="phead"><span class="pnum">02</span><span class="ptag-name">sort.<b>retirement</b></span></div>
+          <h2 class="pline" id="ret-head">Every goal, its own plan.</h2>
+          <div style="margin-bottom:14px">
+            <div class="seg" role="group" aria-label="Retirement stage">
+              <button type="button" data-ret="ahead" class="on">Planning ahead</button>
+              <button type="button" data-ret="retired">Already retired</button>
             </div>
           </div>
-          <div class="engine-stage">
-            <svg class="engine-svg" viewBox="0 0 520 350" role="img" aria-label="Five connected levers feeding your money and goals">
-              <g class="c-goals-muted"><rect x="135" y="12" width="250" height="50" rx="4" fill="#f1eef7" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/><path d="M164 47V24l16 6-16 6" fill="none" stroke="#64748b" stroke-width="2"/><text x="270" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#475569">Your goals</text><text x="270" y="51" text-anchor="middle" font-size="10.5" fill="#64748b">home, education, retirement</text></g>
-              <g class="c-goals-hi"><rect x="135" y="12" width="250" height="50" rx="4" fill="#00e29a" stroke="#1b2a35" stroke-width="2.2"/><path d="M164 47V24l16 6-16 6" fill="#fff" stroke="#1b2a35" stroke-width="2"/><text x="270" y="34" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1b2a35">Your goals</text><text x="270" y="51" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1b2a35">home, education, retirement</text></g>
-              <g class="c-links">
-                <rect x="253" y="62" width="14" height="36" fill="#00e29a"/><line class="flow-dash" x1="260" y1="96" x2="260" y2="64" stroke="#fff" stroke-width="3.5"/>
-                <path class="flow-dash" d="M62 192 C62 166, 224 174, 236 152" fill="none" stroke="#8629ec" stroke-width="2.6"/>
-                <path class="flow-dash" d="M161 192 C161 172, 240 170, 248 152" fill="none" stroke="#8629ec" stroke-width="2.6"/>
-                <path class="flow-dash" d="M260 192 V152" fill="none" stroke="#8629ec" stroke-width="2.6"/>
-                <path class="flow-dash" d="M359 192 C359 172, 280 170, 272 152" fill="none" stroke="#8629ec" stroke-width="2.6"/>
-                <path class="flow-dash" d="M458 192 C458 166, 296 174, 284 152" fill="none" stroke="#8629ec" stroke-width="2.6"/>
-              </g>
-              <g>
-                <rect class="c-money-low" x="180" y="130" width="160" height="22" fill="#e5dff2"/>
-                <rect class="c-money-full" x="180" y="100" width="160" height="52" fill="#00e29a"/>
-                <path d="M174 98H346M180 98V152H340V98" fill="none" stroke="#1b2a35" stroke-width="2.2"/>
-                <text x="260" y="123" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1b2a35">Your money</text>
-                <text x="260" y="140" text-anchor="middle" font-size="10.5" fill="#1b2a35">income and savings</text>
-              </g>
-              <g class="c-silo-walls" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4">
-                <line x1="111" y1="184" x2="111" y2="296"/><line x1="210" y1="184" x2="210" y2="296"/><line x1="309" y1="184" x2="309" y2="296"/><line x1="408" y1="184" x2="408" y2="296"/>
-                <text x="260" y="326" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b" stroke="none">Each element runs on its own—without boosting the others</text>
-              </g>
-              <g transform="translate(62,220)"><rect x="-22" y="-14" width="44" height="28" rx="3" fill="#fff6e8" stroke="#ff9e1b" stroke-width="2.4"/><line x1="-22" y1="-5" x2="22" y2="-5" stroke="#ff9e1b" stroke-width="2"/><rect x="6" y="0" width="16" height="8" rx="1" fill="#ff9e1b"/><text x="0" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#1b2a35">Spending</text><text class="c-before-tags" x="0" y="51" text-anchor="middle" font-size="9.5" fill="#64748b">3% idle cash</text><text class="c-tags" x="0" y="51" text-anchor="middle" font-size="10" font-weight="800" fill="#b36400">▼ trimmed</text></g>
-              <g transform="translate(161,220)"><path d="M-16 14L-10-10H10L16 14Z" fill="#fff0f6" stroke="#ff2782" stroke-width="2.4"/><path d="M-6-10a6 6 0 0 1 12 0" fill="none" stroke="#ff2782" stroke-width="2.2"/><text x="0" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#1b2a35">Loans</text><text class="c-before-tags" x="0" y="51" text-anchor="middle" font-size="9.5" fill="#64748b">autopilot EMI</text><text class="c-tags" x="0" y="51" text-anchor="middle" font-size="10" font-weight="800" fill="#b80052">▼ lighter</text></g>
-              <g transform="translate(260,220)"><path d="M-14-14H14V14l-4.6-3-4.7 3-4.7-3-4.7 3-4.7-3-4.6 3Z" fill="#f5efff" stroke="#8629ec" stroke-width="2.4"/><line x1="-7" y1="-5" x2="7" y2="-5" stroke="#8629ec" stroke-width="2"/><line x1="-7" y1="2" x2="4" y2="2" stroke="#8629ec" stroke-width="2"/><text x="0" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#1b2a35">Tax</text><text class="c-before-tags" x="0" y="51" text-anchor="middle" font-size="9.5" fill="#64748b">March filing</text><text class="c-tags" x="0" y="51" text-anchor="middle" font-size="10" font-weight="800" fill="#5913aa">▼ lower</text></g>
-              <g transform="translate(359,220)"><path d="M-22 2A22 22 0 0 1 22 2Z" fill="#e8f9fd" stroke="#00b2d4" stroke-width="2.4"/><path d="M0 2V15a4 4 0 0 1-7 2" fill="none" stroke="#00b2d4" stroke-width="2.4"/><text x="0" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#1b2a35">Cover</text><text class="c-before-tags" x="0" y="51" text-anchor="middle" font-size="9.5" fill="#64748b">rough guess</text><text class="c-tags" x="0" y="51" text-anchor="middle" font-size="10" font-weight="800" fill="#00758c">✓ right size</text></g>
-              <g transform="translate(458,220)"><g fill="#00e29a" stroke="#008258" stroke-width="2"><rect x="-18" y="0" width="9" height="14" rx="1"/><rect x="-4" y="-9" width="9" height="23" rx="1"/><rect x="10" y="-18" width="9" height="32" rx="1"/></g><text x="0" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#1b2a35">Investing</text><text class="c-before-tags" x="0" y="51" text-anchor="middle" font-size="9.5" fill="#64748b">Regular SIPs</text><text class="c-tags" x="0" y="51" text-anchor="middle" font-size="10" font-weight="800" fill="#008258">▲ maximised</text></g>
-              <g class="c-arcs" fill="none">
-                <circle cx="62" cy="282" r="3.5" fill="#8629ec"/><circle cx="161" cy="282" r="3.5" fill="#8629ec"/><circle cx="260" cy="282" r="3.5" fill="#8629ec"/><circle cx="359" cy="282" r="3.5" fill="#8629ec"/><circle cx="458" cy="282" r="3.5" fill="#8629ec"/>
-                <path class="flow-dash" d="M62 282 Q161 330 260 282" stroke="#8629ec" stroke-width="2.2"/><path class="flow-dash" d="M62 282 Q260 354 458 282" stroke="#008258" stroke-width="2.2"/>
-                <path class="flow-dash" d="M161 282 Q310 338 458 282" stroke="#ff2782" stroke-width="2.2"/><path class="flow-dash" d="M62 282 Q210 336 359 282" stroke="#00b2d4" stroke-width="2.2"/>
-                <path class="flow-dash" d="M260 282 Q359 328 458 282" stroke="#8629ec" stroke-width="2.2"/>
-              </g>
-            </svg>
+          <div class="callout">
+            <b id="ret-callout-b">₹4.7 crore at 60</b>
+            <span id="ret-callout-s">from ₹25,000 a month started at age 35</span>
           </div>
+          <ul class="pts" id="ret-pts-ahead">
+            <li>Home, education, retirement—each with its own target date</li>
+            <li>Automatically shifts to safer funds as each date comes close</li>
+            <li>Matched to your personal risk profile</li>
+          </ul>
+          <ul class="pts" id="ret-pts-retired" hidden>
+            <li>Your corpus protected first</li>
+            <li>Aims for 1–3% a year over FDs, income rising with prices</li>
+            <li>Matched to your personal risk profile</li>
+          </ul>
+          <p class="pbtn"><a class="btn light sm arrow" href="https://risk.sortmoney.co" target="_blank" rel="noopener">Find your risk profile</a></p>
+        </div>
+        <div class="pvis">
+          <svg id="ret-svg-ahead" viewBox="0 0 360 198" role="img" aria-label="Goal glide-path timeline from age 35 to 60">
+            <defs><linearGradient id="glide" x1="0" x2="1"><stop offset="0%" stop-color="#8629ec"/><stop offset="100%" stop-color="#00b2d4"/></linearGradient></defs>
+            <text x="12" y="20" font-size="10.5" font-weight="700" fill="#5f5a6d">GROWTH FUNDS → SAFER FUNDS AS EACH DATE APPROACHES</text>
+            <text x="12" y="54" font-size="11.5" font-weight="700" fill="#1b2a35">Home (Age 40)</text>
+            <rect x="12" y="62" width="110" height="18" fill="url(#glide)"/><circle cx="122" cy="71" r="5" fill="#00e29a" stroke="#1b2a35" stroke-width="1.5"/>
+            <text x="12" y="106" font-size="11.5" font-weight="700" fill="#1b2a35">Child’s Education (Age 50)</text>
+            <rect x="12" y="114" width="215" height="18" fill="url(#glide)"/><circle cx="227" cy="123" r="5" fill="#00e29a" stroke="#1b2a35" stroke-width="1.5"/>
+            <text x="12" y="158" font-size="11.5" font-weight="700" fill="#1b2a35">Retirement (Age 60)</text>
+            <rect x="12" y="166" width="270" height="18" fill="url(#glide)"/>
+            <rect x="284" y="160" width="68" height="28" fill="#e8fcf5" stroke="#00875d" stroke-width="1.5"/>
+            <text x="318" y="178" text-anchor="middle" font-size="11" font-weight="700" fill="#00875d">₹4.7 cr</text>
+          </svg>
+          <svg id="ret-svg-retired" hidden viewBox="0 0 360 198" role="img" aria-label="₹1 crore retirement corpus lasting 25 years">
+            <text x="12" y="20" font-size="10.5" font-weight="700" fill="#5f5a6d">₹1 CRORE CORPUS LASTING 25 YRS (INCOME RISING 6%/YR)</text>
+            <text x="12" y="54" font-size="11" font-weight="600" fill="#5f5a6d">Fixed deposits only (7% p.a.)</text>
+            <rect x="12" y="62" width="175" height="24" fill="#ede6f4" stroke="#5f5a6d" stroke-width="1.5"/><text x="20" y="78" font-size="11" font-weight="700" fill="#1b2a35">₹37,224 / mo</text>
+            <text x="12" y="112" font-size="11" font-weight="600" fill="#5f5a6d">Balanced plan (+1%, 8% p.a.)</text>
+            <rect x="12" y="120" width="225" height="24" fill="#e6f9fd" stroke="#00768d" stroke-width="1.5"/><text x="20" y="136" font-size="11" font-weight="700" fill="#1b2a35">₹41,339 / mo (+₹27 L)</text>
+            <text x="12" y="166" font-size="11" font-weight="600" fill="#00875d">Optimised plan (+3%, 10% p.a.)</text>
+            <rect x="12" y="172" width="310" height="24" fill="#e8fcf5" stroke="#00875d" stroke-width="1.8"/><text x="20" y="188" font-size="11" font-weight="700" fill="#00875d">₹50,181 / mo (+₹85 L more)</text>
+          </svg>
         </div>
       </div>
-
-      <div class="dock-wrap">
-        <nav class="float-dock" aria-label="Jump to sort.money sections">
-          <a class="dock-item" href="#investment"><span class="dock-dot" style="background:var(--amber)"></span>sort.<b>investment</b></a>
-          <a class="dock-item" href="#retirement"><span class="dock-dot" style="background:var(--cyan)"></span>sort.<b>retirement</b></a>
-          <a class="dock-item" href="#taxes"><span class="dock-dot" style="background:var(--purple)"></span>sort.<b>taxes</b></a>
-          <a class="dock-item" href="#cashflow"><span class="dock-dot" style="background:var(--pink)"></span>sort.<b>cashflow</b></a>
-          <a class="dock-item" href="#money"><span class="dock-dot" style="background:var(--green)"></span>sort.<b>money</b></a>
-        </nav>
-      </div>
+      <div class="page-foot"><span>Pillar 02 of 05: Retirement</span><a href="#taxes">Next: 03 sort.taxes ↓</a></div>
     </div>
   </section>
 
-  <div class="page-break" aria-hidden="true">
-    <div class="pebble-bar">
-      <div style="background:#8629ec"></div><div style="background:#ff2782"></div><div style="background:#00b2d4"></div><div style="background:#ff9e1b"></div><div style="background:#00e29a"></div>
-    </div>
-  </div>
-
-  <section class="intro-strip" id="pillars">
+  <!-- PILLAR PAGE 3 OF 5: SORT.TAXES -->
+  <section class="screen-page pband" id="taxes" data-page-label="03 Taxes" style="--acc:var(--purple);--acc-tint:var(--lilac-2);--acc-shadow:#dfd0fa">
     <div class="wrap">
-      <span class="sec-kicker">How We Maximise Your Money</span>
-      <h2>Five ways we maximise every rupee.</h2>
-    </div>
-  </section>
-
-  <!-- 01 -->
-  <section class="band" id="investment" style="--band-bg:#ffffff;--b-accent:var(--amber);--b-ink:var(--amber-deep);--b-soft:var(--amber-soft);--b-shadow:var(--amber-line);--b-num:#f5b041">
-    <div class="wrap band-grid">
-      <div class="band-copy">
-        <div class="band-meta"><span class="bnum">01</span><span class="btag">sort.<b>investment</b></span></div>
-        <h3>Better funds, not commissions.</h3>
-        <div class="bstat"><b>+₹1 crore</b><span>in 20 years on ₹25,000 a month</span></div>
-        <ul class="pts"><li>Picked by a transparent score</li><li>Reviewed every year</li></ul>
-        <details class="x"><summary>How we worked this out</summary><div class="xbody">Across 8 active equity categories (large, flexi, large &amp; mid, mid, small, multi cap, ELSS, value/contra), the top 5 funds by our score returned 17.2% a year over the last 10 years; the average active fund returned 15.7%. Carried over 20 years of ₹25,000 a month (₹60 lakh put in), 17.2% grows to about ₹5.19 crore and 15.7% to about ₹4.18 crore: about ₹1 crore more. Both as Direct plans, data to 20 Nov 2026, using each group's yearly return as the SIP's return. This assumes the last 10 years' returns carry on for 20, which may not happen. Today's top funds are also ranked partly on these same past returns, and past returns do not guarantee future ones.</div></details>
-        <div style="margin-top:20px"><a class="btn3d light sm arrow" href="https://funds.sortmoney.co" target="_blank" rel="noopener">Open Fund Scorecard</a></div>
-      </div>
-      <div class="band-art" style="--art-bg:#fcfbff">
-        <svg viewBox="0 0 380 236" role="img" aria-label="20 years of ₹25,000 a month: average fund ₹4.18 crore, better funds ₹5.19 crore (+₹1 cr)">
-          <line x1="22" y1="186" x2="358" y2="186" stroke="#1b2a35" stroke-width="2.4"/>
-          <rect x="58" y="72" width="90" height="114" rx="3" fill="#e6e1f2" stroke="#1b2a35" stroke-width="2.2"/>
-          <rect x="228" y="72" width="90" height="114" rx="3" fill="#e6e1f2" stroke="#1b2a35" stroke-width="2.2"/>
-          <rect x="228" y="44" width="90" height="28" rx="3" fill="#00e29a" stroke="#1b2a35" stroke-width="2.2"/>
-          <text x="273" y="63" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1b2a35">+₹1 cr</text>
-          <text x="103" y="60" text-anchor="middle" font-size="14" font-weight="800" fill="#1b2a35">₹4.18 cr</text>
-          <text x="273" y="34" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1b2a35">₹5.19 cr</text>
-          <text x="103" y="134" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">₹60 L put in</text>
-          <text x="273" y="134" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">₹60 L put in</text>
-          <text x="103" y="207" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2a35">Average fund (15.7%)</text>
-          <text x="103" y="223" text-anchor="middle" font-size="10.5" fill="#616b78">average active fund</text>
-          <text x="273" y="207" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2a35">Better funds (17.2%)</text>
-          <text x="273" y="223" text-anchor="middle" font-size="10.5" fill="#008258">top 5 by our score</text>
-          <text x="190" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#616b78">20 years, ₹25,000 a month, at 10-year returns</text>
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 -->
-  <section class="band flip" id="retirement" data-rv="plan" style="--band-bg:#f8f5fe;--b-accent:var(--cyan);--b-ink:var(--cyan-deep);--b-soft:var(--cyan-soft);--b-shadow:var(--cyan-line);--b-num:#4dd0e8">
-    <div class="wrap band-grid">
-      <div class="band-copy">
-        <div class="band-meta"><span class="bnum">02</span><span class="btag">sort.<b>retirement</b></span></div>
-        <div class="seg3d rtoggle" role="group" aria-label="Choose your stage"><button type="button" data-rv="plan" class="on">Planning ahead</button><button type="button" data-rv="ret">Already retired</button></div>
-        <div class="rv rv-plan">
-        <h3>Every goal, its own plan.</h3>
-        <div class="bstat"><b>₹4.7 crore</b><span>at 60, from ₹25,000 a month started at 35</span></div>
-        <ul class="pts"><li>Home, education, retirement: each with a date</li><li>Safer funds as each date comes close</li></ul>
-        <details class="x"><summary>How we worked this out</summary><div class="xbody">₹25,000 a month for 25 years at an assumed 12% a year grows to about ₹4.74 crore. With prices rising 6% a year, that is about ₹1.1 crore in today's money, which is why we plan every goal in today's rupees. 12% is an assumption for illustration, not a promise.</div></details>
-        </div>
-        <div class="rv rv-ret">
-        <h3>Income that lasts 25 years.</h3>
-        <div class="bstat"><b>+₹27 to 85 lakh</b><span>more income from a ₹1 crore corpus</span></div>
-        <ul class="pts"><li>Your corpus protected first</li><li>1–3% a year over FDs, rising with prices</li></ul>
-        </div>
-        <div style="margin-top:20px"><a class="btn3d light sm arrow" href="https://risk.sortmoney.co" target="_blank" rel="noopener">Find your risk profile</a></div>
-      </div>
-      <div class="band-art" style="--art-bg:#ffffff">
-        <svg class="rv rv-plan" viewBox="0 0 380 214" role="img" aria-label="Three goals, each with its own plan: home in 5 years, education in 15, retirement in 25 reaching ₹4.7 crore">
-          <defs>
-            <linearGradient id="gH" x1="0" x2="1"><stop offset="0" stop-color="#b98af5"/><stop offset=".25" stop-color="#9de6f5"/><stop offset="1" stop-color="#00b2d4"/></linearGradient>
-            <linearGradient id="gE" x1="0" x2="1"><stop offset="0" stop-color="#8629ec"/><stop offset=".6" stop-color="#b98af5"/><stop offset="1" stop-color="#00b2d4"/></linearGradient>
-            <linearGradient id="gR" x1="0" x2="1"><stop offset="0" stop-color="#8629ec"/><stop offset=".75" stop-color="#b98af5"/><stop offset="1" stop-color="#00b2d4"/></linearGradient>
-          </defs>
-          <g font-size="11.5" font-weight="800" fill="#1b2a35">
-            <text x="10" y="30">Home</text><text x="10" y="80">Child's education</text><text x="10" y="130">Retirement</text>
-          </g>
-          <rect x="10" y="37" width="60" height="18" rx="2" fill="url(#gH)" stroke="#1b2a35" stroke-width="1.6"/>
-          <rect x="10" y="87" width="150" height="18" rx="2" fill="url(#gE)" stroke="#1b2a35" stroke-width="1.6"/>
-          <rect x="10" y="137" width="250" height="18" rx="2" fill="url(#gR)" stroke="#1b2a35" stroke-width="1.6"/>
-          <path d="M74 46l6-6v12z" fill="#1b2a35"/><path d="M164 96l6-6v12z" fill="#1b2a35"/>
-          <rect x="266" y="128" width="104" height="36" rx="3" fill="#00e29a" stroke="#1b2a35" stroke-width="2.2"/>
-          <text x="318" y="145" text-anchor="middle" font-size="13" font-weight="800" fill="#1b2a35">₹4.7 cr</text>
-          <text x="318" y="158" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1b2a35">at 60</text>
-          <line x1="10" y1="176" x2="260" y2="176" stroke="#94a3b8" stroke-width="1.5"/>
-          <g stroke="#94a3b8" stroke-width="1.5"><line x1="10" y1="172" x2="10" y2="180"/><line x1="70" y1="172" x2="70" y2="180"/><line x1="160" y1="172" x2="160" y2="180"/><line x1="260" y1="172" x2="260" y2="180"/></g>
-          <g font-size="10" font-weight="700" fill="#616b78" text-anchor="middle"><text x="10" y="192">35</text><text x="70" y="192">40</text><text x="160" y="192">50</text><text x="260" y="192">60</text><text x="276" y="192" text-anchor="start">your age</text></g>
-          <g font-size="10" font-weight="700" fill="#374957"><rect x="10" y="200" width="10" height="10" fill="#8629ec"/><text x="25" y="209">Growth funds</text><rect x="110" y="200" width="10" height="10" fill="#00b2d4"/><text x="125" y="209">Safer funds as the date comes close</text></g>
-        </svg>
-        <svg class="rv rv-ret" viewBox="0 0 380 198" role="img" aria-label="₹1 crore corpus monthly income at 7%, 8%, 10%">
-          <rect x="10" y="42" width="76" height="114" rx="3" fill="#00e29a" stroke="#1b2a35" stroke-width="2.2"/>
-          <text x="48" y="94" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1b2a35">₹1 Cr</text>
-          <text x="48" y="112" text-anchor="middle" font-size="10" font-weight="700" fill="#1b2a35">protected</text>
-          <text x="48" y="176" text-anchor="middle" font-size="10" font-weight="600" fill="#616b78">Lasts 25 yrs</text>
-          <text x="108" y="22" font-size="11" font-weight="700" fill="#616b78">FDs only · 7% p.a.</text>
-          <rect x="108" y="29" width="144" height="30" rx="3" fill="#e6e1f2" stroke="#1b2a35" stroke-width="2"/><text x="118" y="49" font-size="12" font-weight="700" fill="#1b2a35">₹37,224 / mo</text>
-          <text x="108" y="82" font-size="11" font-weight="700" fill="#00758c">Balanced · 8% p.a.</text>
-          <rect x="108" y="89" width="196" height="30" rx="3" fill="#e8f9fd" stroke="#00758c" stroke-width="2"/><text x="118" y="109" font-size="12" font-weight="800" fill="#1b2a35">₹41,339 / mo (+₹27 L)</text>
-          <text x="108" y="142" font-size="11" font-weight="800" fill="#008258">Maximised · 10% p.a.</text>
-          <rect x="108" y="149" width="260" height="30" rx="3" fill="#00e29a" stroke="#1b2a35" stroke-width="2.2"/><text x="118" y="169" font-size="12" font-weight="800" fill="#1b2a35">₹50,181 / mo (+₹85 L)</text>
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 -->
-  <section class="band" id="taxes" style="--band-bg:#ffffff;--b-accent:var(--purple);--b-ink:var(--purple-deep);--b-soft:var(--purple-soft);--b-shadow:var(--purple-line);--b-num:var(--purple-2)">
-    <div class="wrap band-grid">
-      <div class="band-copy">
-        <div class="band-meta"><span class="bnum">03</span><span class="btag">sort.<b>taxes</b></span></div>
-        <h3>Tax, planned all year.</h3>
-        <div class="bstat"><b>Plan &amp; file</b><span>with our CAs, for a flat fee</span></div>
-        <ul class="pts"><li>Planned in April, not rushed in March</li><li>Tax-free gains booked every year</li></ul>
-      </div>
-      <div class="band-art" style="--art-bg:#fcfbff">
-        <svg viewBox="0 0 390 176" role="img" aria-label="Filing once vs Year-round tax planning">
-          <text x="14" y="20" font-size="12" font-weight="700" fill="#616b78">Today: Filing once a year</text>
-          <line x1="28" y1="48" x2="300" y2="48" stroke="#cbd5e1" stroke-width="2.8" stroke-dasharray="5 5"/><circle cx="300" cy="48" r="5.5" fill="#ff2782"/>
-          <path d="M326 24h32v42l-5.3-3-5.3 3-5.4-3-5.3 3-5.3-3-5.4 3Z" fill="#fff0f6" stroke="#b80052" stroke-width="2.2"/><text x="342" y="82" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b80052">Pay more</text>
-          <text x="14" y="106" font-size="12" font-weight="800" fill="#5913aa">Maximised: Year-round planning</text>
-          <line x1="36" y1="132" x2="282" y2="132" stroke="#8629ec" stroke-width="3.2"/>
-          <g font-size="10.5" font-weight="700" fill="#1b2a35">
-            <circle cx="36" cy="132" r="7.5" fill="#00e29a" stroke="#1b2a35" stroke-width="2"/><text x="36" y="158" text-anchor="middle">Apr · Plan</text>
-            <circle cx="118" cy="132" r="7.5" fill="#00e29a" stroke="#1b2a35" stroke-width="2"/><text x="118" y="158" text-anchor="middle">Aug · Check</text>
-            <circle cx="200" cy="132" r="7.5" fill="#00e29a" stroke="#1b2a35" stroke-width="2"/><text x="200" y="158" text-anchor="middle">Dec · Adjust</text>
-            <circle cx="282" cy="132" r="7.5" fill="#00e29a" stroke="#1b2a35" stroke-width="2"/><text x="282" y="158" text-anchor="middle">Mar · LTCG</text>
-          </g>
-          <path d="M326 114h32v30l-5.3-3-5.3 3-5.4-3-5.3 3-5.3-3-5.4 3Z" fill="#e8fdf5" stroke="#008258" stroke-width="2.2"/><text x="342" y="160" text-anchor="middle" font-size="10.5" font-weight="700" fill="#008258">Pay less</text>
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 -->
-  <section class="band flip" id="cashflow" style="--band-bg:#f8f5fe;--b-accent:var(--pink);--b-ink:var(--pink-deep);--b-soft:var(--pink-soft);--b-shadow:var(--pink-line);--b-num:#ff7ab3">
-    <div class="wrap band-grid">
-      <div class="band-copy">
-        <div class="band-meta"><span class="bnum">04</span><span class="btag">sort.<b>cashflow</b></span></div>
-        <h3>Make every salary work.</h3>
-        <div class="bstat"><b>Every rupee</b><span>gets a job on payday</span></div>
-        <ul class="pts"><li>Investing goes out first, on payday</li><li>Idle cash moved to liquid funds</li></ul>
-      </div>
-      <div class="band-art" style="--art-bg:#ffffff">
-        <svg viewBox="0 0 380 168" role="img" aria-label="Salary today vs Salary maximised">
-          <text x="8" y="18" font-size="12" font-weight="700" fill="#616b78">Today: Unstructured salary flow</text>
-          <rect x="8" y="28" width="230" height="36" rx="3" fill="#ff2782" stroke="#1b2a35" stroke-width="2.2"/>
-          <rect x="238" y="28" width="134" height="36" rx="3" fill="#e6e1f2" stroke="#1b2a35" stroke-width="2.2"/>
-          <text x="123" y="51" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Card bills &amp; EMIs</text>
-          <text x="305" y="51" text-anchor="middle" font-size="11" font-weight="600" fill="#374957">Whatever is left</text>
-          <text x="8" y="106" font-size="12" font-weight="800" fill="#1b2a35">Maximised: Ring-fenced &amp; earning</text>
-          <rect x="8" y="116" width="122" height="36" rx="3" fill="#e6e1f2" stroke="#1b2a35" stroke-width="2.2"/>
-          <rect x="130" y="116" width="74" height="36" rx="3" fill="#e8f9fd" stroke="#00758c" stroke-width="2.2"/>
-          <rect x="204" y="116" width="66" height="36" rx="3" fill="#fff6e8" stroke="#b36400" stroke-width="2.2"/>
-          <rect x="270" y="116" width="102" height="36" rx="3" fill="#00e29a" stroke="#1b2a35" stroke-width="2.2"/>
-          <text x="69" y="139" text-anchor="middle" font-size="11" font-weight="700" fill="#1b2a35">Bills</text>
-          <text x="167" y="139" text-anchor="middle" font-size="10.5" font-weight="700" fill="#00758c">Liquid EF</text>
-          <text x="237" y="139" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b36400">Loan cut</text>
-          <text x="321" y="139" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1b2a35">Investing</text>
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <!-- 05 -->
-  <section class="band" id="money" style="--band-bg:#ffffff;--b-accent:var(--purple);--b-ink:var(--purple-deep);--b-soft:var(--purple-soft);--b-shadow:var(--purple-line);--b-num:var(--purple-2)">
-    <div class="wrap band-grid">
-      <div class="band-copy">
-        <div class="band-meta"><span class="bnum">05</span><span class="btag">sort.<b>money</b></span></div>
-        <h3>All of it, working as one.</h3>
-        <div class="bstat"><b>One plan</b><span>for spending, cover and wealth</span></div>
-        <ul class="pts"><li>Cover sized to your family</li><li>Will, nominees and claims support</li></ul>
-      </div>
-      <div class="band-art" style="--art-bg:#fcfbff">
-        <svg viewBox="0 0 380 210" role="img" aria-label="Inputs into sort.money leading to family outcomes">
-                <path d="M112 34C130 34 130 100 148 100M112 68C130 68 130 100 148 100M112 100H148M112 134C130 134 130 100 148 100M112 168C130 168 130 100 148 100" fill="none" stroke="#8629ec" stroke-width="2"/>
-                <path d="M236 100C250 100 246 48 258 48M236 100H258M236 100C250 100 246 152 258 152" fill="none" stroke="#008258" stroke-width="2.4"/>
-                <g fill="#fff" stroke="#1b2a35" stroke-width="1.8" font-size="11" font-weight="700">
-                  <rect x="8" y="22" width="104" height="26" rx="3"/><text x="60" y="39" text-anchor="middle" stroke="none" fill="#1b2a35">Risk profile</text>
-                  <rect x="8" y="56" width="104" height="26" rx="3"/><text x="60" y="73" text-anchor="middle" stroke="none" fill="#1b2a35">Spending</text>
-                  <rect x="8" y="88" width="104" height="26" rx="3"/><text x="60" y="105" text-anchor="middle" stroke="none" fill="#1b2a35">Dependents</text>
-                  <rect x="8" y="122" width="104" height="26" rx="3"/><text x="60" y="139" text-anchor="middle" stroke="none" fill="#1b2a35">Assets</text>
-                  <rect x="8" y="156" width="104" height="26" rx="3"/><text x="60" y="173" text-anchor="middle" stroke="none" fill="#1b2a35">Loans</text>
-                </g>
-                <rect x="148" y="72" width="88" height="56" rx="4" fill="#f5efff" stroke="#8629ec" stroke-width="2.4"/>
-                <text x="192" y="97" text-anchor="middle" font-size="13" font-weight="800" fill="#1b2a35">sort.money</text>
-                <text x="192" y="114" text-anchor="middle" font-size="10" font-weight="600" fill="#5913aa">one system</text>
-                <g fill="#e8fdf5" stroke="#008258" stroke-width="2">
-                  <rect x="258" y="34" width="116" height="30" rx="3"/><text x="316" y="53" text-anchor="middle" stroke="none" font-size="11" font-weight="800" fill="#1b2a35">Spend guilt-free</text>
-                  <rect x="258" y="86" width="116" height="30" rx="3"/><text x="316" y="105" text-anchor="middle" stroke="none" font-size="11" font-weight="800" fill="#1b2a35">Wealth maximised</text>
-                  <rect x="258" y="138" width="116" height="30" rx="3"/><text x="316" y="157" text-anchor="middle" stroke="none" font-size="11" font-weight="800" fill="#1b2a35">Family protected</text>
-                </g>
-              </svg>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec-white" id="side">
-    <div class="wrap">
-      <span class="sec-kicker">Incentive Check</span>
-      <h2 style="font-size:clamp(28px,3.6vw,42px);font-weight:800;letter-spacing:-1px">Who is actually on your side?</h2>
-      <p style="margin-top:8px;color:var(--muted);font-size:15.5px">“Free” advice is paid for inside every product you buy.</p>
-      <div class="cmp-grid">
-        <div class="cmp-cell cmp-k cmp-head"></div>
-        <div class="cmp-cell cmp-bad cmp-head">Bank, agent or app <em class="pill bad">Appears FREE</em></div>
-        <div class="cmp-cell cmp-good cmp-head">sort.money <em class="pill good">Flat fee</em></div>
-        <div class="cmp-cell cmp-k">Who pays them?</div>
-        <div class="cmp-cell cmp-bad" data-col="Bank, agent or app"><span class="mark">✗</span><p><b>The product company</b><span>through commissions hidden in what you buy, every year</span></p></div>
-        <div class="cmp-cell cmp-good" data-col="sort.money"><span class="mark">✓</span><p><b>Only you</b><span>one clear, flat yearly fee</span></p></div>
-        <div class="cmp-cell cmp-k">What do they look at?</div>
-        <div class="cmp-cell cmp-bad" data-col="Bank, agent or app"><span class="mark">✗</span><p><b>One product</b><span>the fund, policy or loan they want to sell</span></p></div>
-        <div class="cmp-cell cmp-good" data-col="sort.money"><span class="mark">✓</span><p><b>All of your money</b><span>spending, loans, tax, cover and investing, together</span></p></div>
-        <div class="cmp-cell cmp-k">When do they call?</div>
-        <div class="cmp-cell cmp-bad" data-col="Bank, agent or app"><span class="mark">✗</span><p><b>When they have a target</b><span>a new fund launch or a policy to sell</span></p></div>
-        <div class="cmp-cell cmp-good" data-col="sort.money"><span class="mark">✓</span><p><b>When it helps you</b><span>every year, and when your life or income changes</span></p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec-dark" id="next">
-    <div class="wrap">
-      <div class="vault">
+      <div class="pgrid">
         <div>
-          <span class="sec-kicker">Early Access</span>
-          <h2 style="font-size:clamp(28px,3.5vw,40px);font-weight:800;letter-spacing:-1px;line-height:1.1">Get invited first.</h2>
-          <p style="margin-top:12px;color:#e2d6f7;font-size:15px">Try the free tools now. Join the list to hear when we open.</p>
-          <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:12px">
-            <a class="btn3d light sm arrow" href="https://difference.sortmoney.co" target="_blank" rel="noopener">Wealth Check</a>
-            <a class="btn3d light sm arrow" href="https://funds.sortmoney.co" target="_blank" rel="noopener">Fund Scorecard</a>
-          </div>
+          <div class="phead"><span class="pnum">03</span><span class="ptag-name">sort.<b>taxes</b></span></div>
+          <h2 class="pline">Tax, planned all year.</h2>
+          <div class="callout"><b>Plan &amp; file with our CAs</b><span>for one clear flat fee—linked to your whole plan</span></div>
+          <ul class="pts">
+            <li>Planned in April, never rushed in March</li>
+            <li>₹1.25 L tax-free capital gains booked every year</li>
+            <li>Coordinated with your salary, loans &amp; family</li>
+          </ul>
         </div>
-        <form class="early" id="early" novalidate>
-          <div><label for="em">Email Address</label><input id="em" name="email" type="email" placeholder="you@example.com" required></div>
-          <div style="margin-top:4px"><button class="btn3d mint" type="submit">Join the waitlist</button></div>
-          <p class="err" id="early-err" role="alert" hidden></p>
-          <p class="ok" id="early-ok" role="status" hidden>You’re on the waitlist! We’ll write as soon as early access opens.</p>
-        </form>
+        <div class="pvis">
+          <svg viewBox="0 0 340 160" role="img" aria-label="Filing once a year vs Year-round tax planning">
+            <text x="0" y="20" font-size="11" font-weight="700" fill="#5f5a6d">Today: Filing once a year</text>
+            <path d="M10 42H292" stroke="#cfc6da" stroke-width="2" stroke-dasharray="5 4"/>
+            <path d="M304 24h24v34l-4-3-4 3-4-3-4 3-4-3-4 3Z" fill="#fff0f6" stroke="#d80063" stroke-width="1.8"/>
+            <text x="316" y="74" text-anchor="middle" font-size="10" font-weight="700" fill="#d80063">Pay more</text>
+            <text x="0" y="98" font-size="11" font-weight="700" fill="#1b2a35">Maximised: Year-round planning</text>
+            <path d="M10 120H292" stroke="#8629ec" stroke-width="2.5"/>
+            <circle cx="10" cy="120" r="6" fill="#00e29a" stroke="#1b2a35" stroke-width="1.8"/><text x="4" y="144" font-size="10" font-weight="600" fill="#1b2a35">Apr Plan</text>
+            <circle cx="110" cy="120" r="6" fill="#00e29a" stroke="#1b2a35" stroke-width="1.8"/><text x="110" y="144" text-anchor="middle" font-size="10" font-weight="600" fill="#1b2a35">Aug Check</text>
+            <circle cx="205" cy="120" r="6" fill="#00e29a" stroke="#1b2a35" stroke-width="1.8"/><text x="205" y="144" text-anchor="middle" font-size="10" font-weight="600" fill="#1b2a35">Dec Adjust</text>
+            <circle cx="290" cy="120" r="6" fill="#00e29a" stroke="#1b2a35" stroke-width="1.8"/><text x="292" y="144" text-anchor="end" font-size="10" font-weight="600" fill="#1b2a35">Mar LTCG</text>
+            <path d="M304 106h24v26l-4-3-4 3-4-3-4 3-4-3-4 3Z" fill="#e8fcf5" stroke="#00875d" stroke-width="1.8"/>
+            <text x="316" y="150" text-anchor="middle" font-size="10" font-weight="700" fill="#00875d">Pay less</text>
+          </svg>
+        </div>
       </div>
+      <div class="page-foot"><span>Pillar 03 of 05: Taxes</span><a href="#cashflow">Next: 04 sort.cashflow ↓</a></div>
+    </div>
+  </section>
+
+  <!-- PILLAR PAGE 4 OF 5: SORT.CASHFLOW -->
+  <section class="screen-page pband alt flip" id="cashflow" data-page-label="04 Cashflow" style="--acc:var(--pink-ink);--acc-tint:var(--pink-tint);--acc-shadow:#ffd0e4">
+    <div class="wrap">
+      <div class="pgrid">
+        <div>
+          <div class="phead"><span class="pnum">04</span><span class="ptag-name">sort.<b>cashflow</b></span></div>
+          <h2 class="pline">Make every salary work.</h2>
+          <div class="callout"><b>Every rupee gets a job on payday</b><span>ring-fenced bills, emergency buffer, debt cut &amp; investing</span></div>
+          <ul class="pts">
+            <li>Investing goes out first, automatically on payday</li>
+            <li>Idle savings-account cash moved to liquid funds</li>
+            <li>Costly credit cards &amp; loans cleared in the right order</li>
+          </ul>
+        </div>
+        <div class="pvis">
+          <svg viewBox="0 0 340 150" role="img" aria-label="Unstructured salary flow vs Ring-fenced and earning">
+            <text x="0" y="16" font-size="11" font-weight="700" fill="#5f5a6d">Today: Unstructured salary flow</text>
+            <rect x="6" y="24" width="224" height="32" fill="#ff2782" stroke="#1b2a35" stroke-width="1.5"/>
+            <rect x="230" y="24" width="104" height="32" fill="#ede6f4" stroke="#5f5a6d" stroke-width="1.5"/>
+            <text x="118" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Card bills &amp; EMIs</text>
+            <text x="282" y="44" text-anchor="middle" font-size="10" fill="#1b2a35">Whatever’s left</text>
+            <text x="0" y="96" font-size="11" font-weight="700" fill="#1b2a35">Maximised: Ring-fenced &amp; earning</text>
+            <rect x="6" y="104" width="104" height="32" fill="#ede6f4" stroke="#5f5a6d" stroke-width="1.5"/>
+            <rect x="110" y="104" width="68" height="32" fill="#e6f9fd" stroke="#00768d" stroke-width="1.5"/>
+            <rect x="178" y="104" width="62" height="32" fill="#fff6e8" stroke="#b86800" stroke-width="1.5"/>
+            <rect x="240" y="104" width="94" height="32" fill="#00e29a" stroke="#00875d" stroke-width="1.8"/>
+            <text x="58" y="124" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b2a35">Bills</text>
+            <text x="144" y="124" text-anchor="middle" font-size="10.5" font-weight="700" fill="#00768d">Liquid EF</text>
+            <text x="209" y="124" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b86800">Loan cut</text>
+            <text x="287" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#1b2a35">Investing</text>
+          </svg>
+        </div>
+      </div>
+      <div class="page-foot"><span>Pillar 04 of 05: Cashflow</span><a href="#money">Next: 05 sort.money ↓</a></div>
+    </div>
+  </section>
+
+  <!-- PILLAR PAGE 5 OF 5: SORT.MONEY -->
+  <section class="screen-page pband" id="money" data-page-label="05 Whole Life" style="--acc:var(--green-ink);--acc-tint:var(--green-tint);--acc-shadow:#baf5df">
+    <div class="wrap">
+      <div class="pgrid">
+        <div>
+          <div class="phead"><span class="pnum">05</span><span class="ptag-name">sort.<b>money</b></span></div>
+          <h2 class="pline">All of it, working as one.</h2>
+          <div class="callout"><b>One plan for spending, cover and wealth</b><span>plus Will, nominees and claims support for your family</span></div>
+          <ul class="pts">
+            <li>Term &amp; health cover sized accurately to your family</li>
+            <li>Lawyer-drafted Will, nominee audit &amp; claims assistance</li>
+            <li>Reviewed every year and whenever life changes</li>
+          </ul>
+        </div>
+        <div class="pvis">
+          <svg viewBox="0 0 340 206" role="img" aria-label="5 inputs into sort.money system">
+            <path d="M98 33C114 33 114 95 130 95M98 65C114 65 114 95 130 95M98 97H130M98 129C114 129 114 95 130 95M98 161C114 161 114 95 130 95" fill="none" stroke="#b594ea" stroke-width="1.5"/>
+            <path d="M210 95C224 95 220 47 230 47M210 95H230M210 95C224 95 220 131 230 131" fill="none" stroke="#00875d" stroke-width="2"/>
+            <g fill="#fff" stroke="#5f5a6d" stroke-width="1.5" font-size="10" font-weight="600">
+              <rect x="4" y="22" width="94" height="22"/><text x="51" y="37" text-anchor="middle" stroke="none" fill="#1b2a35">Risk profile</text>
+              <rect x="4" y="54" width="94" height="22"/><text x="51" y="69" text-anchor="middle" stroke="none" fill="#1b2a35">Spending</text>
+              <rect x="4" y="86" width="94" height="22"/><text x="51" y="101" text-anchor="middle" stroke="none" fill="#1b2a35">Dependents</text>
+              <rect x="4" y="118" width="94" height="22"/><text x="51" y="133" text-anchor="middle" stroke="none" fill="#1b2a35">Assets</text>
+              <rect x="4" y="150" width="94" height="22"/><text x="51" y="165" text-anchor="middle" stroke="none" fill="#1b2a35">Loans</text>
+            </g>
+            <rect x="130" y="72" width="80" height="46" fill="#faf7fe" stroke="#8629ec" stroke-width="2"/>
+            <text x="170" y="92" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b2a35">sort.money</text>
+            <text x="170" y="107" text-anchor="middle" font-size="9.5" fill="#5f5a6d">one system</text>
+            <g fill="#e8fcf5" stroke="#00875d" stroke-width="1.6">
+              <rect x="230" y="34" width="108" height="26"/><text x="284" y="51" text-anchor="middle" stroke="none" font-size="10" font-weight="700" fill="#1b2a35">Spend guilt-free</text>
+              <rect x="230" y="76" width="108" height="26"/><text x="284" y="93" text-anchor="middle" stroke="none" font-size="10" font-weight="700" fill="#1b2a35">Wealth maximised</text>
+              <rect x="230" y="118" width="108" height="26"/><text x="284" y="135" text-anchor="middle" stroke="none" font-size="10" font-weight="700" fill="#1b2a35">Family protected</text>
+            </g>
+            <text x="170" y="186" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5b12b0">Updated every year &amp; when life changes</text>
+          </svg>
+        </div>
+      </div>
+      <div class="page-foot"><span>Pillar 05 of 05: Whole life</span><a href="#side">Next: Who is on your side ↓</a></div>
+    </div>
+  </section>
+
+  <!-- INCENTIVE CHECK PAGE -->
+  <section class="screen-page" id="side" data-page-label="Incentive Check" style="background:var(--lilac)">
+    <div class="wrap">
+      <div class="sec-kicker">Incentive check</div>
+      <h2 class="sec-title">Who is actually on your side?</h2>
+      <p class="sec-sub">“Free” advice is paid for inside every product you buy.</p>
+      <div class="cmp-card">
+        <div class="cmp-grid">
+          <div class="cmp-h">Comparison</div>
+          <div class="cmp-col-a"><b>Bank, agent or app</b><span class="cmp-badge pink">Appears Free</span></div>
+          <div class="cmp-col-b"><b>sort.money</b><span class="cmp-badge green">Flat Fee</span></div>
+          <div class="cmp-h">Who pays them?</div>
+          <div class="cmp-cell">✗ The product company, via hidden commissions</div>
+          <div class="cmp-cell good">✓ <b>Only you</b> — one clear, flat yearly fee</div>
+          <div class="cmp-h">What do they look at?</div>
+          <div class="cmp-cell">✗ One product they need to sell</div>
+          <div class="cmp-cell good">✓ <b>All of your money</b> — spending, loans, tax, cover &amp; investing</div>
+          <div class="cmp-h">When do they call?</div>
+          <div class="cmp-cell">✗ When they have a monthly target</div>
+          <div class="cmp-cell good">✓ <b>When it helps you</b> — every year, and when life changes</div>
+        </div>
+        <div class="fee-grid">
+          <div class="fee-card"><small>Who it’s for</small><b>Salaried individuals &amp; families</b><p>No minimum crores or finance background needed.</p></div>
+          <div class="fee-card"><small>Fee model</small><b>Flat fee — never a %</b><p>Your fee never balloons just because your wealth grows.</p></div>
+          <div class="fee-card"><small>Zero conflict</small><b>Direct plans only</b><p>₹0 earned from banks, mutual funds, or insurers.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EARLY ACCESS PAGE -->
+  <section class="screen-page early-band" id="next" data-page-label="Early Access">
+    <div class="wrap early-grid">
+      <div>
+        <div class="early-kicker">Early Access</div>
+        <h2>Get invited first.</h2>
+        <p>Try our free self-guided calculators right now, and join the waitlist to hear first when we open.</p>
+        <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px">
+          <a class="btn on-purple sm arrow" href="https://difference.sortmoney.co" target="_blank" rel="noopener">Wealth Check</a>
+          <a class="btn on-purple sm arrow" href="https://funds.sortmoney.co" target="_blank" rel="noopener">Fund Scorecard</a>
+        </div>
+      </div>
+      <form class="early-form" id="early" novalidate>
+        <label for="em">Email Address</label>
+        <input id="em" name="email" type="email" placeholder="you@example.com" required>
+        <label for="mind">What’s on your mind? (optional)</label>
+        <select id="mind" name="mind">
+          <option value="">Choose one</option>
+          <option>Paying less in commissions &amp; fees</option>
+          <option>Planning taxes all year</option>
+          <option>Retirement &amp; goal planning</option>
+          <option>Insurance, Will &amp; family readiness</option>
+        </select>
+        <button class="btn green" type="submit" style="width:100%">Join the waitlist</button>
+        <p class="err" id="early-err" role="alert" hidden></p>
+        <p class="ok" id="early-ok" role="status" hidden>You’re on the waitlist! We’ll write as soon as we open.</p>
+      </form>
     </div>
   </section>
 </main>
@@ -608,6 +714,7 @@ footer a:hover{color:var(--green)}
   </div>
 </footer>
 
-<script type="module" src="/home/home.js?v=10"></script>
+
+<script type="module" src="/home/home.js?v=12"></script>
 </body>
 </html>
