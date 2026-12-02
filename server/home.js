@@ -3,6 +3,7 @@
 
      GET  /              → public/home/index.html (public, indexable)
      GET  /home/…        → the page's own files (logo, script, config, OG image)
+     GET  /calculators/  → the free calculators (source SortMomey/calculators, published by its publish.sh)
      POST /early-list    ← { email, phone, mind } from the "Join the early list" form → D1 table early_list
      POST /home-event    ← an event name (text) → D1 table home_events, one counter per name per day.
                            No cookies, no IP addresses, nothing personal.
@@ -30,7 +31,8 @@ async function setup(db) {
 }
 
 export function isHome(path) {
-  return path === '/' || path === '/early-list' || path === '/home-event' || /^\/home\/[\w.-]+$/.test(path) || path === '/home/';
+  return path === '/' || path === '/early-list' || path === '/home-event' || /^\/home\/[\w.-]+$/.test(path) || path === '/home/'
+    || path === '/calculators' || path === '/calculators/' || /^\/calculators\/[\w.-]+$/.test(path);
 }
 
 export async function home(request, env, next) {
@@ -44,6 +46,8 @@ export async function home(request, env, next) {
     return out;
   }
   if (path.startsWith('/home/')) return next();
+  if (path === '/calculators') return Response.redirect(new URL('/calculators/', url), 301);
+  if (path.startsWith('/calculators/')) return next();   // public: SIP, EMI, retirement and income tax calculators
 
   if (request.method !== 'POST') return new Response('Not allowed', { status: 405 });
   if (request.headers.get('Origin') && request.headers.get('Origin') !== url.origin) return json({ error: 'Not allowed.' }, 403);

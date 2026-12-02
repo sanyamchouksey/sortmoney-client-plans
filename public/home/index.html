@@ -47,22 +47,22 @@ svg text{font-family:var(--font)}
 .hdr-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:66px}
 .logo{display:inline-flex;align-items:center;text-decoration:none;flex-shrink:0}
 .nav{display:flex;align-items:center;gap:6px}
-.nav>a:not(.btn),.ddbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;font-size:13.5px;font-weight:600;color:var(--ink);background:none;border:0;text-decoration:none;cursor:pointer;border-bottom:2px solid transparent}
+.nav>a:not(.btn),.ddbtn{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;font-size:13.5px;font-weight:600;color:var(--ink);background:none;border:0;text-decoration:none;cursor:pointer;border-bottom:2px solid transparent}
 .nav>a:not(.btn):hover,.ddbtn:hover,.dd.open .ddbtn{border-bottom-color:var(--purple);color:var(--purple)}
 .dd{position:relative}
 .ddpanel{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:290px;background:#fff;border:1.5px solid var(--purple);box-shadow:0 4px 0 var(--ctl-edge);padding:6px;z-index:50}
 .dd.open .ddpanel{display:grid}
-@media (hover:hover) and (min-width:900px){.dd:hover .ddpanel{display:grid}}
+@media (hover:hover) and (min-width:1024px){.dd:hover .ddpanel{display:grid}}
 .ddpanel a{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none}
 .ddpanel a:hover{background:var(--hover);color:var(--purple)}
 .ddpanel em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;background:var(--green-tint);color:var(--green-ink);border:1px solid var(--green-border)}
-.ddpanel.wide{min-width:560px;grid-template-columns:1fr 1fr;column-gap:4px}
+.ddpanel.wide{left:auto;right:0;min-width:560px;grid-template-columns:1fr 1fr;column-gap:4px}
 .ddhead{grid-column:1/-1;margin:8px 12px 2px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--purple-deep)}
 .ddhead:first-child{margin-top:2px}
 .ddpanel em.paid{background:var(--amber-tint);color:var(--amber-ink);border-color:#ffd596}
 .ddpanel a.soon{cursor:default}.ddpanel a.soon:hover{background:none;color:var(--ink)}
 .menubtn{display:none;background:#fff;border:1.5px solid var(--ctl-line);box-shadow:0 3px 0 var(--ctl-edge);padding:8px 14px;font-size:12px;font-weight:700;text-transform:uppercase;cursor:pointer}
-@media (max-width:899px){
+@media (max-width:1023px){
   .menubtn{display:inline-flex}
   .nav{display:none;position:absolute;top:66px;left:0;right:0;background:#fff;border-bottom:1.5px solid var(--purple);flex-direction:column;align-items:stretch;padding:14px 24px}
   .hdr.open .nav{display:flex}
@@ -209,9 +209,11 @@ body.mode-combined .scroll-cue{display:none}
 .piccap{text-align:center;font-size:13.5px;color:var(--muted);margin-top:8px;min-height:20px}
 .piccap b{color:var(--ink)}
 
-.pillar-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;margin:14px auto 0;max-width:740px;background:#fff;border:1px solid var(--ctl-edge);padding:6px 8px}
-.pillar-bar a{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none}
-.pillar-bar a:hover{background:var(--lilac);color:var(--purple)}
+.pillar-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px auto 0;max-width:860px}
+.pillar-bar a{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none;background:#fff;border:1.5px solid var(--ctl-line);box-shadow:0 4px 0 var(--ctl-edge);transition:transform .1s,box-shadow .1s,background .15s}
+.pillar-bar a b{font-weight:700;color:var(--purple)}
+.pillar-bar a:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ctl-edge)}
+.pillar-bar a:hover{background:var(--hover);border-color:var(--purple)}
 .pillar-bar i{width:8px;height:8px;display:inline-block;flex-shrink:0}
 
 .rainbow-bar{display:grid;grid-template-columns:repeat(5,1fr);height:5px;width:100%}
@@ -229,7 +231,8 @@ body.mode-combined .scroll-cue{display:none}
 .ground{opacity:0;transition:opacity .4s}.mh.before .ground{opacity:1}
 .ptag{opacity:0;transition:opacity .35s ease var(--t,1.1s)}.mh.before .ptag{opacity:0!important}.mh:not(.before) .ptag{opacity:1}
 .vb,.va{transition:opacity .35s ease .6s}.va{opacity:1}.vb{opacity:0}.mh.before .vb{opacity:1}.mh.before .va{opacity:0}
-.flow{stroke-dasharray:6 10;opacity:0}.mh:not(.before) .flow{opacity:1;transition:opacity .3s ease .9s;animation:flow 1s linear 1s 5}
+.flow{stroke-dasharray:6 10;opacity:0}.mh:not(.before) .flow{opacity:1;transition:opacity .3s ease .9s;animation:flow 1s linear .9s infinite}
+@media (prefers-reduced-motion:reduce){.mh:not(.before) .flow{animation:none}}
 @keyframes flow{to{stroke-dashoffset:-16}}
 
 /* 5 DEDICATED PILLAR PAGES */
@@ -322,14 +325,30 @@ footer a:hover{color:var(--green)}
     <nav class="nav" id="mainnav">
       <!-- MENU: add or change links here. An item with class="soon" and no href shows "Coming soon". -->
       <div class="dd">
-        <button class="ddbtn" type="button">Free calculators ▾</button>
-        <div class="ddpanel wide">
-          <p class="ddhead">Start here</p>
+        <button class="ddbtn" type="button">Calculators ▾</button>
+        <div class="ddpanel">
+          <p class="ddhead">Work out the numbers</p>
+          <a href="/calculators/#sip">SIP calculator <em>Free</em></a>
+          <a href="/calculators/#emi">EMI calculator <em>Free</em></a>
+          <a href="/calculators/#retirement">Retirement calculator <em>Free</em></a>
+          <a href="/calculators/#tax">Income tax: old or new regime <em>Free</em></a>
+        </div>
+      </div>
+      <div class="dd">
+        <button class="ddbtn" type="button">Check your money ▾</button>
+        <div class="ddpanel">
+          <p class="ddhead">Check what you have</p>
           <a href="https://risk.sortmoney.co" target="_blank" rel="noopener">Risk profile <em>Free</em></a>
           <a href="https://funds.sortmoney.co" target="_blank" rel="noopener">Fund scorecard <em>Free</em></a>
           <a href="https://funds.sortmoney.co" target="_blank" rel="noopener">Portfolio overlap <em>Free</em></a>
-          <a href="https://difference.sortmoney.co" target="_blank" rel="noopener">Wealth Check <em>Free</em></a>
-          <p class="ddhead">Wealth Check, one area at a time</p>
+        </div>
+      </div>
+      <div class="dd">
+        <button class="ddbtn" type="button">Your difference ▾</button>
+        <div class="ddpanel wide">
+          <p class="ddhead">The difference we make, all together</p>
+          <a href="https://difference.sortmoney.co" target="_blank" rel="noopener">See your difference <em>Free</em></a>
+          <p class="ddhead">Or one area at a time</p>
           <a href="https://difference.sortmoney.co/#funds" target="_blank" rel="noopener">Better investments <em>Free</em></a>
           <a href="https://difference.sortmoney.co/#taxes" target="_blank" rel="noopener">Smarter taxes <em>Free</em></a>
           <a href="https://difference.sortmoney.co/#harvest" target="_blank" rel="noopener">Booking gains on time <em>Free</em></a>
@@ -345,8 +364,6 @@ footer a:hover{color:var(--green)}
           <a class="soon" aria-disabled="true">Health insurance policy review <em class="paid">Coming soon</em></a>
         </div>
       </div>
-      <a href="#investment">5 Pillars</a>
-      <a href="#side">Who is on your side</a>
       <a class="btn sm" href="#next">Join the waitlist</a>
     </nav>
   </div>
@@ -366,7 +383,7 @@ footer a:hover{color:var(--green)}
           <p class="hero-sub">EMIs, taxes, insurance, SIPs—today each runs on its own. We join them up into one plain-English plan, so each lifts the rest on the <strong>same salary</strong>.</p>
           <div class="hero-cta">
             <a class="btn" href="#next">Join the waitlist</a>
-            <a class="btn light arrow" href="https://difference.sortmoney.co" target="_blank" rel="noopener">Try free Wealth Check</a>
+            <a class="btn light arrow" href="https://difference.sortmoney.co" target="_blank" rel="noopener">See the difference we make</a>
           </div>
           <div class="spec-strip">
             <div class="spec-cell"><small>Fee model</small><b>Flat Annual Fee</b></div>
@@ -397,12 +414,16 @@ footer a:hover{color:var(--green)}
     </div>
     <svg id="pic" class="mh before" viewBox="0 0 360 318" role="img" aria-label="Today in silos vs Maximised plan">
       <g class="link" fill="none" stroke-linecap="square">
-        <g stroke="#b98af5" stroke-width="2.2"><path d="M36 202V182H316V202"/><path d="M106 202V182M176 202V168M246 202V182"/></g>
+        <g stroke="#e9dcfb" stroke-width="10"><path d="M36 204V182H316V204"/><path d="M106 204V182M176 204V166M246 204V182"/></g>
         <g fill="#8629ec"><circle cx="36" cy="182" r="3"/><circle cx="106" cy="182" r="3"/><circle cx="176" cy="182" r="3.5"/><circle cx="246" cy="182" r="3"/><circle cx="316" cy="182" r="3"/></g>
         <path d="M180 110V60" stroke="#00e29a" stroke-width="12"/>
       </g>
       <g fill="none">
-        <path class="flow" d="M36 182H176V168M316 182H176" stroke="#5b12b0" stroke-width="2.2"/>
+        <!-- both ways along the pipe and in and out of every piece: each part feeds the others -->
+        <path class="flow" d="M36 179.5H316" stroke="#8629ec" stroke-width="2.2"/>
+        <path class="flow" d="M316 184.5H36" stroke="#00875d" stroke-width="2.2"/>
+        <g stroke="#5b12b0" stroke-width="1.8"><path class="flow" d="M34 204V184"/><path class="flow back" d="M38 184V204"/><path class="flow" d="M104 204V184"/><path class="flow back" d="M108 184V204"/><path class="flow" d="M174 204V184"/><path class="flow back" d="M178 184V204"/><path class="flow" d="M244 204V184"/><path class="flow back" d="M248 184V204"/><path class="flow" d="M314 204V184"/><path class="flow back" d="M318 184V204"/></g>
+        <path class="flow" d="M176 180V166" stroke="#5b12b0" stroke-width="2.2"/>
         <path class="flow" d="M180 110V60" stroke="#fff" stroke-width="4"/>
       </g>
       <path class="ground" d="M8 282H352" stroke="#1b2a35" stroke-width="1.5" stroke-dasharray="4 4"/>
@@ -424,11 +445,11 @@ footer a:hover{color:var(--green)}
     <p class="piccap" id="piccap"><b>Today:</b> 3% idle cash, autopilot EMIs, March tax rush, SIPs never reviewed.</p>
   </div>
       <nav class="pillar-bar" aria-label="Jump to any pillar">
-        <a href="#investment"><i style="background:var(--amber)"></i>01 sort.investment</a>
-        <a href="#retirement"><i style="background:var(--cyan)"></i>02 sort.retirement</a>
-        <a href="#taxes"><i style="background:var(--purple)"></i>03 sort.taxes</a>
-        <a href="#cashflow"><i style="background:var(--pink)"></i>04 sort.cashflow</a>
-        <a href="#money"><i style="background:var(--green)"></i>05 sort.money</a>
+        <a href="#investment"><i style="background:var(--amber)"></i>sort.<b>investment</b></a>
+        <a href="#retirement"><i style="background:var(--cyan)"></i>sort.<b>retirement</b></a>
+        <a href="#taxes"><i style="background:var(--purple)"></i>sort.<b>taxes</b></a>
+        <a href="#cashflow"><i style="background:var(--pink)"></i>sort.<b>cashflow</b></a>
+        <a href="#money"><i style="background:var(--green)"></i>sort.<b>money</b></a>
       </nav>
     </div>
   </section>
@@ -680,8 +701,8 @@ footer a:hover{color:var(--green)}
         <h2>Get invited first.</h2>
         <p>Try our free self-guided calculators right now, and join the waitlist to hear first when we open.</p>
         <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px">
-          <a class="btn on-purple sm arrow" href="https://difference.sortmoney.co" target="_blank" rel="noopener">Wealth Check</a>
-          <a class="btn on-purple sm arrow" href="https://funds.sortmoney.co" target="_blank" rel="noopener">Fund Scorecard</a>
+          <a class="btn on-purple sm arrow" href="https://difference.sortmoney.co" target="_blank" rel="noopener">See your difference</a>
+          <a class="btn on-purple sm arrow" href="/calculators/">Free calculators</a>
         </div>
       </div>
       <form class="early-form" id="early" novalidate>
@@ -706,15 +727,16 @@ footer a:hover{color:var(--green)}
 <footer>
   <div class="wrap">
     <div class="links">
-      <a href="https://difference.sortmoney.co" target="_blank" rel="noopener">Wealth Check</a>
+      <a href="https://difference.sortmoney.co" target="_blank" rel="noopener">The difference we make</a>
       <a href="https://risk.sortmoney.co" target="_blank" rel="noopener">Risk Profile</a>
       <a href="https://funds.sortmoney.co" target="_blank" rel="noopener">Fund Scorecard</a>
+      <a href="/calculators/">Calculators</a>
     </div>
     <p>sort.money offers financial education and self-guided tools. We are not registered with SEBI as an investment adviser and do not provide personalised investment advice.</p>
   </div>
 </footer>
 
 
-<script type="module" src="/home/home.js?v=12"></script>
+<script type="module" src="/home/home.js?v=13"></script>
 </body>
 </html>

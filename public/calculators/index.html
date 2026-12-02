@@ -1,0 +1,248 @@
+<!doctype html>
+<!-- sortmoney.co/calculators: SIP, EMI, retirement and income tax. Source: SortMomey/calculators (publish.sh copies it into
+     Client Plans public/calculators). Maths in engine.js, checked by tests/engine.test.mjs.
+     TODO(compliance): educational estimates only; sort.money is not SEBI-registered yet. Keep the note at the foot of the page. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free calculators — SIP, EMI, retirement and income tax | sort.money</title>
+<meta name="description" content="Free SIP, EMI, retirement and income tax (old vs new regime, FY 2026-27) calculators from sort.money. Try different combinations side by side.">
+<meta property="og:title" content="Free calculators | sort.money">
+<meta property="og:description" content="SIP, EMI, retirement and income tax calculators. Try different combinations side by side.">
+<meta property="og:image" content="https://sortmoney.co/home/og.png">
+<link rel="icon" href="/home/pebbles.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ink:#1b2a35; --muted:#5f5a6d; --paper:#fff; --lilac:#faf7fe; --lilac-2:#f3ebfd;
+  --line:#e6dff0; --ctl-line:#b594ea; --ctl-edge:#d5c1f5;
+  --purple:#8629ec; --purple-deep:#5b12b0; --purple-dark:#260059; --hover:#f4ecff; --selected:#efe4ff;
+  --green:#00e29a; --green-ink:#00875d; --green-tint:#e8fcf5; --green-border:#7be8c2;
+  --pink:#ff2782; --pink-ink:#d80063; --pink-tint:#fff0f6;
+  --amber:#ff9e1b; --amber-ink:#b86800; --amber-tint:#fff6e8;
+  --cyan:#00b2d4; --cyan-ink:#00768d; --cyan-tint:#e6f9fd;
+}
+*,*::before,*::after{box-sizing:border-box;border-radius:0!important}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 15.5px/1.6 var(--font);color:var(--ink);background:var(--lilac);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+[hidden]{display:none!important}
+
+.hdr{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+.hdr a.back{font-size:13.5px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;padding:6px 2px}
+.hdr a.back:hover{color:var(--purple);border-bottom-color:var(--purple)}
+
+.top{padding:34px 0 18px}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--purple);margin-bottom:6px}
+.top h1{font-size:clamp(28px,3.6vw,42px);font-weight:700;letter-spacing:-.8px;line-height:1.1}
+.top p{margin-top:8px;color:var(--muted);font-size:16px}
+
+/* tabs: each a real button */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.tabs button{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;font-size:14px;font-weight:700;background:#fff;border:1.5px solid var(--ctl-line);box-shadow:0 4px 0 var(--ctl-edge);cursor:pointer;transition:transform .1s,box-shadow .1s}
+.tabs button i{width:9px;height:9px;display:inline-block}
+.tabs button:hover{background:var(--hover);border-color:var(--purple)}
+.tabs button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ctl-edge)}
+.tabs button.on{background:var(--purple);border-color:var(--purple);color:#fff;box-shadow:0 4px 0 var(--purple-deep)}
+
+.panel{padding:8px 0 40px}
+.grid{display:grid;gap:22px;align-items:start;grid-template-columns:minmax(0,1fr)}
+.grid>*{min-width:0}
+@media (min-width:920px){.grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+.card{background:#fff;border:1px solid var(--line);padding:20px 22px}
+.card h2{font-size:18px;font-weight:700;margin-bottom:14px}
+.seg{display:inline-flex;border:1.5px solid var(--ctl-line);box-shadow:0 3px 0 var(--ctl-edge);background:#fff;margin-bottom:16px}
+.seg button{border:0;padding:8px 14px;font-size:12.5px;font-weight:700;background:#fff;cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--ctl-line)}
+.seg button.on{background:var(--purple);color:#fff}
+
+.f{display:grid;grid-template-columns:1fr 150px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--lilac-2)}
+.f:last-of-type{border-bottom:0}
+.f label{font-size:14px;font-weight:600}
+.f label small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.f .in{display:flex;align-items:center;border:1.5px solid var(--ctl-line);background:#fff}
+.f .in span{padding:0 8px;font-size:13px;color:var(--muted);font-weight:600}
+.f input,.f select{width:100%;border:0;padding:9px 10px;font-size:15px;font-weight:600;background:transparent;text-align:right;min-width:0}
+.f select{text-align:left}
+.f input:focus,.f select:focus{outline:none}
+.f .in:focus-within{border-color:var(--purple);box-shadow:0 0 0 2px var(--selected)}
+.f .amt{grid-column:1/-1;text-align:right;font-size:12px;color:var(--purple-deep);font-weight:600;margin-top:-6px;min-height:0}
+.sub{margin-top:12px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--purple-deep)}
+
+.res{background:#fff;border:1px solid var(--line);box-shadow:7px 7px 0 var(--acc-shadow,#dfd0fa);padding:20px 22px}
+.big{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.big div{background:var(--lilac);border-left:4px solid var(--purple);padding:12px 14px}
+.big div.hl{background:var(--green-tint);border-left-color:var(--green-ink)}
+.big small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.big b{display:block;font-size:22px;font-weight:700;margin-top:2px;line-height:1.2}
+.say{margin-top:14px;font-size:15.5px}
+.say b{color:var(--purple-deep)}
+.bar{display:flex;height:30px;margin-top:16px;border:1.5px solid var(--ink)}
+.bar span{display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;min-width:0;transition:flex-grow .3s}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+
+.combo{margin-top:22px}
+.combo h3{font-size:16px;font-weight:700}
+.combo p{font-size:13.5px;color:var(--muted);margin:2px 0 10px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+th,td{padding:10px 12px;border:1px solid var(--line);text-align:right;white-space:nowrap}
+th{background:var(--lilac);font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+th:first-child,td:first-child{text-align:left}
+td.me{background:var(--green-tint);font-weight:700;outline:2px solid var(--green-ink);outline-offset:-2px}
+.scroll{overflow-x:auto}
+
+.vs{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.vs div{border:1.5px solid var(--line);padding:14px}
+.vs div.win{border-color:var(--green-ink);background:var(--green-tint)}
+.vs h3{font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.vs h3 em{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;background:var(--green);color:var(--ink)}
+.vs b{display:block;font-size:24px;margin:6px 0 2px}
+.vs dl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:8px 0 0;font-size:13px;color:var(--muted)}
+.vs dd{margin:0;text-align:right;color:var(--ink);font-weight:600}
+
+details.x{margin-top:18px}
+details.x>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;padding:10px 15px;font-size:13.5px;font-weight:600;background:#fff;border:1.5px solid var(--ctl-line);box-shadow:0 3px 0 var(--ctl-edge)}
+details.x>summary::-webkit-details-marker{display:none}
+details.x>summary::after{content:'+';font-weight:700;color:var(--purple)}
+details.x[open]>summary::after{content:'−'}
+details.x[open]>summary{background:var(--selected);box-shadow:none}
+.xbody{border:1.5px solid var(--ctl-line);border-top:0;padding:12px 16px;font-size:13.5px;color:var(--muted);background:#fff}
+.xbody p+p{margin-top:8px}
+
+.cta{margin-top:10px;background:var(--purple);color:#fff;padding:22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.cta p{font-size:16px;font-weight:600;max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;background:#fff;color:var(--purple-deep);font-size:13px;font-weight:700;text-decoration:none;border:1.5px solid #fff;box-shadow:0 4px 0 var(--purple-dark)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--purple-dark)}
+footer{background:var(--purple-dark);color:#cbb6e8;padding:26px 0 34px;font-size:12.5px;margin-top:40px}
+footer a{color:#fff;font-weight:700;text-decoration:none}
+@media (max-width:560px){.f{grid-template-columns:1fr 130px}.vs{grid-template-columns:1fr}.wrap{padding:0 16px}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a href="/" aria-label="sort.money home"><img src="/home/logo.svg" alt="sort.money" width="142" height="30"></a>
+    <a class="back" href="/">← Back to sortmoney.co</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="top">
+    <div class="kicker">Free calculators</div>
+    <h1>Work out the numbers yourself.</h1>
+    <p>Change any figure and see the result at once, with other combinations side by side.</p>
+    <nav class="tabs" role="tablist" aria-label="Calculators">
+      <button type="button" role="tab" data-tab="sip"><i style="background:var(--amber)"></i>SIP</button>
+      <button type="button" role="tab" data-tab="emi"><i style="background:var(--pink)"></i>EMI</button>
+      <button type="button" role="tab" data-tab="retirement"><i style="background:var(--cyan)"></i>Retirement</button>
+      <button type="button" role="tab" data-tab="tax"><i style="background:var(--purple)"></i>Income tax</button>
+    </nav>
+  </section>
+
+  <!-- SIP -->
+  <section class="panel" id="panel-sip" role="tabpanel" style="--acc-shadow:#ffe3ba">
+    <div class="grid">
+      <div class="card">
+        <h2>SIP calculator</h2>
+        <div class="seg" role="group" aria-label="What do you want to know"><button type="button" data-sipmode="grow" class="on">What my SIP grows to</button><button type="button" data-sipmode="need">SIP I need for a goal</button></div>
+        <div class="f" data-only="grow"><label for="sip-amt">Monthly SIP</label><div class="in"><span>₹</span><input id="sip-amt" type="number" min="0" step="500" value="25000" inputmode="numeric"></div><div class="amt" data-for="sip-amt"></div></div>
+        <div class="f" data-only="need"><label for="sip-target">Goal amount<small>what you want at the end</small></label><div class="in"><span>₹</span><input id="sip-target" type="number" min="0" step="100000" value="10000000" inputmode="numeric"></div><div class="amt" data-for="sip-target"></div></div>
+        <div class="f"><label for="sip-years">Years</label><div class="in"><input id="sip-years" type="number" min="1" max="50" step="1" value="20"><span>yrs</span></div></div>
+        <div class="f"><label for="sip-ret">Expected return<small>a year</small></label><div class="in"><input id="sip-ret" type="number" min="0" max="30" step="0.5" value="12"><span>%</span></div></div>
+        <div class="f"><label for="sip-step">Raise the SIP every year by<small>step-up; 0 to keep it level</small></label><div class="in"><input id="sip-step" type="number" min="0" max="50" step="1" value="0"><span>%</span></div></div>
+        <div class="f"><label for="sip-lump">Lump sum invested today<small>optional</small></label><div class="in"><span>₹</span><input id="sip-lump" type="number" min="0" step="10000" value="0" inputmode="numeric"></div><div class="amt" data-for="sip-lump"></div></div>
+      </div>
+      <div>
+        <div class="res" id="sip-res"></div>
+        <div class="combo"><h3>Other combinations</h3><p id="sip-combo-p"></p><div class="scroll"><table id="sip-combo"></table></div></div>
+        <details class="x"><summary>How this is worked out</summary><div class="xbody"><p>Each SIP is invested at the start of the month and grows at the yearly return ÷ 12 every month, the way most Indian SIP calculators work. With a step-up, the monthly amount rises once a year. A lump sum grows the same way.</p><p>Returns are not guaranteed. Equity funds have returned more than this in some periods and much less in others.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMI -->
+  <section class="panel" id="panel-emi" role="tabpanel" style="--acc-shadow:#ffd0e4" hidden>
+    <div class="grid">
+      <div class="card">
+        <h2>EMI calculator</h2>
+        <div class="f"><label for="emi-loan">Loan amount</label><div class="in"><span>₹</span><input id="emi-loan" type="number" min="0" step="50000" value="5000000" inputmode="numeric"></div><div class="amt" data-for="emi-loan"></div></div>
+        <div class="f"><label for="emi-rate">Interest rate<small>a year</small></label><div class="in"><input id="emi-rate" type="number" min="0" max="40" step="0.05" value="8.5"><span>%</span></div></div>
+        <div class="f"><label for="emi-years">Tenure</label><div class="in"><input id="emi-years" type="number" min="1" max="30" step="1" value="20"><span>yrs</span></div></div>
+      </div>
+      <div>
+        <div class="res" id="emi-res"></div>
+        <div class="combo"><h3>Other combinations</h3><p>Monthly EMI for other tenures and rates. Your choice is highlighted.</p><div class="scroll"><table id="emi-combo"></table></div></div>
+        <div class="combo"><h3>Year by year</h3><p>How each year's payments split between interest and the loan.</p><div class="scroll"><table id="emi-years-t"></table></div></div>
+        <details class="x"><summary>How this is worked out</summary><div class="xbody"><p>EMI = loan × r × (1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1), where r is the yearly rate ÷ 12 and n the number of months. Processing fees, insurance and rate changes on floating loans are not included.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Retirement -->
+  <section class="panel" id="panel-retirement" role="tabpanel" style="--acc-shadow:#c2f0f9" hidden>
+    <div class="grid">
+      <div class="card">
+        <h2>Retirement calculator</h2>
+        <div class="f"><label for="r-age">Your age today</label><div class="in"><input id="r-age" type="number" min="18" max="80" value="30"><span>yrs</span></div></div>
+        <div class="f"><label for="r-retire">Retire at</label><div class="in"><input id="r-retire" type="number" min="30" max="85" value="60"><span>yrs</span></div></div>
+        <div class="f"><label for="r-life">Plan income until<small>age</small></label><div class="in"><input id="r-life" type="number" min="50" max="105" value="85"><span>yrs</span></div></div>
+        <div class="f"><label for="r-exp">Monthly expenses today<small>what you would spend in retirement, in today's money</small></label><div class="in"><span>₹</span><input id="r-exp" type="number" min="0" step="1000" value="50000" inputmode="numeric"></div><div class="amt" data-for="r-exp"></div></div>
+        <div class="f"><label for="r-saved">Saved for retirement already<small>PF, NPS, funds</small></label><div class="in"><span>₹</span><input id="r-saved" type="number" min="0" step="50000" value="500000" inputmode="numeric"></div><div class="amt" data-for="r-saved"></div></div>
+        <p class="sub">Assumptions</p>
+        <div class="f"><label for="r-infl">Prices rise by<small>inflation, a year</small></label><div class="in"><input id="r-infl" type="number" min="0" max="15" step="0.5" value="6"><span>%</span></div></div>
+        <div class="f"><label for="r-pre">Return until you retire</label><div class="in"><input id="r-pre" type="number" min="0" max="25" step="0.5" value="12"><span>%</span></div></div>
+        <div class="f"><label for="r-post">Return after you retire<small>a safer mix</small></label><div class="in"><input id="r-post" type="number" min="0" max="20" step="0.5" value="8"><span>%</span></div></div>
+        <div class="f"><label for="r-step">Raise the SIP every year by</label><div class="in"><input id="r-step" type="number" min="0" max="30" step="1" value="5"><span>%</span></div></div>
+      </div>
+      <div>
+        <div class="res" id="r-res"></div>
+        <div class="combo"><h3>Other combinations</h3><p>Monthly SIP needed (first year) if you retire at a different age or earn a different return. Your choice is highlighted.</p><div class="scroll"><table id="r-combo"></table></div></div>
+        <details class="x"><summary>How this is worked out</summary><div class="xbody"><p>Your monthly expenses are grown by inflation until you retire. The corpus is what lets you take that income every year (at the start of the year), rising with inflation, until the age you chose, while the rest earns the after-retirement return.</p><p>What you have saved grows at the before-retirement return; the SIP covers the rest. Returns and inflation are assumptions, not promises.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Income tax -->
+  <section class="panel" id="panel-tax" role="tabpanel" style="--acc-shadow:#dfd0fa" hidden>
+    <div class="grid">
+      <div class="card">
+        <h2>Income tax: old or new regime? <small style="font-size:13px;color:var(--muted);font-weight:600">FY 2026-27</small></h2>
+        <div class="f"><label for="t-salary">Salary for the year<small>gross, before any deduction</small></label><div class="in"><span>₹</span><input id="t-salary" type="number" min="0" step="10000" value="1800000" inputmode="numeric"></div><div class="amt" data-for="t-salary"></div></div>
+        <div class="f"><label for="t-other">Other income<small>interest, rent, freelance</small></label><div class="in"><span>₹</span><input id="t-other" type="number" min="0" step="5000" value="50000" inputmode="numeric"></div><div class="amt" data-for="t-other"></div></div>
+        <div class="f"><label for="t-age">Your age</label><div class="in"><select id="t-age"><option value="below60">Below 60</option><option value="from60">60 to 79</option><option value="from80">80 or more</option></select></div></div>
+        <p class="sub">Only the old regime allows these</p>
+        <div class="f"><label for="t-80c">80C<small>EPF, PPF, ELSS, life cover, tuition, home loan principal</small></label><div class="in"><span>₹</span><input id="t-80c" type="number" min="0" step="5000" value="150000" inputmode="numeric"></div></div>
+        <div class="f"><label for="t-hi">Health insurance, you and family<small>80D</small></label><div class="in"><span>₹</span><input id="t-hi" type="number" min="0" step="1000" value="25000" inputmode="numeric"></div></div>
+        <div class="f"><label for="t-hip">Health insurance, parents<small>80D; ₹50,000 if a parent is 60+</small></label><div class="in"><span>₹</span><input id="t-hip" type="number" min="0" step="1000" value="0" inputmode="numeric"></div></div>
+        <div class="f"><label for="t-nps">Your own extra NPS<small>80CCD(1B)</small></label><div class="in"><span>₹</span><input id="t-nps" type="number" min="0" step="5000" value="0" inputmode="numeric"></div></div>
+        <div class="f"><label for="t-home">Home loan interest<small>self-occupied home</small></label><div class="in"><span>₹</span><input id="t-home" type="number" min="0" step="10000" value="0" inputmode="numeric"></div></div>
+        <p class="sub">HRA (if you pay rent)</p>
+        <div class="f"><label for="t-basic">Basic salary for the year</label><div class="in"><span>₹</span><input id="t-basic" type="number" min="0" step="10000" value="720000" inputmode="numeric"></div></div>
+        <div class="f"><label for="t-hra">HRA received</label><div class="in"><span>₹</span><input id="t-hra" type="number" min="0" step="10000" value="360000" inputmode="numeric"></div></div>
+        <div class="f"><label for="t-rent">Rent paid for the year</label><div class="in"><span>₹</span><input id="t-rent" type="number" min="0" step="10000" value="300000" inputmode="numeric"></div></div>
+        <div class="f"><label for="t-metro">City<small>Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad</small></label><div class="in"><select id="t-metro"><option value="yes">Big city</option><option value="no">Any other city</option></select></div></div>
+      </div>
+      <div>
+        <div class="res" id="t-res"></div>
+        <div class="combo"><h3>Other combinations</h3><p>Tax in each regime at other salaries, with the deductions you entered. The lower one is highlighted.</p><div class="scroll"><table id="t-combo"></table></div></div>
+        <details class="x"><summary>How this is worked out</summary><div class="xbody"><p>Resident individual, FY 2026-27 (tax year 2026-27). New regime: nil up to ₹4 lakh, then 5%, 10%, 15%, 20%, 25% for each ₹4 lakh, and 30% above ₹24 lakh; no tax up to ₹12 lakh of taxable income (with relief just above it); ₹75,000 standard deduction on salary. Old regime: 5%, 20% and 30% slabs, no tax up to ₹5 lakh, ₹50,000 standard deduction, and the deductions above within their limits. Surcharge from ₹50 lakh (with marginal relief) and 4% cess in both.</p><p>Not covered: capital gains and other special-rate income, employer NPS and other salary planning. An estimate to compare regimes, not tax advice; check your final figures with a CA.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta"><p>Numbers are the easy part. A plan that joins your SIPs, loans, tax and cover is where the difference is.</p><a class="btn" href="/#next">Join the waitlist →</a></div>
+</main>
+
+<footer><div class="wrap"><p><a href="/">sort.money</a> offers financial education and self-guided tools. We are not registered with SEBI as an investment adviser and do not provide personalised investment advice. Calculator results are estimates based on the figures and assumptions you enter.</p></div></footer>
+<script type="module" src="/calculators/app.js?v=1"></script>
+</body>
+</html>
