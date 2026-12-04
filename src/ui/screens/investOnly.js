@@ -4,6 +4,7 @@
    allocation %, expected return % and why we picked it. All of it is typed in on the page and saved like any change. */
 
 import { head } from '@/ui/layout/pageHeader';
+import { advNoteBox } from '@/ui/parts/advNote';
 import { fold } from '@/ui/parts/folds';
 import { render } from '@/ui/render';
 import { folds, persist, state } from '@/ui/state/store';
@@ -16,9 +17,12 @@ const totalPct = () => inv().funds.reduce((a, f) => a + (f.pct || 0), 0);
 
 /* Month by month: each fund gets its share of the SIP at the start of the month and grows at its own yearly return.
    The SIP rises by state.step % each year only when the yearly-raise switch is on. */
-export function invProject(v = inv()) {
+/* which: 'lo' or 'hi' runs every fund at the low or high end of its range (its realistic return where none is typed). */
+export const hasBand = (v = inv()) => v.funds.some(f => Number.isFinite(f.lo) || Number.isFinite(f.hi));
+const rateOf = (f, which) => which && Number.isFinite(f[which]) ? f[which] : (f.ret || 0);
+export function invProject(v = inv(), which) {
   const raise = state.stepOn ? (state.step || 0) / 100 : 0, tp = v.funds.reduce((a, f) => a + (f.pct || 0), 0) || 100;
-  const F = v.funds.map(f => ({ ...f, share: (f.pct || 0) / tp, r: Math.pow(1 + (f.ret || 0) / 100, 1 / 12) - 1, val: 0, put: 0 }));
+  const F = v.funds.map(f => ({ ...f, share: (f.pct || 0) / tp, r: Math.pow(1 + rateOf(f, which) / 100, 1 / 12) - 1, val: 0, put: 0 }));
   F.forEach(f => { f.val = f.put = (v.lump || 0) * f.share; });
   const years = [{ y: 0, put: v.lump || 0, val: v.lump || 0, sip: v.monthly }];
   let sip = v.monthly;
@@ -28,7 +32,7 @@ export function invProject(v = inv()) {
     sip *= 1 + raise;
   }
   const end = years[years.length - 1];
-  return { years, funds: F, put: end.put, val: end.val, wret: F.reduce((a, f) => a + f.share * (f.ret || 0), 0) };
+  return { years, funds: F, put: end.put, val: end.val, wret: F.reduce((a, f) => a + f.share * rateOf(f, which), 0) };
 }
 
 const field = (k, val, label, suffix = '', w = '') => `<label class="iv-field ${w}"><span>${label}</span><span class="iv-in"><input data-inv="${k}" inputmode="decimal" value="${esc(fmtIn(val))}">${suffix ? `<i>${suffix}</i>` : ''}</span></label>`;
@@ -47,8 +51,8 @@ function fundCard(f, i, v) {
     <div class="fr-name"><input class="iv-name" data-inv="f|${i}|name" value="${esc(f.name)}" placeholder="Fund name" aria-label="Fund name"><input class="iv-kind" data-inv="f|${i}|kind" value="${esc(f.kind)}" placeholder="Kind of fund, for example Flexi cap" aria-label="Kind of fund"></div>
     <label class="fr-c fr-ret"><span class="iv-in"><input data-inv="f|${i}|pct" inputmode="decimal" value="${esc(fmtIn(f.pct))}" aria-label="Allocation %"><i>%</i></span><small>allocation</small></label>
     <div class="fr-c"><b>${money(v.monthly * (f.pct || 0) / 100, true)}</b><small>a month</small></div>
-    <div class="fr-c fr-empty"></div>
-    <label class="fr-c fr-ret"><span class="iv-in"><input data-inv="f|${i}|ret" inputmode="decimal" value="${esc(fmtIn(f.ret))}" aria-label="Expected return, % a year"><i>%</i></span><small>return a year</small></label>
+    <div class="fr-c fr-range"><span class="iv-in"><input data-inv="f|${i}|lo" inputmode="decimal" value="${Number.isFinite(f.lo) ? esc(fmtIn(f.lo)) : ''}" placeholder="${esc(fmtIn(f.ret))}" aria-label="Low end of the return range, % a year"><i>to</i><input data-inv="f|${i}|hi" inputmode="decimal" value="${Number.isFinite(f.hi) ? esc(fmtIn(f.hi)) : ''}" placeholder="${esc(fmtIn(f.ret))}" aria-label="High end of the return range, % a year"><i>%</i></span><small>range a year</small></div>
+    <label class="fr-c fr-ret"><span class="iv-in"><input data-inv="f|${i}|ret" inputmode="decimal" value="${esc(fmtIn(f.ret))}" aria-label="Realistic return, % a year"><i>%</i></span><small>realistic</small></label>
     <button class="iv-x" data-invact="del|${i}" title="Remove this fund" aria-label="Remove this fund">×</button>
    </div>
    <div class="fr-why">${whyBox(f, i)}</div>
@@ -57,37 +61,38 @@ function fundCard(f, i, v) {
 
 export function invFundsView() {
   const v = inv(), p = invProject(v);
-  return head('', 'Suggested funds', `Where the ${money(v.monthly, true)} a month goes. Set each fund’s share and the return you expect from it; Projections uses these figures.`, '') +
-    `<section class="panel iv-top">${field('monthly', v.monthly, 'Monthly SIP', '₹ a month', 'wide')}<div class="iv-calc"><span>Funds</span><b>${v.funds.length}</b></div><div class="iv-calc"><span>Allocation</span><b>${Math.round(totalPct() * 10) / 10}%</b>${pctNote()}</div><div class="iv-calc"><span>Expected return, overall</span><b>${p.wret.toFixed(1)}% a year</b><small>weighted by allocation</small></div></section>` +
+  return head('', 'Suggested funds', `Where the ${money(v.monthly, true)} a month goes. Set each fund’s share, the range its return could fall in and a realistic return; Projections uses these figures.`, '') +
+    `<section class="panel iv-top">${field('monthly', v.monthly, 'Monthly SIP', '₹ a month', 'wide')}<div class="iv-calc"><span>Funds</span><b>${v.funds.length}</b></div><div class="iv-calc"><span>Allocation</span><b>${Math.round(totalPct() * 10) / 10}%</b>${pctNote()}</div><div class="iv-calc"><span>Realistic return, overall</span><b>${p.wret.toFixed(1)}% a year</b><small>${hasBand(v) ? 'range ' + invProject(v, 'lo').wret.toFixed(1) + '% to ' + invProject(v, 'hi').wret.toFixed(1) + '%, ' : ''}weighted by allocation</small></div></section>` +
     `<details class="fd-more"><summary>What this money is for, and why these kinds of funds</summary><div class="fd-purpose"><div><span class="fd-label">What it is for</span><p>Long-term wealth: money you will not need for about ${v.years} years, invested every month by SIP.</p></div><div><span class="fd-label">Why this kind of fund</span><p>Over 10 years and more, shares have grown faster than anything else, and there is time to ride out the falls. Spreading across company sizes and fund styles means no single fund decides the outcome.</p></div></div></details>` +
+    advNoteBox('inv', 'note', v.note) +
     `<section class="panel"><div class="fr-list">${v.funds.map((f, i) => fundCard(f, i, v)).join('')}</div></section>` +
     (v.funds.length < MAXF ? `<p style="margin-top:12px"><button class="btn light sm" data-invact="add">Add a fund</button></p>` : '') +
     `<p class="note" style="margin-top:14px">Expected returns are assumptions, not promises. Past returns don’t promise future ones; we review these funds with you every year.</p>`;
 }
 
 /* ---------- Projections ---------- */
-function chart(years) {
-  const W = 720, H = 260, L = 64, B = 30, T = 14, R = 12, max = Math.max(...years.map(y => y.val)) || 1, n = years.length - 1 || 1;
+function chart(years, band) {
+  const W = 720, H = 260, L = 64, B = 30, T = 14, R = 12, max = Math.max(...years.map(y => y.val), ...(band ? band.hi.map(y => y.val) : [])) || 1, n = years.length - 1 || 1;
   const x = i => L + (W - L - R) * i / n, y = v => T + (H - T - B) * (1 - v / max);
   const line = k => years.map((d, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(d[k]).toFixed(1)}`).join('');
   const area = k => line(k) + `L${x(n)},${y(0)}L${x(0)},${y(0)}Z`;
   const ticks = [0, .25, .5, .75, 1].map(t => `<line x1="${L}" x2="${W - R}" y1="${y(max * t)}" y2="${y(max * t)}" class="iv-grid"/><text x="${L - 8}" y="${y(max * t) + 4}" text-anchor="end">${money(max * t)}</text>`).join('');
   const step = Math.max(1, Math.ceil(n / 9)), xl = years.filter((d, i) => i % step === 0 || i === n).map(d => `<text x="${x(d.y)}" y="${H - 8}" text-anchor="middle">${d.y ? 'Yr ' + d.y : 'Now'}</text>`).join('');
-  return `<svg class="iv-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Value of the investments each year against the money put in">${ticks}<path d="${area('val')}" class="iv-a1"/><path d="${line('val')}" class="iv-l1"/><path d="${area('put')}" class="iv-a2"/><path d="${line('put')}" class="iv-l2"/>${xl}</svg>
-   <div class="legend iv-legend"><span style="--c:var(--purple)">Likely value</span><span style="--c:#9b93a8">Money put in</span></div>`;
+  return `<svg class="iv-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Value of the investments each year against the money put in">${ticks}${band ? `<path d="${band.hi.map((d, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(d.val).toFixed(1)}`).join('')}${band.lo.slice().reverse().map((d, j) => `L${x(band.lo.length - 1 - j).toFixed(1)},${y(d.val).toFixed(1)}`).join('')}Z" class="iv-band"/>` : `<path d="${area('val')}" class="iv-a1"/>`}<path d="${line('val')}" class="iv-l1"/><path d="${area('put')}" class="iv-a2"/><path d="${line('put')}" class="iv-l2"/>${xl}</svg>
+   <div class="legend iv-legend"><span style="--c:var(--purple)">Realistic value</span>${band ? '<span style="--c:rgba(134,41,236,.2)">Range, low to high returns</span>' : ''}<span style="--c:#9b93a8">Money put in</span></div>`;
 }
 
 export function invProjView() {
-  const v = inv(), p = invProject(v), gain = p.val - p.put;
+  const v = inv(), p = invProject(v), gain = p.val - p.put, band = hasBand(v) ? { lo: invProject(v, 'lo'), hi: invProject(v, 'hi') } : null;
   if (folds['iv-years'] === undefined) folds['iv-years'] = false;
-  return head('', 'Projections', `What ${money(v.monthly, true)} a month could grow to, using the allocation and expected return of each fund in Suggested funds.`, '') +
-    `<section class="panel iv-top">${field('monthly', v.monthly, 'Monthly SIP', '₹ a month', 'wide')}${field('years', v.years, 'Timeline', 'years')}${field('lump', v.lump, 'Lump sum today', '₹', 'wide')}<div class="iv-calc"><span>Expected return, overall</span><b>${p.wret.toFixed(1)}% a year</b><small>from Suggested funds</small></div>${stepSwitch()}</section>` +
+  return head('', 'Projections', `What ${money(v.monthly, true)} a month could grow to, using the allocation and returns of each fund in Suggested funds.`, '') +
+    `<section class="panel iv-top">${field('monthly', v.monthly, 'Monthly SIP', '₹ a month', 'wide')}${field('years', v.years, 'Timeline', 'years')}${field('lump', v.lump, 'Lump sum today', '₹', 'wide')}<div class="iv-calc"><span>Realistic return, overall</span><b>${p.wret.toFixed(1)}% a year</b><small>${band ? 'range ' + band.lo.wret.toFixed(1) + '% to ' + band.hi.wret.toFixed(1) + '%' : 'from Suggested funds'}</small></div>${stepSwitch()}</section>` +
     (Math.round(totalPct() * 10) / 10 !== 100 ? `<p class="iv-warn">The allocation adds up to ${Math.round(totalPct() * 10) / 10}%, not 100%. Each fund is scaled to its share of the total until it is fixed in Suggested funds.</p>` : '') +
-    `<div class="iv-tiles"><div><span>In ${v.years} years, likely value</span><b>${money(p.val)}</b><small>in ${2026 + v.years}</small></div><div><span>Money put in</span><b>${money(p.put)}</b><small>${state.stepOn ? 'with the yearly raise' : money(v.monthly, true) + ' × ' + v.years * 12 + ' months' + (v.lump ? ' + lump sum' : '')}</small></div><div><span>Growth</span><b class="positive">${money(gain)}</b><small>${p.put ? (p.val / p.put).toFixed(1) + '× the money put in' : ''}</small></div></div>` +
-    `<section class="panel">${chart(p.years)}</section>` +
-    `<section class="panel"><h3 class="iv-h">Fund by fund, after ${v.years} years</h3><div class="iv-table"><div class="h"><span>Fund</span><span>Allocation</span><span>Return</span><span>Put in</span><span>Likely value</span></div>${p.funds.map(f => `<div><span>${esc(f.name || f.kind || 'Fund')}<small>${f.name ? esc(f.kind) : ''}</small></span><span>${fmtIn(f.pct)}%</span><span>${fmtIn(f.ret)}%</span><span>${money(f.put)}</span><span><b>${money(f.val)}</b></span></div>`).join('')}<div class="t"><span>Total</span><span>${Math.round(totalPct() * 10) / 10}%</span><span>${p.wret.toFixed(1)}%</span><span>${money(p.put)}</span><span><b>${money(p.val)}</b></span></div></div></section>` +
-    fold('iv-years', 'Year by year', 'what is put in and what it could be worth', '', `<div class="iv-table yrs"><div class="h"><span>Year</span><span>SIP a month</span><span>Put in so far</span><span>Likely value</span></div>${p.years.slice(1).map(d => `<div><span>${d.y} (${2026 + d.y})</span><span>${money(d.sip, true)}</span><span>${money(d.put)}</span><span><b>${money(d.val)}</b></span></div>`).join('')}</div>`) +
-    `<p class="note" style="margin-top:14px">Returns are assumed to be steady every year; real returns go up and down, so treat this as a guide. Before tax and costs not already in the fund’s returns.</p>`;
+    `<div class="iv-tiles${band ? ' four' : ''}"><div><span>In ${v.years} years, realistic value</span><b>${money(p.val)}</b><small>in ${2026 + v.years}</small></div>${band ? `<div><span>Range</span><b class="iv-rng">${money(band.lo.val)} to ${money(band.hi.val)}</b><small>low to high end of each fund’s returns</small></div>` : ''}<div><span>Money put in</span><b>${money(p.put)}</b><small>${state.stepOn ? 'with the yearly raise' : money(v.monthly, true) + ' × ' + v.years * 12 + ' months' + (v.lump ? ' + lump sum' : '')}</small></div><div><span>Growth</span><b class="positive">${money(gain)}</b><small>${p.put ? (p.val / p.put).toFixed(1) + '× the money put in' : ''}</small></div></div>` +
+    `<section class="panel">${chart(p.years, band && { lo: band.lo.years, hi: band.hi.years })}</section>` +
+    `<section class="panel"><h3 class="iv-h">Fund by fund, after ${v.years} years</h3><div class="iv-table"><div class="h"><span>Fund</span><span>Allocation</span><span>Realistic return</span><span>Put in</span><span>Realistic value</span></div>${p.funds.map((f, i) => `<div><span>${esc(f.name || f.kind || 'Fund')}<small>${f.name ? esc(f.kind) : ''}</small></span><span>${fmtIn(f.pct)}%</span><span>${fmtIn(f.ret)}%${Number.isFinite(f.lo) || Number.isFinite(f.hi) ? `<small>${fmtIn(rateOf(f, 'lo'))} to ${fmtIn(rateOf(f, 'hi'))}%</small>` : ''}</span><span>${money(f.put)}</span><span><b>${money(f.val)}</b>${band ? `<small>${money(band.lo.funds[i].val)} to ${money(band.hi.funds[i].val)}</small>` : ''}</span></div>`).join('')}<div class="t"><span>Total</span><span>${Math.round(totalPct() * 10) / 10}%</span><span>${p.wret.toFixed(1)}%${band ? `<small>${band.lo.wret.toFixed(1)} to ${band.hi.wret.toFixed(1)}%</small>` : ''}</span><span>${money(p.put)}</span><span><b>${money(p.val)}</b>${band ? `<small>${money(band.lo.val)} to ${money(band.hi.val)}</small>` : ''}</span></div></div></section>` +
+    fold('iv-years', 'Year by year', 'what is put in and what it could be worth', '', `<div class="iv-table yrs"><div class="h"><span>Year</span><span>SIP a month</span><span>Put in so far</span><span>Realistic value</span></div>${p.years.slice(1).map(d => `<div><span>${d.y} (${2026 + d.y})</span><span>${money(d.sip, true)}</span><span>${money(d.put)}</span><span><b>${money(d.val)}</b>${band ? `<small>${money(band.lo.years[d.y].val)} to ${money(band.hi.years[d.y].val)}</small>` : ''}</span></div>`).join('')}</div>`) +
+    `<p class="note" style="margin-top:14px">Each case assumes the same return every year; real returns go up and down, so the realistic figure is a guide and the range shows how far it could reasonably move. Before tax and costs not already in the fund’s returns.</p>`;
 }
 
 /* ---------- Saving what is typed ---------- */
@@ -97,6 +102,7 @@ document.addEventListener('change', e => {
   const el = e.target, k = el.dataset.inv; if (!k || !state.inv) return;
   const v = state.inv, raw = el.value, n = amt(raw), ok = Number.isFinite(n);
   const a = document.activeElement, next = a && a !== el && a.dataset?.inv ? `[data-inv="${CSS.escape(a.dataset.inv)}"]` : null;
+  if (k === 'note') { v.note = raw.slice(0, 3000); persist(); setTimeout(render, 0); return; }
   if (k === 'monthly' && ok) v.monthly = clip(Math.round(n), 0, 1e9);
   else if (k === 'years' && ok) v.years = clip(Math.round(n), 1, 50);
   else if (k === 'lump' && ok) v.lump = clip(Math.round(n), 0, 1e10);
@@ -104,7 +110,8 @@ document.addEventListener('change', e => {
     const [, i, f] = k.split('|'), fund = v.funds[+i]; if (!fund) return;
     if (f === 'name' || f === 'kind') fund[f] = raw.trim().slice(0, 80);
     else if (f === 'why') { fund.why = raw.slice(0, 1000); persist(); setTimeout(render, 0); return; }
-    else if (ok) fund[f] = clip(Math.round(n * 100) / 100, f === 'ret' ? -50 : 0, 100);
+    else if ((f === 'lo' || f === 'hi') && !raw.trim()) delete fund[f];
+    else if (ok) fund[f] = clip(Math.round(n * 100) / 100, f === 'pct' ? 0 : -50, 100);
   }
   persist(); render(); refocus(next);
 });

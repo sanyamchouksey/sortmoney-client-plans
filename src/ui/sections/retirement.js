@@ -1,4 +1,5 @@
 /* Projections → Retirement: sliders, the projection, spending covered, and the monthly investing needed. */
+import { hasRange } from '@/engine/helpers';
 
 import { retMonthly, retNeed } from '@/engine/goals';
 import { currentAge, stepOf } from '@/engine/helpers';
@@ -12,7 +13,9 @@ import { money } from '@/ui/utils/format';
 /* The switch for the yearly raise in monthly investing. Off unless chosen; the % itself is under More assumptions. */
 export const stepToggle=(s,short)=>`<label class="steptoggle"><input type="checkbox" data-steptoggle ${s.stepOn?'checked':''}><span class="st-track"></span><span>${short?(s.step||0)+'% a year':'Raise SIPs '+(s.step||0)+'% every year'}</span></label>`;
 const raiseText=s=>stepOf(s)?'Investing rises '+stepOf(s)+'% each year.':'Investing stays the same each year (the yearly raise is off).';
-export function retireBody(){let s=scenario||state,p=projection(s),all=projection(s,'All spending'),rm=retMonthly(s);
+/* The low and high ends of the retirement funds' return ranges, when typed in on Suggested funds. */
+export const withBand=(s,p)=>{if(hasRange(s.retFunds))p.band={lo:projection({...s,retCase:'lo'}).rows,hi:projection({...s,retCase:'hi'}).rows};return p};
+export function retireBody(){let s=scenario||state,p=withBand(s,projection(s)),all=projection(s,'All spending'),rm=retMonthly(s);
  const cards=[`<section class="panel"><h3>Investments against the goal</h3>${chart(p)}${note('The dashed goal is the amount that would fund the remaining selected retirement spending and finish with zero. The purple line keeps any surplus.'+(s.goals.length?' Other goals have their own buckets, so they are not taken out of this line.':''))}</section>`,
   `<section class="panel"><h3>Retirement spending your investments cover</h3>${coverChart(p,s)}</section>`,
   ...(s.scope!=='All spending'?[`<section class="panel"><div class="row"><h3 style="margin:0">If you fund every spending category</h3><span class="pill ${all.atRetirement>=all.target?'good':'bad'}">Goal of ${money(all.target)} at ${s.retire}</span></div>${note(money(all.spend)+' / month today, '+s.spend+'% of it after retirement, including additional lifestyle spending.')}${chart(all)}${note(all.firstGap?'First year that would need extra funding: '+all.firstGap.year+', at age '+all.firstGap.age+'.':'Spending is fully funded in the model through age '+s.end+'.')}</section>`]:[]),

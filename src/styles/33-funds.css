@@ -154,3 +154,27 @@ nav button.off.active{opacity:.75;background:#8b8597;border-color:#8b8597;box-sh
 .iv-row .fr-ret input{width:64px}
 .iv-row .iv-x{margin-top:2px}
 @media(max-width:760px){.iv-row .fr-top{grid-template-columns:repeat(3,minmax(0,1fr)) 28px}.iv-row .fr-name{grid-column:1/-1}}
+/* Return range and realistic return on each fund, and the advisor's note at the top of each group */
+.fr-top{grid-template-columns:minmax(0,1fr) 110px 70px 100px 150px 90px}
+.fr-range .iv-in{gap:4px}
+.fr-range input{width:52px;text-align:right;padding:5px 6px;font-weight:600}
+.fr-range input::placeholder{color:#b5adc2;font-weight:400}
+.fr-range i{font-style:normal;font-size:12px;color:var(--muted)}
+.fr-ret input{width:60px}
+.fr-retline span{color:var(--muted)}
+.adv{background:#fffbea;border-left:4px solid #f2c94c;padding:10px 14px;margin:0 0 12px;font-size:14px;line-height:1.6}
+.adv .adv-h{display:block;font-size:11px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:#8a5a00;margin-bottom:4px}
+.adv p{display:inline;margin:0;white-space:pre-line;color:#2e2a38}
+.adv textarea{display:block;width:100%;font:inherit;font-size:13.5px;line-height:1.55;padding:8px 10px;background:#fff}
+.adv .note{display:block;margin-top:4px}
+.legend i.band{height:10px;background:rgba(134,41,236,.16);border:1px dashed rgba(134,41,236,.45);box-sizing:border-box}
+@media(max-width:760px){.fr-top{grid-template-columns:repeat(3,minmax(0,1fr))}.fr-range{grid-column:span 2}}
+.iv-row .fr-top{grid-template-columns:minmax(0,1fr) 92px 100px 150px 84px 28px}
+.iv-band{fill:var(--purple);fill-opacity:.13;stroke:var(--purple);stroke-opacity:.35;stroke-dasharray:2 4}
+.iv-tiles.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.iv-rng{font-size:19px!important}
+.iv-table small{font-weight:400}
+@media(max-width:760px){.iv-tiles.four{grid-template-columns:1fr 1fr}.iv-row .fr-top{grid-template-columns:repeat(3,minmax(0,1fr)) 28px}}
+.adv.adv-empty{background:none;border-left:0;padding:0;margin:0 0 8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.adv.adv-empty .fr-edit{margin-left:0}
+.adv.adv-empty small{font-size:12px;color:var(--muted)}
