@@ -178,3 +178,12 @@ nav button.off.active{opacity:.75;background:#8b8597;border-color:#8b8597;box-sh
 .adv.adv-empty{background:none;border-left:0;padding:0;margin:0 0 8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .adv.adv-empty .fr-edit{margin-left:0}
 .adv.adv-empty small{font-size:12px;color:var(--muted)}
+/* Dr Gaurav's Projections: the realistic value stands out, and the chart names each line's end value and return */
+.iv-tiles .iv-hero{background:#e9f7f1;border-top-color:#1f8a63}
+.iv-tiles .iv-hero b{color:#1f8a63;font-size:30px}
+.iv-tiles .iv-hero span,.iv-tiles .iv-hero small{color:#2c5f4b}
+.iv-end{fill:#fff;stroke:var(--purple);stroke-width:2}.iv-end.mid{fill:var(--purple)}
+.iv-tick{stroke:#b5adc2;stroke-width:1}
+.iv-chart text.iv-endv{font-size:13px;font-weight:700;fill:var(--ink)}
+.iv-chart text.iv-endv.mid{fill:var(--purple)}
+.iv-chart text.iv-endr{font-size:11px;fill:var(--muted)}
