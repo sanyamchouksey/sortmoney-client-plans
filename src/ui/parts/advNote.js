@@ -9,9 +9,13 @@ import { esc } from '@/ui/utils/dom';
 const area = (kind, id, text) => `<textarea data-${kind}="${esc(id)}" rows="${Math.min(10, Math.max(3, Math.ceil((text || '').length / 90) + (text || '').split('\n').length - 1))}" placeholder="How these funds work together, and the risk. Use **double stars** for bold.">${esc(text || '')}</textarea>`;
 /* Shows a written comment as it was typed, with the important words in bold: anything between **double stars**,
    a label at the start of a sentence (Risk:, Why:, Note: …) and the exact name of any fund in the plan. */
+/* The fund colours, from the logo: each fund gets one by its number, on both screens. */
+export const FUNDC = ['#8629ec', '#00b2d4', '#ff2782', '#ff9e1b', '#00b886', '#5b6cff', '#d44fd0', '#3a9d23'];
+export const fundC = i => FUNDC[i % FUNDC.length];
+export const fnum = i => `<span class="fnum" style="--c:${fundC(i)}">${i + 1}</span>`;
 export function fmtNote(text, names = []) {
   let h = esc(text || '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-  h = h.replace(/(^|[.!?]\s+|\n\s*)([A-Z][A-Za-z&' ]{1,22}):(?=\s)/g, '$1<b class="nl">$2:</b>');
+  h = h.replace(/(^|[.!?]\s+|\n\s*)([A-Z][A-Za-z&' ]{1,22}):(?=\s)/g, (m, pre, w) => (pre ? pre.replace(/\s+$/, '') + '<br>' : '') + `<b class="nl">${w}:</b>`);
   const ns = [...new Set(names.filter(n => n && n.trim().length > 3))].sort((a, b) => b.length - a.length);
   if (ns.length) {
     const re = new RegExp('(' + ns.map(n => esc(n.trim()).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')).join('|') + ')', 'gi');

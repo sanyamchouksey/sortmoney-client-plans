@@ -1,0 +1,39 @@
+/* House rule (Sort.style rule 14): no box has a single thick coloured edge. Every box gets a light border on all
+   four sides in its colour, and a soft edge below (0 2px 0) in a paler shade of the same colour. This file comes
+   last, so it replaces the one-sided edges set in the earlier files. Lines that are not boxes (the arrows and
+   joins in Money flow, progress bars) keep their own style. */
+.fb,.pot-card,.protection,.health-panel,.notice,.account,.invest-box,.tools .tool,.planstats>div,.nextstep,.leftline,.reqline,
+.hl-tile,.hl-item,.dbox.acc-basic,.dbox.acc-yearly,.dbox.acc-invest,.dbox.acc-loan,.dbox.acc-own,.mf-node,.mf-kid,.mf-paysum>div,
+.fd-sum button,.fd-purpose,.fundlist .lrow:not(.h):not(:last-child),.iv-tiles>div,.samplenote,.fd-retline,.scenariobar{
+  --bc:var(--edge-c,#8629ec);
+  border:1.5px solid color-mix(in srgb,var(--bc) 45%,#fff)!important;
+  box-shadow:0 2px 0 color-mix(in srgb,var(--bc) 25%,#fff)!important}
+/* each box keeps its own colour */
+.pot-card{--edge-c:var(--pot-color)}
+.protection:nth-child(1){--edge-c:#00e29a}.protection:nth-child(2){--edge-c:#ff2782}.protection:nth-child(3){--edge-c:#00b2d2}
+.health-panel{--edge-c:#00b2d2}
+.notice{--edge-c:#ff9e1b}
+.account{--edge-c:#8629ec}
+.invest-box{--edge-c:#ff9e1b}
+.tools .tool:nth-child(5n+1){--edge-c:#8629ec}.tools .tool:nth-child(5n+2){--edge-c:#00e29a}.tools .tool:nth-child(5n+3){--edge-c:#ff9e1b}.tools .tool:nth-child(5n+4){--edge-c:#00b2d2}.tools .tool:nth-child(5n){--edge-c:#ff2782}
+.planstats>div{--edge-c:var(--c,#8629ec)}
+.nextstep{--edge-c:#00b886}
+.leftline{--edge-c:#ff9e1b}.reqline{--edge-c:#8629ec}
+.hl-tile{--edge-c:var(--cc,#1b2a35)}.hl-item{--edge-c:var(--lc,#8629ec)}
+.dbox.acc-basic{--edge-c:var(--k-basic)}.dbox.acc-yearly{--edge-c:var(--k-yearly)}.dbox.acc-invest{--edge-c:var(--k-invest)}.dbox.acc-loan{--edge-c:#ff2782}.dbox.acc-own{--edge-c:#8629ec}
+.mf-node,.mf-kid,.mf-paysum>div{--edge-c:var(--cc,var(--k-salary))}
+.mf-income{--edge-c:#1b2a35}
+.fd-sum button{--edge-c:#8629ec}
+.fd-purpose{--edge-c:#8629ec}
+.fundlist .lrow:not(.h):not(:last-child){--edge-c:#f2c94c;margin-bottom:6px}
+.iv-tiles>div{--edge-c:#8629ec}.iv-tiles>.iv-hero{--edge-c:#1f8a63}
+.samplenote{--edge-c:#e0a100}
+.fd-retline{--edge-c:#8629ec}
+.scenariobar{--edge-c:#ff9e1b}
+/* the content tabs: the open tab has a full border, not a thick top edge */
+.ctab{border-bottom:1px solid var(--ctl-line)}
+.ctab.selected{border:1.5px solid color-mix(in srgb,#8629ec 55%,#fff);border-top-width:1.5px;border-bottom-color:#fff;padding-top:14px;box-shadow:none}
+/* no thick lines in tables either */
+.iv-table .t{border-top:1px solid var(--ink)}
+.fcols{border-bottom:1px solid var(--line)}
+@media(max-width:600px){.ctab.selected{padding-top:10px}}

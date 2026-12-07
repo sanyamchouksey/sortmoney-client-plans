@@ -4,7 +4,8 @@
    falling back to the note kept with each fund. */
 
 import { fromFunds, fundsRet, hasRange, preOf, sum } from '@/engine/helpers';
-import { advNoteBox, fmtNote } from '@/ui/parts/advNote';
+import { advNoteBox, fmtNote, fnum, fundC } from '@/ui/parts/advNote';
+let NUM = 0;   // funds are numbered down the page, 1, 2, 3 …
 let ALLNAMES = [];   // every fund name on the page, set by fundsView, so comments can bold them
 import { goalRate, mixReturn } from '@/engine/goals';
 import { render } from '@/ui/render';
@@ -28,11 +29,12 @@ export const fundNote = name => NOTES[key(name)] || {};
 const whyOf = f => { const n = fundNote(f.name); return state.fundWhy?.[key(f.name)] ?? (n.why || f.note || ''); };
 const rin = (f, k, l) => `<input data-fret="${f.src}" data-ff="${k}" inputmode="decimal" value="${Number.isFinite(f[k]) ? esc(fmtIn(f[k])) : ''}" placeholder="${(k === 'ret' ? f.fallback : Number.isFinite(f.ret) ? f.ret : f.fallback).toFixed(1)}" aria-label="${l} return for ${esc(f.name)}, % a year">`;
 function row(f, tot, cols) {
+  const no = NUM++;
   const n = fundNote(f.name), kind = n.kind || f.kind || '', why = whyOf(f);
   const cell = (on, v, l, cls = '') => on ? `<div class="fr-c ${cls}"><b>${v}</b><small>${l}</small></div>` : `<div class="fr-c fr-empty"></div>`;
-  return `<article class="fr">
+  return `<article class="fr fr-c1" style="--c:${fundC(no)}">
    <div class="fr-top">
-    <div class="fr-name"><h4>${esc(f.name)}</h4><span>${esc(kind)}${f.for ? ' for ' + esc(f.for) : ''}</span></div>
+    <div class="fr-name">${fnum(no)}<div class="fr-nm"><h4>${esc(f.name)}</h4><span>${esc(kind)}${f.for ? ' for ' + esc(f.for) : ''}</span></div></div>
     ${cell(true, f.monthly > 0 ? money(f.monthly, true) : money(f.lump || 0, true), f.monthly > 0 ? 'a month' : 'kept here')}
     ${cell(cols.share && f.monthly > 0 && tot > 0, Math.round((f.monthly || 0) / (tot || 1) * 100) + '%', 'of the SIP')}
     ${cell(!!n.size, esc(n.size || ''), 'fund size', 'fr-size')}
@@ -69,7 +71,7 @@ export function fundsView() {
     'Money you will not need for 10 years or more, to grow well ahead of inflation for retirement.',
     'Over 10 years and more, shares have grown faster than anything else, and there is time to ride out the falls. Spreading across company sizes (large, mid and small) and across countries (India and the US) means no single fund or market decides the outcome.',
     rf.map(x => ({ ...x, lump: x.value, src: 'r|' + s.retFunds.indexOf(x), fallback: s.pre })), ['See it in Goals & investing', 'gret'], [preOf(s), fromFunds(s.retFunds) ? 'weighted by each fund’s SIP, used for the retirement projection' : 'the plan’s assumption, until each fund’s return is typed in', hasRange(s.retFunds) ? [preOf({ ...s, retCase: 'lo' }), preOf({ ...s, retCase: 'hi' })] : null], 'long']);
-  ALLNAMES = G.flatMap(g => g[5].map(f => f.name));
+  ALLNAMES = G.flatMap(g => g[5].map(f => f.name)); NUM = 0;
   G.forEach(g => { if (folds[g[0]] === undefined) folds[g[0]] = true; });
   const all = G.flatMap(g => g[5]), m = sum(all, f => f.monthly || 0);
   const sumRow = `<div class="fd-sum">${G.map(g => `<button data-action="fdjump|${g[0]}"><span>${g[1]}</span><b>${g[5].length} fund${g[5].length > 1 ? 's' : ''}</b><small>${sum(g[5], f => f.monthly || 0) ? money(sum(g[5], f => f.monthly || 0), true) + ' a month' : money(sum(g[5], f => f.lump || 0), true) + ' kept'}</small></button>`).join('')}</div>`;
