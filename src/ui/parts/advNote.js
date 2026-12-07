@@ -6,10 +6,22 @@ import { render } from '@/ui/render';
 import { persist, state } from '@/ui/state/store';
 import { esc } from '@/ui/utils/dom';
 
-const area = (kind, id, text) => `<textarea data-${kind}="${esc(id)}" rows="${Math.min(10, Math.max(3, Math.ceil((text || '').length / 90) + (text || '').split('\n').length - 1))}" placeholder="How these funds work together, and what the risk is: how much they could fall in a bad year, and why that is all right for this goal.">${esc(text || '')}</textarea>`;
-export function advNoteBox(kind, id, text, open = false) {
-  if (!open && !text) return `<div class="adv adv-empty" data-advkind="${kind}" data-advid="${esc(id)}"><button class="fr-edit" data-advedit>+ Add an advisor’s note</button><small>how these funds work together, and the risk</small></div>`;
-  return `<div class="adv" data-advkind="${kind}" data-advid="${esc(id)}"><span class="adv-h">Advisor’s note</span>${open || !text ? area(kind, id, text) + '<small class="note">Saves when you click away.</small>' : `<p>${esc(text)}</p><button class="fr-edit" data-advedit>Edit</button>`}</div>`;
+const area = (kind, id, text) => `<textarea data-${kind}="${esc(id)}" rows="${Math.min(10, Math.max(3, Math.ceil((text || '').length / 90) + (text || '').split('\n').length - 1))}" placeholder="How these funds work together, and the risk. Use **double stars** for bold.">${esc(text || '')}</textarea>`;
+/* Shows a written comment as it was typed, with the important words in bold: anything between **double stars**,
+   a label at the start of a sentence (Risk:, Why:, Note: …) and the exact name of any fund in the plan. */
+export function fmtNote(text, names = []) {
+  let h = esc(text || '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  h = h.replace(/(^|[.!?]\s+|\n\s*)([A-Z][A-Za-z&' ]{1,22}):(?=\s)/g, '$1<b class="nl">$2:</b>');
+  const ns = [...new Set(names.filter(n => n && n.trim().length > 3))].sort((a, b) => b.length - a.length);
+  if (ns.length) {
+    const re = new RegExp('(' + ns.map(n => esc(n.trim()).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')).join('|') + ')', 'gi');
+    h = h.split(/(<[^>]+>)/).map((part, i, all) => part.startsWith('<') || all.slice(0, i).filter(x => x === '<b>' || x.startsWith('<b ')).length > all.slice(0, i).filter(x => x === '</b>').length ? part : part.replace(re, '<b class="fn">$1</b>')).join('');
+  }
+  return h;
+}
+export function advNoteBox(kind, id, text, open = false, names = []) {
+  if (!open && !text) return `<div class="adv adv-empty" data-advkind="${kind}" data-advid="${esc(id)}"><button class="fr-edit" data-advedit>+ Add an advisor’s note</button></div>`;
+  return `<div class="adv" data-advkind="${kind}" data-advid="${esc(id)}"><span class="adv-h">Advisor’s note</span>${open || !text ? area(kind, id, text) + '<small class="note">Saves when you click away.</small>' : `<p>${fmtNote(text, names)}</p><button class="fr-edit" data-advedit>Edit</button>`}</div>`;
 }
 
 document.addEventListener('click', e => {

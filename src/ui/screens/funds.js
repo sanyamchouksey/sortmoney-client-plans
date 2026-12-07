@@ -4,7 +4,8 @@
    falling back to the note kept with each fund. */
 
 import { fromFunds, fundsRet, hasRange, preOf, sum } from '@/engine/helpers';
-import { advNoteBox } from '@/ui/parts/advNote';
+import { advNoteBox, fmtNote } from '@/ui/parts/advNote';
+let ALLNAMES = [];   // every fund name on the page, set by fundsView, so comments can bold them
 import { goalRate, mixReturn } from '@/engine/goals';
 import { render } from '@/ui/render';
 import { amt, fmtIn } from '@/ui/utils/format';
@@ -35,9 +36,9 @@ function row(f, tot, cols) {
     ${cell(true, f.monthly > 0 ? money(f.monthly, true) : money(f.lump || 0, true), f.monthly > 0 ? 'a month' : 'kept here')}
     ${cell(cols.share && f.monthly > 0 && tot > 0, Math.round((f.monthly || 0) / (tot || 1) * 100) + '%', 'of the SIP')}
     ${cell(!!n.size, esc(n.size || ''), 'fund size', 'fr-size')}
-    ${cols.ret ? `<div class="fr-c fr-range"><span class="iv-in">${rin(f, 'lo', 'low')}<i>to</i>${rin(f, 'hi', 'high')}<i>%</i></span><small>range a year</small></div>${'<label class="fr-c fr-ret"><span class="iv-in">' + rin(f, 'ret', 'realistic') + '<i>%</i></span><small>realistic</small></label>'}` : '<div class="fr-c fr-empty"></div><div class="fr-c fr-empty"></div>'}
+    ${cols.ret ? `<div class="fr-c fr-range"><span class="fc-lab">Return range</span><div class="rbox">${rin(f, 'lo', 'low')}<span class="rbox-to">–</span>${rin(f, 'hi', 'high')}<span class="rbox-pc">%</span></div></div><div class="fr-c fr-ret"><span class="fc-lab">Realistic return</span><span class="iv-in fc-real">${rin(f, 'ret', 'realistic')}<i>%</i></span></div>` : '<div class="fr-c fr-empty"></div><div class="fr-c fr-empty"></div>'}
    </div>
-   <div class="fr-why" data-whybox="${esc(key(f.name))}"><span>Why we picked it</span>${why ? `<p>${esc(why)}</p>` : '<p class="muted">No reason written yet.</p>'}<button class="fr-edit" data-whyedit="${esc(key(f.name))}">${why ? 'Edit' : 'Write one'}</button></div>
+   <div class="fr-why" data-whybox="${esc(key(f.name))}"><span>Why we picked it</span>${why ? `<p>${fmtNote(why, ALLNAMES)}</p>` : '<p class="muted">No reason written yet.</p>'}<button class="fr-edit" data-whyedit="${esc(key(f.name))}">${why ? 'Edit' : 'Write one'}</button></div>
   </article>`;
 }
 
@@ -45,9 +46,9 @@ function group(id, title, sub, purpose, kindWhy, funds, go, ret, nk) {
   if (!funds.length) return '';
   const m = sum(funds, f => f.monthly || 0), l = sum(funds, f => f.lump || 0), cols = { share: funds.length > 1 && m > 0, ret: !!ret };
   return fold(id, title, sub, [m ? money(m, true) + ' a month' : '', l ? money(l, true) + ' kept' : ''].filter(Boolean).join(', '),
-    advNoteBox('advnote', nk, state.advNote?.[nk]) + `<div class="fr-bar"><details class="fd-more"><summary>What it is for${kindWhy ? ', and why this kind of fund' : ''}</summary><div class="fd-purpose"><div><span class="fd-label">What it is for</span><p>${purpose}</p></div>${kindWhy ? `<div><span class="fd-label">Why this kind of fund</span><p>${kindWhy}</p></div>` : ''}<div class="fd-go">${btn(go[0], go[1], true, true)}</div></div></details>
+    advNoteBox('advnote', nk, state.advNote?.[nk], false, ALLNAMES) + `<div class="fr-bar"><details class="fd-more"><summary>What it is for${kindWhy ? ', and why this kind of fund' : ''}</summary><div class="fd-purpose"><div><span class="fd-label">What it is for</span><p>${purpose}</p></div>${kindWhy ? `<div><span class="fd-label">Why this kind of fund</span><p>${kindWhy}</p></div>` : ''}<div class="fd-go">${btn(go[0], go[1], true, true)}</div></div></details>
      ${ret ? `<p class="fr-retline"><span>Realistic return</span><b>${ret[0].toFixed(1)}% a year</b>${ret[2] ? `<span>range</span><b>${ret[2][0].toFixed(1)}% to ${ret[2][1].toFixed(1)}%</b>` : ''}<small>${ret[1]}</small></p>` : ''}</div>
-     <div class="fr-list">${funds.map(f => row(f, m, cols)).join('')}</div>`);
+     ${cols.ret ? `<div class="fcols fr-cols"><span>Fund</span><span>Amount</span><span>Share</span><span>Fund size</span><span>Return range</span><span>Realistic return</span></div>` : ''}<div class="fr-list">${funds.map(f => row(f, m, cols)).join('')}</div>`);
 }
 
 export function fundsView() {
@@ -68,6 +69,7 @@ export function fundsView() {
     'Money you will not need for 10 years or more, to grow well ahead of inflation for retirement.',
     'Over 10 years and more, shares have grown faster than anything else, and there is time to ride out the falls. Spreading across company sizes (large, mid and small) and across countries (India and the US) means no single fund or market decides the outcome.',
     rf.map(x => ({ ...x, lump: x.value, src: 'r|' + s.retFunds.indexOf(x), fallback: s.pre })), ['See it in Goals & investing', 'gret'], [preOf(s), fromFunds(s.retFunds) ? 'weighted by each fund’s SIP, used for the retirement projection' : 'the plan’s assumption, until each fund’s return is typed in', hasRange(s.retFunds) ? [preOf({ ...s, retCase: 'lo' }), preOf({ ...s, retCase: 'hi' })] : null], 'long']);
+  ALLNAMES = G.flatMap(g => g[5].map(f => f.name));
   G.forEach(g => { if (folds[g[0]] === undefined) folds[g[0]] = true; });
   const all = G.flatMap(g => g[5]), m = sum(all, f => f.monthly || 0);
   const sumRow = `<div class="fd-sum">${G.map(g => `<button data-action="fdjump|${g[0]}"><span>${g[1]}</span><b>${g[5].length} fund${g[5].length > 1 ? 's' : ''}</b><small>${sum(g[5], f => f.monthly || 0) ? money(sum(g[5], f => f.monthly || 0), true) + ' a month' : money(sum(g[5], f => f.lump || 0), true) + ' kept'}</small></button>`).join('')}</div>`;
