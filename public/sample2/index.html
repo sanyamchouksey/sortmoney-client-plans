@@ -516,6 +516,20 @@ a.tool-card:hover{border-color:var(--purple-line);transform:translateY(-2px);box
 .tool-tag.soon{background:var(--mist);color:var(--ink-3);border:1px solid var(--line)}
 .tool-card.off{background:var(--mist)}
 
+/* pillar pages: lilac outside, white boxes, each picture in its pillar's own tint */
+.pgroup{background:#efe8fc}
+.stitched{background:#efe8fc}
+.pbox{border-color:#d9c8fa;box-shadow:0 10px 30px rgba(91,18,176,.07)}
+#investment .pvis{background:#fff4e5}
+#retirement .pvis{background:#e6f9fd}
+#taxes .pvis{background:#f3edfd}
+#cashflow .pvis{background:#fdeef4}
+#money .pvis{background:#e8f7f0}
+#sorted .sorted-vis{background:transparent}
+/* neighbours stay plain so the lilac pages stand out */
+#page-visual,#more{background:var(--paper)}
+#start{background:var(--mist)}
+#promise{background:var(--paper)}
 /* page breaks: on a laptop or bigger, each page fills one screen and scrolling settles on it */
 @media (min-width:900px) and (min-height:620px){
   html{scroll-snap-type:y proximity}
