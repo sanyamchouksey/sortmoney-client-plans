@@ -3,7 +3,7 @@
 
      GET  /              → public/home/index.html (public, indexable)
      GET  /home/…        → the page's own files (logo, script, config, OG image)
-     GET  /sample1       → review version of the home page (noindex)
+     GET  /sample1, /sample2 → review versions of the home page (noindex)
      GET  /calculators/  → the free calculators (source SortMomey/calculators, published by its publish.sh)
      POST /early-list    ← { email, phone, mind } from the "Join the early list" form → D1 table early_list
      POST /home-event    ← an event name (text) → D1 table home_events, one counter per name per day.
@@ -34,7 +34,7 @@ async function setup(db) {
 export function isHome(path) {
   return path === '/' || path === '/early-list' || path === '/home-event' || /^\/home\/[\w.-]+$/.test(path) || path === '/home/'
     || path === '/calculators' || path === '/calculators/' || /^\/calculators\/[\w.-]+$/.test(path)
-    || path === '/sample1' || path === '/sample1/';
+    || /^\/sample[12]\/?$/.test(path);
 }
 
 export async function home(request, env, next) {
@@ -48,10 +48,11 @@ export async function home(request, env, next) {
     return out;
   }
   if (path.startsWith('/home/')) return next();
-  // /sample1: a review version of the home page (source SortMomey/home/sample1), public but not indexed
-  if (path === '/sample1' || path === '/sample1/') {
+  // /sample1, /sample2: review versions of the home page (source SortMomey/home/sampleN), public but not indexed
+  const sample = path.match(/^\/(sample[12])\/?$/);
+  if (sample) {
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Not allowed', { status: 405 });
-    const res = await env.ASSETS.fetch(new Request(new URL('/sample1/', url), request));
+    const res = await env.ASSETS.fetch(new Request(new URL('/' + sample[1] + '/', url), request));
     const out = new Response(res.body, res);
     out.headers.set('Cache-Control', 'public, max-age=300');
     out.headers.set('X-Robots-Tag', 'noindex');
