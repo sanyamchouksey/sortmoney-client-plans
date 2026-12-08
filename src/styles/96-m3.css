@@ -1,0 +1,273 @@
+/* Material Design 3 structure for theme-v2 plans (html.v2), in the sortmoney colours.
+   Surfaces: a tinted page (surface-container-low) with white cards on it; cards inside cards are outlined or
+   filled, never raised twice. Shapes follow the M3 scale but stop short of capsules: the corner is never more
+   than about a quarter of the box's height (small fields and chips 8px, list rows 10px, inner cards 12px,
+   cards 16px). Circles stay only on things that are round by nature (number dots, rings). */
+html.v2{
+  --md-primary:#8629ec;--md-on-primary:#fff;--md-primary-c:#efe5fd;--md-on-primary-c:#3d0d80;
+  --md-sec-c:#ebe6f6;--md-on-sec-c:#2a1e5c;
+  --md-surface:#fff;--md-s-low:#f6f4fb;--md-s:#f1eef8;--md-s-high:#ebe7f4;--md-s-highest:#e5e0f0;
+  --md-outline:#8b84a8;--md-outline-v:#e2ddee;
+  --md-e1:0 1px 2px rgba(42,30,92,.08),0 1px 3px 1px rgba(42,30,92,.05);
+  --md-e2:0 1px 2px rgba(42,30,92,.10),0 3px 8px 2px rgba(42,30,92,.07);
+  --md-sm:8px;--md-row:10px;--md-md:12px;--md-lg:16px;--md-xl:20px;
+  --r:16px;--r-sm:8px;--r-xs:8px;--r-pill:8px}
+
+/* ---- page and side menu ---- */
+html.v2 body,html.v2 main{background:var(--md-s-low)}
+html.v2 aside{background:var(--md-surface);border-right:1px solid var(--md-outline-v)}
+html.v2 .topbar{background:var(--md-s-low)}
+html.v2 nav button{border:0!important;box-shadow:none!important;background:transparent;border-radius:var(--md-md)!important;color:var(--ink);font-weight:500}
+html.v2 nav button:hover{background:color-mix(in srgb,var(--md-primary) 8%,transparent)}
+html.v2 nav button.active{background:var(--md-primary)!important;color:#fff;font-weight:600}
+html.v2 nav button.off{background:transparent!important;color:var(--ink-4)}
+html.v2 nav button.off:hover{background:var(--md-s)!important}
+html.v2 nav .stepno{border-radius:6px!important}
+
+/* ---- cards: white, a soft raise, 16px corners ---- */
+html.v2 .panel,html.v2 .fold,html.v2 .dsec,html.v2 .v2hero,html.v2 .m3-card,html.v2 .health-panel,html.v2 .iv-fundlist,html.v2 .ns-card{
+  background:var(--md-surface)!important;border:1px solid var(--md-outline-v)!important;border-radius:var(--md-lg)!important;box-shadow:var(--md-e1)!important}
+html.v2 .fold,html.v2 .dsec{overflow:hidden}
+/* a card inside a card is outlined, not raised */
+html.v2 :is(.panel,.fold,.dsec,.ctabpanel,.m3-card) :is(.fold,.panel,.health-panel,.dsec){box-shadow:none!important;border-radius:var(--md-md)!important}
+html.v2 .samplenote{background:var(--amber-tint)!important;border:1px solid var(--amber-line)!important;border-radius:var(--md-md)!important;box-shadow:none!important}
+
+/* fold headers: a list-item header with a hover layer; the open header sits on a tint with a divider */
+html.v2 .fold>summary,html.v2 .dsec>summary,html.v2 .health-details>summary{padding:14px 18px;font-size:15px;border-radius:0!important;background:transparent}
+html.v2 .fold>summary:hover,html.v2 .dsec>summary:hover{background:color-mix(in srgb,var(--md-primary) 6%,#fff)}
+html.v2 .fold[open]>summary,html.v2 .dsec[open]>summary{background:var(--md-s-low);border-bottom:1px solid var(--md-outline-v)}
+
+/* ---- inner surfaces: filled, 12px ---- */
+html.v2 .dbox,html.v2 .hl-tile,html.v2 .goaltop>div,html.v2 .sourcecards>div,html.v2 .iv-tiles>div,html.v2 .planstats>div,html.v2 .pot-card,html.v2 .account,html.v2 .invest-box,html.v2 .notice,html.v2 .protection,
+html.v2 .mf-node,html.v2 .mf-kid,html.v2 .mf-paysum>div,html.v2 .fd-sum button,html.v2 .fd-purpose,html.v2 .fd-retline,html.v2 .scenariobar,html.v2 .tools .tool,html.v2 .nextstep,html.v2 .leftline,html.v2 .reqline,html.v2 .health-details,html.v2 .adv,html.v2 .callout{
+  border-radius:var(--md-md)!important;box-shadow:none!important}
+html.v2 .goaltop>div,html.v2 .sourcecards>div{background:var(--md-s-low);border:1px solid var(--md-outline-v)!important}
+html.v2 .dbox{border:1px solid var(--md-outline-v)!important;background:var(--md-surface)}
+html.v2 .hl-tile{border:1px solid transparent!important}
+
+/* ---- list rows and chips: 8–10px ---- */
+html.v2 .hl-item,html.v2 .dmini,html.v2 .checkline,html.v2 .ns-round,html.v2 .fr-why,html.v2 .rbox,html.v2 .srow{border-radius:var(--md-row)!important}
+html.v2 .hl-item{border:1px solid transparent!important;border-left:0!important;padding:10px 12px}
+html.v2 .checkline{border:1px solid var(--md-outline-v)!important;padding-left:12px;padding-right:12px}
+html.v2 .pill,html.v2 .tag{border-radius:var(--md-sm)!important;padding:4px 10px}
+html.v2 .hl-item>i,html.v2 .hl-tile span:not([class]),html.v2 .sno,html.v2 .ctab-n,html.v2 .mixbar>i:first-child{border-radius:6px!important}
+html.v2 .orb,html.v2 .fnum,html.v2 .ns-rn,html.v2 .pnode{border-radius:50%!important}
+html.v2 .prog,html.v2 .prog>i,html.v2 .mixbar,html.v2 .split{border-radius:4px!important;overflow:hidden}
+html.v2 .mixbar>i,html.v2 .split>i,html.v2 .prog>i{border-radius:0!important}
+/* list rows that are a line in a table (the goal fund lists): padding inside, so text never meets the edge */
+html.v2 .lrow{border:0!important;border-bottom:1px solid var(--md-outline-v)!important;border-radius:0!important;padding:4px 12px!important;box-shadow:none!important}
+html.v2 .lrow:not(.h)[style*="background"],html.v2 .lrow.hl,html.v2 .fundlist .lrow:not(.h){border-radius:var(--md-sm)!important}
+html.v2 .fundlist .lrow{margin:2px 0;border:0!important;background:var(--md-s-low)}
+html.v2 .fundlist .lrow.h{background:transparent}
+
+/* ---- text fields: M3 outlined, 8px ---- */
+html.v2 input:not([type=checkbox]):not([type=radio]),html.v2 select,html.v2 textarea{border-radius:var(--md-sm)!important;border:1px solid var(--md-outline)!important;background:#fff}
+html.v2 input:not([type=checkbox]):not([type=radio]):focus,html.v2 select:focus,html.v2 textarea:focus{border-color:var(--md-primary)!important;box-shadow:inset 0 0 0 1px var(--md-primary)!important;outline:0}
+html.v2 .steptoggle .st-track{border-radius:999px!important}html.v2 .steptoggle .st-track:after{border-radius:50%!important}
+
+/* ---- buttons: filled, tonal, outlined (M3), 10px corners, no capsules ---- */
+html.v2 .btn{border-radius:10px!important;box-shadow:none!important;border:1px solid transparent;background:var(--md-primary);color:#fff;font-weight:600;letter-spacing:.01em}
+html.v2 .btn:hover{background:var(--purple-hover);box-shadow:var(--md-e1)!important}
+html.v2 .btn.light{background:var(--md-sec-c);color:var(--md-on-sec-c);border-color:transparent}
+html.v2 .btn.light:hover{background:var(--md-s-highest);color:var(--ink)}
+html.v2 details.x>summary{border-radius:10px!important;box-shadow:none!important;border:1px solid var(--md-outline-v)!important;background:var(--md-surface)}
+html.v2 details.x[open]>summary{border-radius:10px 10px 0 0!important;background:var(--md-s-low)}
+html.v2 .xbody{border-radius:0 0 10px 10px!important;border-color:var(--md-outline-v)!important}
+
+/* ---- Cashflow tabs: M3 primary tabs on top of one outlined card ---- */
+html.v2 .cashtabs{display:grid;grid-template-columns:1fr 1fr;background:var(--md-surface);border:1px solid var(--md-outline-v);border-bottom:0;border-radius:var(--md-lg) var(--md-lg) 0 0!important;overflow:hidden}
+html.v2 .ctab,html.v2 .ctab.selected{background:transparent!important;border:0!important;border-bottom:1px solid var(--md-outline-v)!important;border-radius:0!important;box-shadow:none!important;padding:14px 18px!important;color:var(--ink-3);justify-items:center;text-align:center}
+html.v2 .ctab:hover{background:color-mix(in srgb,var(--md-primary) 6%,#fff)!important}
+html.v2 .ctab.selected{color:var(--md-primary);box-shadow:inset 0 -3px 0 var(--md-primary)!important}
+html.v2 .ctab.selected b{color:var(--md-primary)}
+html.v2 .ctabpanel{background:var(--md-surface);border:1px solid var(--md-outline-v)!important;border-top:0!important;border-radius:0 0 var(--md-lg) var(--md-lg)!important;margin-top:0;padding:18px!important;box-shadow:var(--md-e1)}
+html.v2 .cashtabs{box-shadow:var(--md-e1)}
+
+/* ---- Appendix toggles: an M3 segmented button, 8px ---- */
+html.v2 .seg,html.v2 [role=tablist]:not(.cashtabs){border-radius:var(--md-sm)!important}
+html.v2 #content button.selected:not(.ctab){border-radius:var(--md-sm)!important}
+html.v2 #content button:not([class]),html.v2 .tabs>button{border-radius:var(--md-sm)!important}
+html.v2 b.fn{border-radius:4px!important;padding:0 3px}
+
+/* ---- the figure cards used on Funds, Projections and Next steps ---- */
+html.v2 .m3-stats{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 16px}
+html.v2 .m3-stat{flex:1 1 190px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:104px;padding:16px 20px;background:var(--md-surface);border:1px solid var(--md-outline-v);border-radius:var(--md-lg)!important;box-shadow:var(--md-e1)}
+html.v2 .m3-stat>span{font-size:13px;font-weight:600;color:var(--ink-3)}
+html.v2 .m3-stat>b{font-size:clamp(22px,2.2vw,28px);font-weight:700;line-height:1.15;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums lining-nums}
+html.v2 .m3-stat>small{font-size:13px;color:var(--ink-3)}
+html.v2 .m3-stat.key{background:var(--md-primary-c);border-color:transparent}
+html.v2 .m3-stat.key>b{color:var(--md-on-primary-c);font-size:clamp(28px,3vw,38px)}
+html.v2 .m3-stat.good{background:var(--green-tint);border-color:transparent}html.v2 .m3-stat.good>b{color:var(--green-ink)}
+html.v2 .m3-stat.warn{background:var(--pink-tint);border-color:transparent}html.v2 .m3-stat.warn>b{color:var(--pink-ink)}
+html.v2 .m3-stat.ring{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px}
+html.v2 .m3-stat.ring svg{width:76px;height:76px;flex:0 0 76px}
+html.v2 .m3-stat.ring div{display:flex;flex-direction:column;gap:2px}
+html.v2 .m3-stat.ring div>span{font-size:13px;font-weight:600;color:var(--ink-3)}
+html.v2 .m3-stat.ring div>b{font-size:clamp(22px,2.2vw,28px);font-weight:700;line-height:1.15;color:var(--ink)}
+html.v2 .m3-stat.ring div>small{font-size:13px;color:var(--ink-3)}
+html.v2 .m3-stat.key,html.v2 .m3-stat.ring{flex-grow:1.35}
+html.v2 .m3-stat.ring{flex-basis:300px}
+html.v2 .m3-stat.rng>b{font-size:clamp(18px,1.6vw,21px);white-space:nowrap}
+
+/* outlined text fields with the label above, in a toolbar row */
+html.v2 .m3-fields{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;padding:0 0 16px;margin:0 0 16px;border-bottom:1px solid var(--md-outline-v)}
+html.v2 .m3-field{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--ink-3);margin:0}
+html.v2 .m3-field input{width:150px;height:40px;padding:0 12px;font-size:15px;font-weight:600;color:var(--ink);text-align:right}
+html.v2 .m3-field.sip input::placeholder{color:var(--md-primary);font-weight:600;text-align:left}
+html.v2 .m3-fields .steptoggle{margin:0 0 10px}
+html.v2 .m3-h{font-size:17px;font-weight:700;color:var(--ink);margin:0 0 12px}
+@media(max-width:899px){html.v2 .m3-stat{flex-basis:140px;min-height:84px;padding:14px 16px}html.v2 .m3-stat.key,html.v2 .m3-stat.ring{flex-basis:100%}html.v2 .m3-field input{width:130px}}
+
+/* ---- Next steps: the flow chart ---- */
+html.v2 .ns-card{padding:24px!important;margin:0 0 16px}
+.nsf{display:grid;grid-template-columns:116px 72px 150px 104px 132px 92px minmax(270px,1fr);grid-template-rows:auto;align-items:center;row-gap:20px}
+.nsf-box{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:var(--md-md)!important;background:var(--md-sec-c)}
+.nsf-k{font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.nsf-box b{font-size:16px;line-height:1.3;color:var(--ink);font-variant-numeric:tabular-nums}
+.nsf-box small{font-size:12.5px;color:var(--ink-3)}
+.nsf-bank{grid-column:1;grid-row:1}.nsf-a1{grid-column:2;grid-row:1}.nsf-liquid{grid-column:3;grid-row:1;background:var(--amber-tint)}.nsf-liquid small{color:var(--amber-ink);font-weight:600}
+.nsf-a2{grid-column:4;grid-row:1}.nsf-round{grid-column:5;grid-row:1;background:var(--cyan-tint)}.nsf-round b{font-size:20px}.nsf-a3{grid-column:6;grid-row:1}
+.nsf-fan{grid-column:7;grid-row:1}
+.nsf.sip .nsf-fan{grid-row:1/3}.nsf-sip{grid-column:1;grid-row:2;background:var(--green-tint)}.nsf-sip b{color:var(--green-ink)}.nsf-a4{grid-column:2/7;grid-row:2}
+.nsf-a{position:relative;height:44px}
+.nsf-a::before{content:'';position:absolute;left:6px;right:8px;top:50%;border-top:2px solid var(--thread)}
+.nsf-a::after{content:'';position:absolute;right:0;top:50%;margin-top:-6px;border:6px solid transparent;border-left:9px solid var(--thread);border-right:0}
+.nsf-a span{position:absolute;left:0;right:0;bottom:calc(50% + 6px);text-align:center;font-size:12px;font-weight:600;color:var(--purple);line-height:1.2;white-space:nowrap}
+.nsf-a4::before{border-top-style:dashed}
+/* the fan: one line down the left of the funds, one arrow into each fund */
+.nsf-fan{list-style:none;margin:0;padding:0 0 0 28px;display:grid;gap:10px}
+.nsf-fan li{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:46px;padding:8px 14px 8px 10px;background:var(--md-s-low);border:1px solid var(--md-outline-v);border-radius:var(--md-row)!important}
+.nsf-fan li::before{content:'';position:absolute;left:-18px;top:-6px;bottom:-6px;border-left:2px solid var(--thread)}
+.nsf-fan li:first-child::before{top:50%}.nsf-fan li:last-child::before{bottom:50%}.nsf-fan li:only-child::before{display:none}
+.nsf-fan li::after{content:'';position:absolute;left:-18px;top:50%;width:17px;height:12px;margin-top:-6px;background:no-repeat center/17px 12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 12'%3E%3Cpath d='M0 6h10' stroke='%239b6cf0' stroke-width='2'/%3E%3Cpath d='M8 0l9 6-9 6z' fill='%239b6cf0'/%3E%3C/svg%3E")}
+.nsf-fan .fnum{border-radius:50%!important;width:24px;height:24px;margin:0;font-size:12px;color:#fff;font-weight:700;display:grid;place-items:center}
+.nsf-fan b{font-size:14px;line-height:1.3;color:var(--ink);min-width:0}
+.nsf-fan em{font-style:normal;font-weight:700;font-size:15px;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nsf-fan em small{display:block;font-size:12px;font-weight:600;color:var(--green-ink)}
+html.v2 .ns-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--md-outline-v)}
+html.v2 .ns-foot p{margin:0;font-size:14px;color:var(--ink-2);max-width:60ch}
+html.v2 .ns-card{container-type:inline-size}
+/* a narrower card: tighter columns, and each fund's amount under its name */
+@container (min-width:860px) and (max-width:1019px){
+ .nsf{grid-template-columns:100px 62px 136px 96px 120px 84px minmax(0,1fr)}
+ .nsf-fan li{grid-template-columns:24px minmax(0,1fr);row-gap:0}
+ .nsf-fan em{grid-column:2;text-align:left}
+ .nsf-fan em small{display:inline;margin-left:6px}
+ .nsf-box{padding:12px}.nsf-box b{font-size:15px}.nsf-round b{font-size:17px}.nsf-k,.nsf-box small{font-size:12px}
+}
+/* a narrow card (phones, small tablets): the chart runs top to bottom */
+@container (max-width:859px){
+ .nsf{grid-template-columns:minmax(0,1fr);row-gap:0}
+ .nsf>*{grid-column:1!important;grid-row:auto!important}
+ .nsf-bank{order:1}.nsf-a1{order:2}.nsf-liquid{order:3}.nsf-a2{order:4}.nsf-round{order:5}.nsf-a3{order:6}.nsf-fan{order:7}.nsf-a4{order:8}.nsf-sip{order:9}
+ .nsf-a{height:44px}
+ .nsf-a::before{left:10px;right:auto;top:4px;bottom:10px;border-top:0;border-left:2px solid var(--thread)}
+ .nsf-a::after{left:5px;right:auto;top:auto;bottom:2px;margin:0;border:6px solid transparent;border-top:9px solid var(--thread);border-bottom:0}
+ .nsf-a span{left:26px;right:auto;bottom:auto;top:50%;transform:translateY(-50%);text-align:left}
+ .nsf-a4::before{border-left-style:dashed;top:10px;bottom:4px}
+ .nsf-a4::after{top:2px;bottom:auto;border-top:0;border-bottom:9px solid var(--thread)}
+ .nsf-fan{padding-left:28px}
+ .nsf-box{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:10px}
+ .nsf-box .nsf-k{flex:1 0 100%}
+}
+@media(max-width:899px){html.v2 .ns-card{padding:16px!important}.nsf-fan li{padding:8px 10px}.nsf-fan b{font-size:13.5px}}
+
+/* ---- Next steps: the to-do list ---- */
+html.v2 .ns-list{display:grid;border-top:1px solid var(--md-outline-v)}
+html.v2 .ns-do{display:grid;grid-template-columns:22px 150px minmax(0,1fr);gap:14px;align-items:center;padding:12px 10px;margin:0;border-bottom:1px solid var(--md-outline-v);cursor:pointer;font-size:15px;color:var(--ink-2);border-radius:0!important}
+html.v2 .ns-do:hover{background:var(--md-s-low)}
+html.v2 .ns-do input{width:20px;height:20px;margin:0;accent-color:var(--md-primary)}
+html.v2 .ns-when{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+html.v2 .ns-do:has(input:checked){background:var(--green-tint)}
+html.v2 .ns-do:has(input:checked) .ns-what{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--green-ink)}
+html.v2 .ns-small{font-size:13px;color:var(--ink-3);margin:12px 0 0}
+html.v2 .ns-edit{margin-top:4px}
+html.v2 .ns-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 16px}
+html.v2 .ns-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--ink-3)}
+html.v2 .ns-form input{font-weight:600;height:40px;padding:0 12px}
+@media(max-width:899px){html.v2 .ns-do{grid-template-columns:22px minmax(0,1fr);gap:4px 12px;font-size:14px}html.v2 .ns-do .ns-what{grid-column:2}}
+html.v2 .fc-sip{display:block;font-size:12px;font-weight:600;color:var(--green-ink)}
+/* Money flow tab: pot chips, the SIP list, the split bar and the tick boxes */
+html.v2 .mf-fpots>span,html.v2 label.tick{border-radius:var(--md-sm)!important}
+html.v2 .mf-sips{border-radius:var(--md-row)!important}
+html.v2 .mf-bar{border-radius:4px!important;overflow:hidden}
+/* phone bottom bar: only this plan's own screens (the greyed samples stay in the laptop side menu), equal widths */
+@media(max-width:600px){
+ html.v2 nav button.off{display:none!important}
+ html.v2 nav button{flex:1 1 0;min-width:0;font-size:12px;padding:10px 4px;border-radius:var(--md-md)!important;justify-content:center;text-align:center}
+}
+/* a narrow dashboard card: the figure in its header may wrap rather than run past the edge */
+html.v2 .dsec>summary .dright{min-width:0;white-space:normal;text-align:right}
+/* the two-column item tables (spending, pots, goal funds) go to one column when their card is narrow
+   (small laptops, or the page zoomed in), so the item names never get squeezed out */
+html.v2 .fold,html.v2 .ctabpanel{container-type:inline-size}
+@container (max-width:820px){html.v2 .lrows{grid-template-columns:minmax(0,1fr)}}
+/* phones: each row puts the item name on its own line, with its figures and choices below it */
+@container (max-width:520px){
+ html.v2 .lrow{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.15fr)!important;row-gap:4px;padding-top:8px!important;padding-bottom:8px!important}
+ html.v2 .lrow>:first-child{grid-column:1/-1;white-space:normal}
+ html.v2 .lrow>*{min-width:0}
+ html.v2 .lrow>:nth-child(2):last-child{grid-column:1/-1}
+ html.v2 .lrow select,html.v2 .lrow input{width:100%}
+}
+
+html.v2 .brand,html.v2 .mobile-logo,html.v2 .logo2wrap{background:transparent!important}
+html.v2 .lrow select{padding-left:10px;padding-right:24px;text-overflow:ellipsis}
+@container (max-width:520px){html.v2 .lrow select{font-size:13px;padding-left:8px;padding-right:20px}}
+
+/* ==== White pass ====
+   White page and white cards with a thin line, like the plan before; the raised buttons of the sample2 design.
+   Colour inside the boxes only where numbers are typed or listed, and only as pale shades of the logo purple. */
+html.v2{--pp-1:#faf8ff;--pp-2:#f6f2fd;--pp-3:#efe7fc;--pp-4:#e6dafb;--pp-line:#cbbbe9}
+html.v2 body,html.v2 main,html.v2 .topbar{background:#fff}
+html.v2 aside{background:#fff;border-right:1px solid var(--line)}
+html.v2 .panel,html.v2 .fold,html.v2 .dsec,html.v2 .m3-card,html.v2 .health-panel,html.v2 .iv-fundlist,html.v2 .ns-card,html.v2 .m3-stat,html.v2 .cashtabs,html.v2 .ctabpanel{background:#fff!important;border:1px solid var(--line)!important;box-shadow:none!important}
+html.v2 .cashtabs{border-bottom:0!important}html.v2 .ctabpanel{border-top:0!important}
+
+/* buttons: the raised sample2 buttons (snap1) */
+html.v2 nav button{background:#fff!important;border:1px solid var(--line-2)!important;box-shadow:0 3px 0 var(--line-2)!important;color:var(--ink);font-weight:500}
+html.v2 nav button:hover{border-color:var(--purple)!important}
+html.v2 nav button.active{background:var(--purple)!important;color:#fff!important;border-color:var(--purple-edge)!important;box-shadow:0 3px 0 var(--purple-edge)!important;font-weight:600}
+html.v2 nav button.off{background:var(--mist)!important;border-color:var(--line)!important;box-shadow:none!important;color:var(--ink-4)}
+html.v2 .btn{background:var(--purple);color:#fff;border:1px solid var(--purple-edge);box-shadow:0 3px 0 var(--purple-edge)!important}
+html.v2 .btn:hover{background:var(--purple-hover)}
+html.v2 .btn.light{background:#fff;color:var(--ink);border:1px solid var(--line-2);box-shadow:0 3px 0 var(--line-2)!important}
+html.v2 .btn.light:hover{border-color:var(--purple);color:var(--purple)}
+html.v2 details.x>summary{background:#fff;border:1px solid var(--line-2)!important;box-shadow:0 3px 0 var(--line-2)!important}
+html.v2 details.x[open]>summary{background:var(--pp-2);box-shadow:none!important}
+html.v2 .ctab .ctab-n{background:#fff!important;border:1px solid var(--line-2)!important;color:var(--ink-3)!important}
+html.v2 .ctab.selected .ctab-n{background:var(--purple)!important;border-color:var(--purple)!important;color:#fff!important}
+
+/* section headers stay white */
+html.v2 .fold[open]>summary,html.v2 .dsec[open]>summary{background:#fff;border-bottom:1px solid var(--line)}
+html.v2 .fold>summary:hover,html.v2 .dsec>summary:hover{background:var(--pp-1)}
+
+/* where numbers are typed: filled boxes in pale purple, a thin underline that turns purple on focus */
+html.v2 input:not([type=checkbox]):not([type=radio]):not([type=range]),html.v2 select,html.v2 textarea{
+  background:var(--pp-2)!important;border:0!important;border-radius:8px 8px 4px 4px!important;box-shadow:inset 0 -1px 0 var(--pp-line)!important;color:var(--ink);font-weight:600}
+html.v2 input:not([type=checkbox]):not([type=radio]):not([type=range]):hover,html.v2 select:hover,html.v2 textarea:hover{background:var(--pp-3)!important}
+html.v2 input:not([type=checkbox]):not([type=radio]):not([type=range]):focus,html.v2 select:focus,html.v2 textarea:focus{background:#fff!important;box-shadow:inset 0 -2px 0 var(--purple),inset 0 0 0 1px var(--pp-line)!important;outline:0}
+html.v2 .fc-real input:not([type=checkbox]):not([type=radio]):not([type=range]){background:var(--green-tint)!important;box-shadow:inset 0 -1px 0 var(--green-line)!important;color:var(--green-ink)}
+/* priority choices: three shades of the same purple */
+html.v2 select:has(option[value=Essential]:checked){background:var(--pp-4)!important;color:var(--purple-deep)}
+html.v2 select:has(option[value=Required]:checked){background:var(--pp-3)!important;color:#5a3a9a}
+html.v2 select:has(option[value=Additional]:checked){background:var(--pp-1)!important;color:var(--ink-3);box-shadow:inset 0 0 0 1px var(--pp-3)!important}
+/* table heads over those numbers: a pale purple strip */
+html.v2 .lrow.h{background:var(--pp-2);border:0!important;border-radius:8px!important;color:var(--ink-3);font-weight:600;padding-top:7px!important;padding-bottom:7px!important;margin-bottom:4px}
+html.v2 .fundlist .lrow:not(.h){background:var(--pp-1)}
+
+/* figure strips and cards: white, numbers in their colour; the one key figure on pale purple */
+html.v2 .planstats>div{background:#fff;border:1px solid var(--line)!important;border-radius:12px!important}
+html.v2 .m3-stat.key{background:var(--pp-2)!important;border-color:var(--pp-3)!important}html.v2 .m3-stat.key>b{color:var(--purple-deep)}
+html.v2 .goaltop>div,html.v2 .sourcecards>div{background:var(--pp-1);border:1px solid var(--line)!important}
+
+/* Next steps: the chart's boxes in shades of purple, the list white */
+html.v2 .nsf-bank,html.v2 .nsf-sip{background:var(--pp-2)}html.v2 .nsf-liquid{background:var(--pp-3)}html.v2 .nsf-liquid small{color:var(--purple-deep)}html.v2 .nsf-round{background:var(--pp-4)}
+html.v2 .nsf-sip b{color:var(--ink)}
+html.v2 .nsf-fan li{background:var(--pp-1);border:1px solid var(--line)}
+html.v2 .nsf-fan em small{color:var(--purple)}html.v2 .fc-sip{color:var(--purple)}
+html.v2 .ns-do:has(input:checked){background:var(--pp-2)}
+html.v2 .ns-do:has(input:checked) .ns-what{text-decoration-color:var(--purple)}
+html.v2 .ns-do:hover,html.v2 .ctab:hover{background:var(--pp-1)!important}
+html.v2 nav button.off.active{background:#fff!important;border-color:var(--purple)!important;box-shadow:0 3px 0 var(--purple-line)!important;color:var(--purple-deep)!important}
+html.v2 nav button.off.active .stepno{border-color:var(--purple);color:var(--purple)}

@@ -11,7 +11,12 @@ import { toast } from '@/ui/utils/dom';
 export const key='sort.money.plan.v2.'+(SEED.exportId||'karwa');
 export let state=clone(SEED),scenario=null,view=['dash','cash','own','protect','goals','proj','funds','next','appendix'].includes(location.hash.slice(1))?location.hash.slice(1):SEED.inv?.stp?'next':SEED.investOnly?'funds':'dash',appendix='review',cashTab='plan',month='2026-11',pending=null;
 export const folds={'ds-high':true,'gl-own':true,'gl-protect':true,'gl-goals':true,'gl-proj':true,'ds-setup':!CLIENT,'ds-cash':true,'ds-net':true,'ds-goals':true,'ds-prot':false,'ds-risk':false,pjall:true,pjret:true,setup:!CLIENT,cdetails:false,fill:!CLIENT,monthly:true,yearly:false,transfers:CLIENT,mfsplit:true,mfsteps:false,how:false,own:true,owe:true,pem:true,pterm:false,phealth:false,hx:false,pchecks:false,risk:false,alloc:true,gret:false};try{Object.assign(folds,JSON.parse(localStorage.getItem(key+'.folds')||'{}'))}catch(e){}
+/* Investment-only plans: every section on the greyed sample screens starts closed on each visit (a client opens what they want to see) */
+if(SEED.investOnly)for(const k in folds)folds[k]=false;
 try{let saved=localStorage.getItem(key);if(saved)state=validate(JSON.parse(saved))}catch(e){}
+/* Investment-only plans: the greyed screens are read-only samples, so their figures always come from the plan file
+   (an update to the file shows even on a device that saved the plan before); only the client's own parts are kept. */
+if(SEED.investOnly){const own={inv:state.inv,done:state.done,step:state.step,stepOn:state.stepOn};state=clone(SEED);for(const k in own)if(own[k]!==undefined)state[k]=own[k]}
 if(SEED.investOnly&&!state.inv)state.inv=clone(SEED.inv);
 /* editing: the goal or document a dialog is editing; editL: the list in edit mode; gsim: each goal's what-if slider values */
 export let editing=null,editL='',gsim={};

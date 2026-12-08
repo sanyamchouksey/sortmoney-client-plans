@@ -2,19 +2,19 @@
   "name": "Lalit Mausaji",
   "dob": "1993-08-12",
   "start": "2026-11",
-  "salary": 175000,
-  "spouse": 80000,
+  "salary": 125000,
+  "spouse": 50000,
   "freelance": 0,
   "other": 0,
-  "tax": 480000,
-  "tds": 55000,
+  "tax": 300000,
+  "tds": 25000,
   "work": 3000,
   "contingency": 5000,
   "incomeGrowth": 7,
   "inflation": 6,
   "step": 5,
-  "invest": 60000,
-  "retInvest": 22000,
+  "invest": 43000,
+  "retInvest": 16000,
   "portfolio": 2200000,
   "retire": 58,
   "end": 85,
@@ -43,37 +43,21 @@
     {
       "name": "Rent",
       "priority": "Essential",
-      "current": 30000,
-      "amount": 30000,
+      "current": 22000,
+      "amount": 22000,
       "annual": false,
       "account": "Basic spends account"
     },
     {
       "name": "Groceries",
       "priority": "Essential",
-      "current": 13000,
-      "amount": 11500,
+      "current": 10000,
+      "amount": 9000,
       "annual": false,
       "account": "Basic spends account"
     },
     {
       "name": "Household help & cook",
-      "priority": "Essential",
-      "current": 6500,
-      "amount": 6500,
-      "annual": false,
-      "account": "Basic spends account"
-    },
-    {
-      "name": "Utilities & internet",
-      "priority": "Essential",
-      "current": 4000,
-      "amount": 4000,
-      "annual": false,
-      "account": "Basic spends account"
-    },
-    {
-      "name": "Transport & fuel",
       "priority": "Essential",
       "current": 5000,
       "amount": 5000,
@@ -81,42 +65,58 @@
       "account": "Basic spends account"
     },
     {
+      "name": "Utilities & internet",
+      "priority": "Essential",
+      "current": 3500,
+      "amount": 3500,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Transport & fuel",
+      "priority": "Essential",
+      "current": 4000,
+      "amount": 4000,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
       "name": "School & daycare",
       "priority": "Essential",
-      "current": 11500,
-      "amount": 11500,
+      "current": 8500,
+      "amount": 8500,
       "annual": false,
       "account": "Basic spends account"
     },
     {
       "name": "Car loan EMI",
       "priority": "Essential",
-      "current": 14500,
-      "amount": 14500,
+      "current": 11000,
+      "amount": 11000,
       "annual": false,
       "account": "Basic spends account"
     },
     {
       "name": "Medical",
       "priority": "Essential",
-      "current": 2000,
-      "amount": 2000,
+      "current": 1500,
+      "amount": 1500,
       "annual": false,
       "account": "Basic spends account"
     },
     {
       "name": "Support for parents",
       "priority": "Required",
-      "current": 7000,
-      "amount": 7000,
+      "current": 5000,
+      "amount": 5000,
       "annual": false,
       "account": "Basic spends account"
     },
     {
       "name": "Personal care",
       "priority": "Required",
-      "current": 2500,
-      "amount": 2500,
+      "current": 2000,
+      "amount": 2000,
       "annual": false,
       "account": "Basic spends account"
     },
@@ -139,24 +139,24 @@
     {
       "name": "Dining & delivery",
       "priority": "Additional",
-      "current": 10000,
-      "amount": 6500,
+      "current": 7000,
+      "amount": 4500,
       "annual": false,
       "account": "Basic spends account"
     },
     {
       "name": "Entertainment & subscriptions",
       "priority": "Additional",
-      "current": 3500,
-      "amount": 2500,
+      "current": 2500,
+      "amount": 2000,
       "annual": false,
       "account": "Basic spends account"
     },
     {
       "name": "Holidays & travel",
       "priority": "Additional",
-      "current": 8500,
-      "amount": 8500,
+      "current": 6000,
+      "amount": 6000,
       "annual": true,
       "account": "Yearly spends account",
       "fund": "Travel"
@@ -164,8 +164,8 @@
     {
       "name": "Clothes & shopping",
       "priority": "Required",
-      "current": 4500,
-      "amount": 4500,
+      "current": 3500,
+      "amount": 3500,
       "annual": true,
       "account": "Yearly spends account",
       "fund": "Shopping"
@@ -173,8 +173,8 @@
     {
       "name": "Gadgets & upgrades",
       "priority": "Required",
-      "current": 3000,
-      "amount": 3000,
+      "current": 2000,
+      "amount": 2000,
       "annual": true,
       "account": "Yearly spends account",
       "fund": "Gadgets & home upkeep"
@@ -191,14 +191,23 @@
     {
       "name": "Gifts & festivals",
       "priority": "Additional",
-      "current": 3000,
-      "amount": 3000,
+      "current": 2000,
+      "amount": 2000,
       "annual": true,
       "account": "Yearly spends account",
       "fund": ""
     },
     {
       "name": "Insurance renewals",
+      "priority": "Essential",
+      "current": 2000,
+      "amount": 2000,
+      "annual": true,
+      "account": "Yearly spends account",
+      "fund": ""
+    },
+    {
+      "name": "Annual school fees",
       "priority": "Essential",
       "current": 2500,
       "amount": 2500,
@@ -207,19 +216,10 @@
       "fund": ""
     },
     {
-      "name": "Annual school fees",
-      "priority": "Essential",
-      "current": 3500,
-      "amount": 3500,
-      "annual": true,
-      "account": "Yearly spends account",
-      "fund": ""
-    },
-    {
       "name": "Yearly health costs",
       "priority": "Essential",
-      "current": 1000,
-      "amount": 1000,
+      "current": 500,
+      "amount": 500,
       "annual": true,
       "account": "Yearly spends account",
       "fund": ""
@@ -357,7 +357,7 @@
       "inflation": 10,
       "note": "Sample: undergraduate studies in India, child now 3.",
       "alloc": 300000,
-      "monthly": 11000,
+      "monthly": 8000,
       "mix": {
         "equity": 70,
         "debt": 20,
@@ -380,7 +380,7 @@
       "inflation": null,
       "note": "Sample: a ₹90 L flat in today’s money, 20% down payment.",
       "alloc": 250000,
-      "monthly": 22500,
+      "monthly": 16000,
       "mix": {
         "equity": 40,
         "debt": 50,
@@ -403,7 +403,7 @@
       "inflation": null,
       "note": "Sample: a family trip abroad, ₹2 L in today’s money.",
       "alloc": 100000,
-      "monthly": 4500,
+      "monthly": 3000,
       "mix": {
         "equity": 0,
         "debt": 80,
@@ -424,7 +424,7 @@
     {
       "name": "Car loan",
       "amount": 520000,
-      "emi": 14500,
+      "emi": 11000,
       "rate": 9
     }
   ],
@@ -523,21 +523,21 @@
     {
       "name": "Nifty 50 index fund",
       "kind": "Equity",
-      "monthly": 12000,
+      "monthly": 8000,
       "value": 550000,
       "note": "Sample."
     },
     {
       "name": "Flexi-cap fund",
       "kind": "Equity",
-      "monthly": 8000,
+      "monthly": 5000,
       "value": 400000,
       "note": "Sample."
     },
     {
       "name": "Short-duration debt fund",
       "kind": "Debt",
-      "monthly": 5000,
+      "monthly": 3000,
       "value": 0,
       "note": "Sample."
     }

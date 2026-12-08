@@ -10,7 +10,7 @@ export function nmc(t,title=''){return`<span class="nm" title="${esc(title||t)}"
 export function vc(t,c=''){return`<span class="v ${c}">${t}</span>`}
 export function mIn(attr,v,label,ph=''){return`<input ${attr} aria-label="${esc(label)}" inputmode="decimal" autocomplete="off" value="${fmtIn(v)}" placeholder="${esc(ph)}">`}
 export function tIn(attr,v,label,ph='',type='text'){return`<input ${attr} aria-label="${esc(label)}" type="${type}" maxlength="200" autocomplete="off" value="${esc(v??'')}" placeholder="${esc(ph)}">`}
-export function sIn(attr,opts,v,label){return`<select ${attr} aria-label="${esc(label)}">${opts.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`}
+export function sIn(attr,opts,v,label){return`<select ${attr} aria-label="${esc(label)}">${opts.map(o=>`<option value="${esc(o)}" ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`}
 export function xBtn(k,i,label){return`<button class="x" data-action="del|${k}|${i}" aria-label="Remove ${esc(label)}" title="Remove">×</button>`}
 export function listFoot(k,text,has=true,addLabel='Add an item'){const ed=editL===k;return`<div class="foldfoot"><span>${text}</span><span class="inlineactions" style="margin:0">${btn(addLabel,'add|'+k,true,true)}${has?btn(ed?'Done':'Edit list','edit|'+k,!ed,true):''}</span></div>`}
 export function kv(rows,mode='two'){return lrows('minmax(0,1fr) 150px',null,rows.map(([l,c])=>[`<span class="nm">${l}</span>`,c]),mode)}
