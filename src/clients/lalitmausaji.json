@@ -553,7 +553,8 @@
       "fund": "Bank of India Liquid Fund",
       "steps": 5,
       "ret": 6.5,
-      "start": "2027-01"
+      "start": "2027-01",
+      "day": 5
     },
     "note": "",
     "funds": [

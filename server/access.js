@@ -57,17 +57,20 @@ function notFound() {
     { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8', ...PRIVATE } });
 }
 
+/* plans in the new design use the name sortmoney (sort.money belongs to someone else); the rest change later */
+const NEW_NAME = new Set(['lalitmausaji']);
 function passwordPage(id, wrong) {
   const tool = Object.hasOwn(TOOLS, id) ? TOOLS[id] : null;
-  const words = tool ? { title: tool, h1: tool, p: 'This sort.money tool is private. Please enter its password.', button: 'Open' }
-    : { title: 'Your plan', h1: 'Your financial plan', p: 'This plan is private. Please enter the password sort.money shared with you.', button: 'Open my plan' };
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${words.title} | sort.money</title>
+  const B = NEW_NAME.has(id) ? 'sortmoney' : 'sort.money';
+  const words = tool ? { title: tool, h1: tool, p: `This ${B} tool is private. Please enter its password.`, button: 'Open' }
+    : { title: 'Your plan', h1: 'Your financial plan', p: `This plan is private. Please enter the password ${B} shared with you.`, button: 'Open my plan' };
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${words.title} | ${B}</title>
 <style>*{box-sizing:border-box;border-radius:0}body{margin:0;background:#fff;color:#1b2a35;font:400 15px/1.5 Montserrat,system-ui,-apple-system,'Segoe UI',sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px}
 main{width:min(400px,100%)}.mark{font-weight:600;font-size:22px;letter-spacing:-.3px;margin-bottom:36px}.mark span{color:#8629ec}h1{font-size:24px;font-weight:600;margin:0 0 8px}p{color:#6a6477;font-size:14px;margin:0 0 22px}
 label{display:block;font-size:12px;color:#6a6477;margin-bottom:7px}input{width:100%;font:inherit;padding:11px 12px;background:#f7f2ff;border:1px solid #b594ea;box-shadow:0 2px 0 #d9c5f5;color:#1b2a35}input:focus{outline:none;border-color:#8629ec;background:#fff}
 button{margin-top:16px;width:100%;font:inherit;font-weight:600;font-size:14px;padding:12px;background:#8629ec;color:#fff;border:1px solid #8629ec;box-shadow:0 2px 0 #6417bd;cursor:pointer}button:active{transform:translateY(2px);box-shadow:none}
 .err{color:#e8006f;font-size:13px;margin:12px 0 0}</style></head>
-<body><main><div class="mark">sort<span>.money</span></div><h1>${words.h1}</h1><p>${words.p}</p>
+<body><main><div class="mark">sort<span>${B === 'sortmoney' ? 'money' : '.money'}</span></div><h1>${words.h1}</h1><p>${words.p}</p>
 <form method="post" action="/${id}"><label for="pw">Password</label><input id="pw" name="password" type="password" autocomplete="current-password" required autofocus>
 ${wrong ? '<p class="err" role="alert">That password didn’t match. Please try again.</p>' : ''}<button type="submit">${words.button}</button></form></main></body></html>`;
   return new Response(html, { status: 401, headers: { 'Content-Type': 'text/html; charset=utf-8', ...PRIVATE } });
