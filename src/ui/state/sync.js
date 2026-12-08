@@ -10,7 +10,7 @@
 import { withUpdates } from '@/plan/updates';
 import { validate } from '@/plan/validate';
 import { render } from '@/ui/render';
-import { key, persist, setState, setSyncNote, state } from '@/ui/state/store';
+import { forPlan, key, persist, setState, setSyncNote, state } from '@/ui/state/store';
 import { toast } from '@/ui/utils/dom';
 
 const WAIT = 1200;   // ms after the last edit
@@ -32,7 +32,7 @@ function setDirty(v) { dirty = v; write('.dirty', v ? '1' : null); }
 /* show a copy from the server and keep it on this device */
 function apply(copy) {
   let next;
-  try { next = validate(copy.data); } catch (e) { note('The online copy could not be read. Changes save on this device.'); on = false; return false; }
+  try { next = forPlan(validate(copy.data)); } catch (e) { note('The online copy could not be read. Changes save on this device.'); on = false; return false; }
   setState(next);
   try { localStorage.setItem(key, JSON.stringify(next)); } catch (e) {}
   setVer(copy.version); setDirty(false);

@@ -61,8 +61,8 @@ html.v2 .fundlist .lrow{margin:2px 0;border:0!important;background:var(--md-s-lo
 html.v2 .fundlist .lrow.h{background:transparent}
 
 /* ---- text fields: M3 outlined, 8px ---- */
-html.v2 input:not([type=checkbox]):not([type=radio]),html.v2 select,html.v2 textarea{border-radius:var(--md-sm)!important;border:1px solid var(--md-outline)!important;background:#fff}
-html.v2 input:not([type=checkbox]):not([type=radio]):focus,html.v2 select:focus,html.v2 textarea:focus{border-color:var(--md-primary)!important;box-shadow:inset 0 0 0 1px var(--md-primary)!important;outline:0}
+html.v2 input:not([type=checkbox]):not([type=radio]):not([type=range]),html.v2 select,html.v2 textarea{border-radius:var(--md-sm)!important;border:1px solid var(--md-outline)!important;background:#fff}
+html.v2 input:not([type=checkbox]):not([type=radio]):not([type=range]):focus,html.v2 select:focus,html.v2 textarea:focus{border-color:var(--md-primary)!important;box-shadow:inset 0 0 0 1px var(--md-primary)!important;outline:0}
 html.v2 .steptoggle .st-track{border-radius:999px!important}html.v2 .steptoggle .st-track:after{border-radius:50%!important}
 
 /* ---- buttons: filled, tonal, outlined (M3), 10px corners, no capsules ---- */
@@ -271,3 +271,13 @@ html.v2 .ns-do:has(input:checked) .ns-what{text-decoration-color:var(--purple)}
 html.v2 .ns-do:hover,html.v2 .ctab:hover{background:var(--pp-1)!important}
 html.v2 nav button.off.active{background:#fff!important;border-color:var(--purple)!important;box-shadow:0 3px 0 var(--purple-line)!important;color:var(--purple-deep)!important}
 html.v2 nav button.off.active .stepno{border-color:var(--purple);color:var(--purple)}
+/* full plans (yashkarwa1): review notes and the summary boxes on Projections */
+html.v2 .reviewmessage,html.v2 .chartgrid>div,html.v2 .summary,html.v2 .pot-summary>section,html.v2 .tri>div,html.v2 .health-results>div,html.v2 .pot-pace{border-radius:12px!important}
+html.v2 input[type=range]{background:transparent!important;border:0!important;box-shadow:none!important}
+html.v2 .simstats>div{border-radius:12px!important}
+/* phone bottom bar with many screens (full plans): full labels, the bar scrolls sideways; few screens still fill it */
+@media(max-width:600px){
+ html.v2 nav{overflow-x:auto;justify-content:flex-start;scrollbar-width:none;padding-left:4px;padding-right:4px}
+ html.v2 nav::-webkit-scrollbar{display:none}
+ html.v2 nav button{flex:1 0 auto;white-space:nowrap;padding:10px 12px}
+}

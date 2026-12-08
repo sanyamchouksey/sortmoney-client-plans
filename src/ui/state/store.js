@@ -16,7 +16,8 @@ if(SEED.investOnly)for(const k in folds)folds[k]=false;
 try{let saved=localStorage.getItem(key);if(saved)state=validate(JSON.parse(saved))}catch(e){}
 /* Investment-only plans: the greyed screens are read-only samples, so their figures always come from the plan file
    (an update to the file shows even on a device that saved the plan before); only the client's own parts are kept. */
-if(SEED.investOnly){const own={inv:state.inv,done:state.done,step:state.step,stepOn:state.stepOn};state=clone(SEED);for(const k in own)if(own[k]!==undefined)state[k]=own[k]}
+export function forPlan(s){if(!SEED.investOnly)return s;const own={inv:s.inv,done:s.done,step:s.step,stepOn:s.stepOn},n=clone(SEED);for(const k in own)if(own[k]!==undefined)n[k]=own[k];return n}
+state=forPlan(state);
 if(SEED.investOnly&&!state.inv)state.inv=clone(SEED.inv);
 /* editing: the goal or document a dialog is editing; editL: the list in edit mode; gsim: each goal's what-if slider values */
 export let editing=null,editL='',gsim={};

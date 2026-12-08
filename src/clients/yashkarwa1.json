@@ -1,0 +1,638 @@
+{
+  "name": "Yash & Rashmi Karwa",
+  "dob": "1996-10-24",
+  "start": "2026-11",
+  "salary": 490000,
+  "spouse": 0,
+  "freelance": 137812.5,
+  "other": 0,
+  "tax": 100000,
+  "tds": 0,
+  "work": 4833.33333333333,
+  "contingency": 5000,
+  "incomeGrowth": 0,
+  "inflation": 6,
+  "step": 5,
+  "invest": 290000,
+  "retInvest": 290000,
+  "portfolio": 854130.96,
+  "retire": 45,
+  "end": 85,
+  "pre": 12,
+  "post": 8,
+  "spend": 50,
+  "retIncome": 0,
+  "scope": "Essential + Required",
+  "emergencyMonths": 6,
+  "emergencyCash": null,
+  "lifeYears": 20,
+  "survivor": 0,
+  "lifeReturn": 7,
+  "lifeDebts": 0,
+  "lifeGoals": 0,
+  "lifeAssets": 0,
+  "existingTerm": null,
+  "healthClaim": null,
+  "healthClaims": 2,
+  "healthYears": 5,
+  "healthInflation": 8,
+  "healthBase": null,
+  "healthLayer": null,
+  "healthDeductible": null,
+  "budget": [
+    {
+      "name": "Rent",
+      "priority": "Essential",
+      "current": 62500,
+      "amount": 62500,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Groceries",
+      "priority": "Essential",
+      "current": 25000,
+      "amount": 20000,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Household help",
+      "priority": "Essential",
+      "current": 12000,
+      "amount": 12000,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Utilities & internet",
+      "priority": "Essential",
+      "current": 7500,
+      "amount": 7500,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Transport & fuel",
+      "priority": "Essential",
+      "current": 5000,
+      "amount": 5000,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Medical",
+      "priority": "Essential",
+      "current": 0,
+      "amount": 0,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Dining & delivery",
+      "priority": "Additional",
+      "current": 20000,
+      "amount": 15000,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Personal care",
+      "priority": "Required",
+      "current": 7000,
+      "amount": 7000,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Classes & entertainment",
+      "priority": "Additional",
+      "current": 8000,
+      "amount": 8000,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Subscriptions & software",
+      "priority": "Essential",
+      "current": 7000,
+      "amount": 7000,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Miscellaneous",
+      "priority": "Required",
+      "current": 10000,
+      "amount": 10000,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Bank & card charges",
+      "priority": "Required",
+      "current": 1200,
+      "amount": 1200,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "LIC premium",
+      "priority": "Required",
+      "current": 4000,
+      "amount": 4000,
+      "annual": false,
+      "account": "Basic spends account"
+    },
+    {
+      "name": "Holidays & travel",
+      "priority": "Additional",
+      "current": 35000,
+      "amount": 35000,
+      "annual": true,
+      "account": "Yearly spends account",
+      "fund": "Travel"
+    },
+    {
+      "name": "Gadgets & upgrades",
+      "priority": "Required",
+      "current": 12500,
+      "amount": 12500,
+      "annual": true,
+      "account": "Yearly spends account",
+      "fund": "Gadgets & home upkeep"
+    },
+    {
+      "name": "Home upkeep",
+      "priority": "Required",
+      "current": 10000,
+      "amount": 10000,
+      "annual": true,
+      "account": "Yearly spends account",
+      "fund": "Gadgets & home upkeep"
+    },
+    {
+      "name": "Gifts & festivals",
+      "priority": "Additional",
+      "current": 7500,
+      "amount": 7500,
+      "annual": true,
+      "account": "Yearly spends account",
+      "fund": ""
+    },
+    {
+      "name": "Family support",
+      "priority": "Required",
+      "current": 5000,
+      "amount": 5000,
+      "annual": true,
+      "account": "Yearly spends account",
+      "fund": ""
+    },
+    {
+      "name": "Insurance renewals",
+      "priority": "Essential",
+      "current": 5000,
+      "amount": 5000,
+      "annual": true,
+      "account": "Yearly spends account",
+      "fund": ""
+    },
+    {
+      "name": "Annual fees & contingency",
+      "priority": "Required",
+      "current": 5000,
+      "amount": 5000,
+      "annual": true,
+      "account": "Yearly spends account",
+      "fund": ""
+    },
+    {
+      "name": "Yearly health costs",
+      "priority": "Essential",
+      "current": 5000,
+      "amount": 5000,
+      "annual": true,
+      "account": "Yearly spends account",
+      "fund": ""
+    },
+    {
+      "name": "Clothes & shopping",
+      "priority": "Required",
+      "current": 25000,
+      "amount": 25000,
+      "annual": true,
+      "account": "Yearly spends account",
+      "fund": "Shopping"
+    }
+  ],
+  "records": [],
+  "sent": {},
+  "reviewed": {},
+  "done": {},
+  "balances": [
+    {
+      "name": "Axis current ••0451",
+      "amount": 387031.83,
+      "date": "11 Oct 2026",
+      "note": "Access and goal assignment to confirm.",
+      "kind": "Bank account",
+      "purpose": "Not assigned yet"
+    },
+    {
+      "name": "Axis savings ••0013",
+      "amount": 82466.89,
+      "date": "05 Oct 2026",
+      "note": "Access and goal assignment to confirm.",
+      "kind": "Bank account",
+      "purpose": "Not assigned yet"
+    },
+    {
+      "name": "HDFC savings — Yash",
+      "amount": 854130.96,
+      "date": "01 Oct 2026",
+      "note": "Access and goal assignment to confirm.",
+      "kind": "Bank account",
+      "purpose": "Retirement"
+    },
+    {
+      "name": "HDFC savings — Rashmi",
+      "amount": 51796.97,
+      "date": "01 Oct 2026",
+      "note": "Access and goal assignment to confirm.",
+      "kind": "Bank account",
+      "purpose": "Not assigned yet"
+    },
+    {
+      "name": "Two HDFC FDs",
+      "amount": 100000,
+      "date": "30 Sep 2026",
+      "note": "Principal created; current balance and access need checking.",
+      "kind": "Fixed deposit",
+      "purpose": "Not assigned yet"
+    },
+    {
+      "name": "Rental deposit",
+      "amount": 275000,
+      "date": "30 Sep 2026",
+      "note": "Provisional principal inferred from transfers; verify the lease.",
+      "kind": "Deposit paid",
+      "purpose": "Not assigned yet"
+    }
+  ],
+  "notes": {},
+  "healthBonusMode": "None",
+  "healthBonusRate": 0,
+  "healthBonusCap": null,
+  "healthBonusExisting": 0,
+  "healthDayOneExtra": 0,
+  "healthBonusSingle": "Yes",
+  "healthAnnualBaseUsed": 0,
+  "healthClaimBonusCut": 0,
+  "healthIllustration": "No",
+  "pots": {
+    "Holidays & travel": {
+      "opening": null,
+      "due": ""
+    },
+    "Gadgets & upgrades": {
+      "opening": null,
+      "due": ""
+    },
+    "Home upkeep": {
+      "opening": null,
+      "due": ""
+    },
+    "Gifts & festivals": {
+      "opening": null,
+      "due": ""
+    },
+    "Family support": {
+      "opening": null,
+      "due": ""
+    },
+    "Insurance renewals": {
+      "opening": null,
+      "due": ""
+    },
+    "Annual fees & contingency": {
+      "opening": null,
+      "due": ""
+    },
+    "Yearly health costs": {
+      "opening": null,
+      "due": ""
+    },
+    "Clothes & shopping": {
+      "opening": null,
+      "due": ""
+    }
+  },
+  "mode": "client",
+  "imported": false,
+  "goals": [],
+  "loans": [],
+  "rec": {
+    "term": {
+      "amount": null,
+      "note": "",
+      "picks": [
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        },
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        },
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        },
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        },
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        }
+      ]
+    },
+    "health": {
+      "amount": null,
+      "note": "",
+      "picks": [
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        },
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        },
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        },
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        },
+        {
+          "insurer": "",
+          "plan": "",
+          "why": ""
+        }
+      ]
+    }
+  },
+  "rankers": {
+    "term": "",
+    "health": ""
+  },
+  "risk": {
+    "profile": "",
+    "note": ""
+  },
+  "next": {
+    "spending": "",
+    "emergency": "",
+    "term": "",
+    "health": "",
+    "debt": "",
+    "goals": "",
+    "retirement": "",
+    "risk": ""
+  },
+  "exportId": "yashkarwa1",
+  "everyday": 0,
+  "retMix": {
+    "equity": 70,
+    "debt": 20,
+    "gold": 10,
+    "cash": 0
+  },
+  "docs": [],
+  "retFunds": [
+    {
+      "name": "Mutual funds / SIPs",
+      "kind": "Other",
+      "monthly": 26672,
+      "value": 0,
+      "note": "From the source workbook. Funds to confirm."
+    }
+  ],
+  "links": {
+    "workbook": "https://docs.google.com/spreadsheets/d/106aQM82GJYFcOo5OimW7g19jtOADf1hajqWfxTVzJ40/edit",
+    "folder": "https://drive.google.com/drive/folders/1jkRfOtT01qrDS85NYFZGCc659OIgOqCC"
+  },
+  "emergencyFund": "Bank of India Liquid Fund",
+  "liquidNames": {
+    "Travel": "Nippon India Money Market Fund",
+    "Gadgets & home upkeep": "Axis Money Market Fund",
+    "Shopping": "UTI Money Market Fund"
+  },
+  "owners": {
+    "salary": "Yash · Axis current",
+    "basic": "Rashmi · HDFC savings",
+    "yearly": ""
+  },
+  "updates": [
+    {
+      "id": "2026-11-29-cashflow-investing",
+      "set": {
+        "invest": 340000,
+        "retInvest": 140000,
+        "emergencyCash": 1200000,
+        "emergencyFund": "Bank of India Liquid Fund",
+        "liquidNames": {
+          "Travel": "Nippon India Money Market Fund",
+          "Gadgets & home upkeep": "Axis Money Market Fund",
+          "Shopping": "UTI Money Market Fund"
+        },
+        "retMix": {
+          "equity": 100,
+          "debt": 0,
+          "gold": 0,
+          "cash": 0
+        },
+        "retFunds": [
+          {
+            "name": "Invesco India Large & Mid Cap Fund",
+            "kind": "Equity",
+            "monthly": 30000,
+            "value": 0,
+            "note": "Large & mid cap."
+          },
+          {
+            "name": "Parag Parikh Flexi Cap Fund",
+            "kind": "Equity",
+            "monthly": 30000,
+            "value": 0,
+            "note": "Flexi cap."
+          },
+          {
+            "name": "HDFC Flexi Cap Fund",
+            "kind": "Equity",
+            "monthly": 30000,
+            "value": 0,
+            "note": "Flexi cap."
+          },
+          {
+            "name": "Bandhan Small Cap Fund",
+            "kind": "Equity",
+            "monthly": 30000,
+            "value": 0,
+            "note": "Small cap: among the best performers over 5 years, P/E about 15."
+          },
+          {
+            "name": "Invesco QQQ (Nasdaq-100, US)",
+            "kind": "Equity",
+            "monthly": 20000,
+            "value": 0,
+            "note": "US investing: may rise as we grow familiar with it."
+          }
+        ]
+      },
+      "monthlyFrom": {
+        "Salary account": [
+          "Transport & fuel",
+          "Subscriptions & software",
+          "LIC premium",
+          "Bank & card charges",
+          "Classes & entertainment"
+        ]
+      },
+      "goals": [
+        {
+          "match": "home",
+          "hold": true,
+          "monthly": 0,
+          "suggest": null,
+          "note": "On hold from November 2026: the ₹2 L a month goes to building the business instead."
+        },
+        {
+          "add": {
+            "name": "Building the business",
+            "amount": 4800000,
+            "year": 2028,
+            "inflation": 0,
+            "note": "Business reserve: ₹2 L a month into Quantum Liquid Fund. Target amount and date to confirm.",
+            "alloc": 0,
+            "monthly": 200000,
+            "mix": {
+              "equity": 0,
+              "debt": 0,
+              "gold": 0,
+              "cash": 100
+            },
+            "funds": [
+              {
+                "name": "Quantum Liquid Fund",
+                "kind": "Cash / liquid",
+                "monthly": 200000,
+                "value": 0,
+                "note": "About ₹530 Cr AUM: one of the oldest and lowest-risk liquid funds, slightly lower returns."
+              }
+            ],
+            "loan": {
+              "on": false,
+              "down": 20,
+              "rate": 8.5,
+              "years": 20
+            },
+            "suggest": null,
+            "hold": false
+          }
+        }
+      ],
+      "fitSavings": true
+    },
+    {
+      "id": "2026-11-30-funds-and-home",
+      "set": {
+        "emergencyCash": 1200000,
+        "emergencyFund": "Bank of India Liquid Fund",
+        "liquidNames": {
+          "Travel": "Nippon India Money Market Fund",
+          "Gadgets & home upkeep": "Axis Money Market Fund",
+          "Shopping": "UTI Money Market Fund"
+        }
+      },
+      "monthlyFrom": {
+        "Salary account": [
+          "Transport & fuel",
+          "Subscriptions & software",
+          "LIC premium",
+          "Bank & card charges",
+          "Classes & entertainment"
+        ]
+      },
+      "removeGoals": [
+        "home",
+        "house"
+      ],
+      "fitSavings": true
+    }
+  ],
+  "fundNotes": {
+    "Nippon India Money Market Fund": {
+      "kind": "Money market fund",
+      "size": "₹18,000 Cr",
+      "why": "One of the largest money market funds, so money goes in and comes out easily, even in a busy market. It holds the Travel pot."
+    },
+    "Axis Money Market Fund": {
+      "kind": "Money market fund",
+      "size": "₹18,000 Cr",
+      "why": "Just as large, and from a different fund house than the Travel pot. It holds the Gadgets & home upkeep pot."
+    },
+    "UTI Money Market Fund": {
+      "kind": "Money market fund",
+      "size": "₹15,000 Cr",
+      "why": "A large fund from a third fund house, so no single company holds all the pot money. It holds the Clothes & shopping pot."
+    },
+    "Quantum Liquid Fund": {
+      "kind": "Liquid fund",
+      "size": "₹530 Cr",
+      "goal": "A reserve for the business, building up by ₹2 L a month so it is there when the business needs it",
+      "purpose": "The business may need this money at short notice, so it must not fall in value. Liquid funds hold loans of up to 91 days only, and money usually reaches the bank the next working day.",
+      "why": "One of the oldest liquid funds, run for the lowest risk: it lends only to the safest borrowers. Returns are slightly lower than bigger liquid funds, a fair price for safety with business money."
+    },
+    "Bank of India Liquid Fund": {
+      "kind": "Liquid fund",
+      "size": "₹2,300 Cr",
+      "why": "A steady, mid-sized liquid fund with no red flags in what it holds. It sits with a different fund house from the pots and the business reserve, so emergency money is kept apart from everything else."
+    },
+    "Invesco India Large & Mid Cap Fund": {
+      "kind": "Large & mid cap",
+      "why": "The core of the long-term money. It must hold at least 35% in India’s 100 largest companies and 35% in the next 150, mixing steadiness with growth."
+    },
+    "Parag Parikh Flexi Cap Fund": {
+      "kind": "Flexi cap",
+      "why": "Free to pick companies of any size, and can hold some shares outside India too. Known for a patient, long-term style."
+    },
+    "HDFC Flexi Cap Fund": {
+      "kind": "Flexi cap",
+      "why": "A second flexi cap from a different fund house, so the long-term result doesn’t rest on one fund manager’s choices."
+    },
+    "Bandhan Small Cap Fund": {
+      "kind": "Small cap",
+      "why": "Small companies can grow the fastest, but swing the most, so this is about a fifth of the long-term money, not more. One of the best-performing small cap funds over the last 5 years, and still reasonably priced (P/E about 15)."
+    },
+    "Invesco QQQ (Nasdaq-100, US)": {
+      "kind": "US index ETF",
+      "why": "Tracks the Nasdaq-100: the 100 largest non-financial companies on the US Nasdaq exchange, such as Apple, Microsoft and Nvidia. It adds a second country and the dollar. It starts at ₹20,000 a month and may rise as you get used to US investing."
+    }
+  },
+  "theme": "v2"
+}

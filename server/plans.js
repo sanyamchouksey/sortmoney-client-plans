@@ -25,12 +25,19 @@ async function setup(db) {
 const latest = (db, id) => db.prepare('SELECT data, version, updated_at FROM plans WHERE id = ?').bind(id).first();
 const copy = row => ({ version: row.version, savedAt: row.updated_at, data: JSON.parse(row.data) });
 
+/* Copies of a plan in the newer design: the first time a copy is opened, its online version starts as the
+   original's latest saved version; after that the two are saved separately. */
+const COPY_OF = { yashkarwa1: 'yashkarwa', drgauravsorted1: 'drgauravsorted' };
+
 export async function planData(request, env, id) {
   const db = env.PLANS;
   if (!db) return json({ error: 'Online saving is not set up.' }, 503);
   await setup(db);
 
   if (request.method === 'GET') {
+    if (COPY_OF[id] && !(await latest(db, id)))
+      await db.prepare('INSERT INTO plans (id, data, version, updated_at) SELECT ?, data, 1, ? FROM plans WHERE id = ? ON CONFLICT (id) DO NOTHING')
+        .bind(id, new Date().toISOString(), COPY_OF[id]).run();
     const row = await latest(db, id);
     return json(row ? copy(row) : { version: 0, savedAt: null, data: null });
   }

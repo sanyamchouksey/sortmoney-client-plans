@@ -11,5 +11,7 @@ import corporatesample from '@/clients/corporatesample.json';
 import yashkarwa from '@/clients/yashkarwa.json';
 import drgauravsorted from '@/clients/drgauravsorted.json';
 import lalitmausaji from '@/clients/lalitmausaji.json';
+import yashkarwa1 from '@/clients/yashkarwa1.json';             // yashkarwa in the newer design
+import drgauravsorted1 from '@/clients/drgauravsorted1.json';   // drgauravsorted in the newer design
 
-export const CLIENTS = { yashkarwa, drgauravsorted, lalitmausaji, corporatesample };
+export const CLIENTS = { yashkarwa, drgauravsorted, lalitmausaji, yashkarwa1, drgauravsorted1, corporatesample };

@@ -58,7 +58,7 @@ function notFound() {
 }
 
 /* plans in the new design use the name sortmoney (sort.money belongs to someone else); the rest change later */
-const NEW_NAME = new Set(['lalitmausaji']);
+const NEW_NAME = new Set(['lalitmausaji', 'yashkarwa1', 'drgauravsorted1']);
 function passwordPage(id, wrong) {
   const tool = Object.hasOwn(TOOLS, id) ? TOOLS[id] : null;
   const B = NEW_NAME.has(id) ? 'sortmoney' : 'sort.money';
