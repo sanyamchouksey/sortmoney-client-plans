@@ -31,21 +31,22 @@ function irr(value, months) { let lo = -0.9, hi = 1.5; for (let i = 0; i < 50; i
 const cache = new Map();
 /* funds: [{ share (0–1), ret, kind, name }]. Returns, for years 1..years, the spread of real rolling SIP returns
    around their middle: { dlo, dhi } in % a year, plus the number of periods it rests on. */
-export function spread(funds, years) {
-  const k = JSON.stringify([funds.map(f => [f.share, f.ret, f.kind, f.name]), years]);
+export function spread(funds, years, lump = false) {
+  const k = JSON.stringify([funds.map(f => [f.share, f.ret, f.kind, f.name]), years, lump]);
   if (cache.has(k)) return cache.get(k);
   const F = funds.filter(f => f.share > 0).map(f => ({ share: f.share, ix: indexOf(f), g: Math.pow(1 + (f.ret || 0) / 100, 1 / 12) }));
   const out = [null];
   for (let y = 1; y <= years; y++) {
     const M = Math.min(y, RANGE.maxYears) * 12, vals = [];
     for (let s = 0; s + M <= N; s++) {
-      const v = F.map(() => 0);
-      for (let t = 0; t < M; t++) { const r = MARKET.months[s + t]; for (let i = 0; i < F.length; i++) { const f = F[i]; v[i] = (v[i] + f.share) * (f.ix ? 1 + f.ix.reduce((a, [j, w]) => a + w * r[j], 0) : f.g); } }
+      const v = F.map(f => lump ? f.share : 0);   // a lump sum goes in once at the start; a SIP puts in ₹1 a month
+      for (let t = 0; t < M; t++) { const r = MARKET.months[s + t]; for (let i = 0; i < F.length; i++) { const f = F[i]; v[i] = (v[i] + (lump ? 0 : f.share)) * (f.ix ? 1 + f.ix.reduce((a, [j, w]) => a + w * r[j], 0) : f.g); } }
       vals.push(v.reduce((a, b) => a + b, 0));
     }
     vals.sort((a, b) => a - b);
-    const at = q => vals[Math.min(vals.length - 1, Math.floor(q * vals.length))], mid = irr(at(.5), M);
-    out.push({ dlo: irr(at(RANGE.lo), M) - mid, dhi: irr(at(RANGE.hi), M) - mid, periods: vals.length, years: M / 12 });
+    const ret = x => lump ? (Math.pow(x, 12 / M) - 1) * 100 : irr(x, M);
+    const at = q => vals[Math.min(vals.length - 1, Math.floor(q * vals.length))], mid = ret(at(.5));
+    out.push({ dlo: ret(at(RANGE.lo)) - mid, dhi: ret(at(RANGE.hi)) - mid, periods: vals.length, years: M / 12 });
   }
   // longer periods never spread wider than shorter ones did, so the band narrows smoothly over time
   for (let y = 2; y < out.length; y++) { out[y].dlo = Math.max(out[y].dlo, out[y - 1].dlo); out[y].dhi = Math.min(out[y].dhi, out[y - 1].dhi); }

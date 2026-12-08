@@ -22,5 +22,10 @@ export const PASSWORDS = {
     "salt": "c80d1e35b3acfe001e96f118302112af",
     "iterations": 30000,
     "hash": "4a0ff60494703130acd8696badab7631b48c46c5956681f181667a830b1ed55a"
+  },
+  "lalitmausaji": {
+    "salt": "82f97d4159f4a8297df0165adaf05886",
+    "iterations": 30000,
+    "hash": "1ecd7ce911446d7ef15ed463b51e834e0f8f5ca8d67856b344ec4cac65c9bb5e"
   }
 };

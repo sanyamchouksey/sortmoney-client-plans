@@ -10,7 +10,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { client } = await params;
   return {
-    title: `${CLIENTS[client].name} · financial plan · sort.money`,
+    title: CLIENTS[client].theme === 'v2' ? `${CLIENTS[client].name}, financial plan, sortmoney` : `${CLIENTS[client].name} · financial plan · sort.money`,
     robots: { index: false, follow: false }   // a client's plan never appears in search engines
   };
 }

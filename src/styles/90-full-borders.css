@@ -37,3 +37,7 @@
 .iv-table .t{border-top:1px solid var(--ink)}
 .fcols{border-bottom:1px solid var(--line)}
 @media(max-width:600px){.ctab.selected{padding-top:10px}}
+/* The greyed sample screens of investment-only plans (Dr Gaurav, Lalit Mausaji): headings and figures only.
+   Every explanation line under a heading, row or tile is hidden; the headings say enough. */
+.sample-screen small,.sample-screen .note,.sample-screen .sub,.sample-screen .foldfoot>span,.sample-screen .reviewmessage,
+.sample-screen .goalnotes,.sample-screen .nextstep,.sample-screen .hint,.sample-screen .gcap,.sample-screen .intro p{display:none!important}
