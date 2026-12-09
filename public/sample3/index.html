@@ -1,0 +1,1092 @@
+<!doctype html>
+<!-- sortmoney.co/sample3: review page built from home/redesign/sortmoney-home-v6.html (source: SortMomey/home/sample2, built from sample1).
+     Not linked from the site. Same ids as the home page, so /home/home.js runs it. -->
+<!-- v6 (side thread, soft corners) (soft corners): message order, single-line drawings, stitched pillars, more-to-it: reference-inspired layout, line cartoons, no black; built on the v2 pass on index.html (same content, ids and home.js). Compare before replacing. -->
+<!-- TODO(compliance): sortmoney is not SEBI-registered yet. Keep the footer disclosure; no "adviser" or registration claims until
+     SORT.REGISTERED is true in config.js. Have the final copy reviewed before each change. Source: SortMomey/home (from draft 11.html). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sortmoney | Andaaz guesses. Saarthi plans.</title>
+<meta name="description" content="See how looking at all your money together helps you decide what to spend, what to protect and what to change.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sortmoney.co/sample3">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="sortmoney | Plan your money as one picture">
+<meta property="og:description" content="See how looking at all your money together helps you decide what to spend, what to protect and what to change.">
+<meta property="og:image" content="https://sortmoney.co/home/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/home/pebbles.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* sortmoney home, v2: readability and colour pass.
+   One neutral slate ramp, purple only for identity and action, logo colours only where they mean
+   something (green better, pink worse, amber neutral), 7 type sizes, natural-height sections. */
+:root{
+  --font:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
+  /* Neutrals: one cool slate ramp built from the logo's ink */
+  --ink:#2a1e5c;      /* headings, key figures (14.7:1 on white) */
+  --ink-2:#4b4470;    /* body text (9:1) */
+  --ink-3:#625b84;    /* captions, labels, notes (5.7:1) */
+  --ink-4:#9a94b5;    /* chart outlines and placeholders only */
+  --paper:#ffffff;    /* page and cards */
+  --mist:#f5f4fa;     /* alternate section band (replaces the light purple) */
+  --line:#e6e3f0;     /* dividers and card borders */
+  --line-2:#cfcae2;   /* secondary buttons, switches */
+  --field:#8b84a8;    /* input borders (3.3:1) */
+  /* Brand purple: identity and action only */
+  --purple:#8629ec; --purple-hover:#7420d6; --purple-edge:#5b12b0;
+  --purple-tint:#f3edfd; --purple-line:#d9c8fa; --purple-soft:#c9b3f7;
+  --night:#260059; --night-2:#1c0045; --on-night:#d8cdf0; --on-night-2:#b7a6dc;
+  /* Meaning colours from the logo */
+  --green:#00e29a; --green-ink:#00784f; --green-tint:#e8f7f0; --green-line:#9fdcc3;  /* better, gain */
+  --pink:#ff2782;  --pink-ink:#c4004f;  --pink-tint:#fdeef4;  --pink-line:#f6b3cc;   /* worse, loss */
+  --amber:#ff9e1b; --amber-ink:#975400; --amber-tint:#fff4e5; --amber-line:#f7cf95;  /* neutral, waiting */
+  --cyan:#00b2d4;  /* pebble marker only */
+  --chrome-h:66px; --sect:96px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{margin:0;scroll-behavior:smooth;scroll-padding-top:var(--chrome-h)}
+body{margin:0;font:400 16px/1.65 var(--font);color:var(--ink-2);background:var(--paper);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;font-variant-numeric:lining-nums}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{color:var(--ink);text-wrap:balance}
+p{text-wrap:pretty}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px;width:100%}
+svg text{font-family:var(--font)}
+.callout b,.spec-cell b,.piccap b{font-variant-numeric:tabular-nums lining-nums}
+[hidden]{display:none!important}
+
+/* Header */
+.hdr{background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:66px}
+.logo{display:inline-flex;align-items:center;text-decoration:none;flex-shrink:0}
+.nav{display:flex;align-items:center;gap:2px}
+.nav>a:not(.btn),.ddbtn{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;font-size:14px;font-weight:500;color:var(--ink-2);background:none;border:0;border-bottom:2px solid transparent;text-decoration:none;cursor:pointer}
+.ddbtn::after{content:'';width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.nav>a:not(.btn):hover,.ddbtn:hover,.dd.open .ddbtn{color:var(--purple);border-bottom-color:var(--purple)}
+.dd{position:relative}
+.ddpanel{display:none;position:absolute;top:calc(100% + 8px);left:0;min-width:300px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 40px rgba(16,24,40,.12),0 2px 6px rgba(16,24,40,.06);padding:8px;z-index:50}
+.ddpanel::before{content:'';position:absolute;left:0;right:0;top:-10px;height:10px}
+.dd.open .ddpanel{display:grid}
+@media (hover:hover) and (min-width:1024px){.dd:hover .ddpanel{display:grid}}
+.ddpanel a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 12px;font-size:14px;font-weight:500;color:var(--ink);text-decoration:none}
+.ddpanel a:hover{background:var(--purple-tint);color:var(--purple)}
+.ddpanel em{font-style:normal;font-size:12px;font-weight:600;padding:2px 8px;background:var(--mist);color:var(--ink-3);border:1px solid var(--line)}
+.ddpanel em.paid{background:var(--amber-tint);color:var(--amber-ink);border-color:var(--amber-line)}
+.ddpanel.wide{left:auto;right:0;min-width:580px;grid-template-columns:1fr 1fr;column-gap:4px}
+.ddhead{grid-column:1/-1;margin:10px 12px 4px;font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.ddhead:first-child{margin-top:4px}
+.ddpanel a.soon{cursor:default}.ddpanel a.soon:hover{background:none;color:var(--ink)}
+.nav>.btn{white-space:nowrap;margin-left:10px}
+.menubtn{display:none;align-items:center;background:#fff;color:var(--ink);border:1px solid var(--line-2);box-shadow:0 3px 0 var(--line-2);padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer}
+@media (max-width:1023px){
+  .menubtn{display:inline-flex}
+  .nav{display:none;position:absolute;top:66px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgba(16,24,40,.12);flex-direction:column;align-items:stretch;padding:8px 24px 20px}
+  .hdr.open .nav{display:flex}
+  .nav>a:not(.btn),.ddbtn{width:100%;justify-content:space-between;padding:13px 2px;border-bottom:1px solid var(--line)}
+  .ddpanel,.ddpanel.wide{position:static;min-width:0;grid-template-columns:1fr;border:0;box-shadow:none;border-left:2px solid var(--line);margin:4px 0 8px 2px}
+  .ddpanel::before{display:none}
+  .nav>.btn{margin:16px 0 0}
+}
+
+/* Sections: natural height, even rhythm, two background tones */
+.screen-page{padding:var(--sect) 0;position:relative;border-top:1px solid var(--line)}
+.screen-page.first-page{border-top:0}
+.band,.pband.alt{background:var(--mist)}
+@media (max-width:899px){:root{--sect:64px}}
+@media print{.hdr,.page-dots{display:none!important}.screen-page{padding:24px 0;break-inside:avoid}}
+
+/* Page dots (wide screens) */
+.page-dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:35;display:none;flex-direction:column;gap:10px;padding:10px 8px;background:rgba(255,255,255,.92);border:1px solid var(--line)}
+@media (min-width:1280px){.page-dots{display:flex}}
+.page-dots a{width:8px;height:8px;background:var(--line-2);display:block;transition:background .15s,transform .15s}
+.page-dots a:hover{background:var(--ink-4)}
+.page-dots a.active{background:var(--purple);transform:scale(1.25)}
+
+/* Buttons: everything clickable is raised; nothing else is */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;background:var(--purple);color:#fff;font-size:15px;font-weight:600;line-height:1.2;text-decoration:none;border:1px solid var(--purple-edge);box-shadow:0 3px 0 var(--purple-edge);cursor:pointer;transition:background .15s,transform .08s,box-shadow .08s}
+.btn:hover{background:var(--purple-hover)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--purple-edge)}
+.btn.light{background:#fff;color:var(--ink);border:1px solid var(--line-2);box-shadow:0 3px 0 var(--line-2)}
+.btn.light:hover{border-color:var(--purple);color:var(--purple)}
+.btn.light:active{box-shadow:0 1px 0 var(--line-2)}
+.btn.on-purple{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.btn.on-purple:hover{background:rgba(255,255,255,.08);border-color:#fff}
+.btn.on-purple:active{box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.btn.sm{padding:10px 16px;font-size:14px}
+.arrow::after{content:'→';margin-left:2px}
+
+details.x{margin-top:22px}
+details.x>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;font-size:15px;font-weight:600;background:#fff;color:var(--ink);border:1px solid var(--line-2);box-shadow:0 3px 0 var(--line-2)}
+details.x>summary::-webkit-details-marker{display:none}
+details.x>summary:hover{border-color:var(--purple)}
+details.x>summary::after{content:'+';font-size:20px;line-height:1;font-weight:500;color:var(--purple)}
+details.x[open]>summary::after{content:'−'}
+details.x[open]>summary{background:var(--purple-tint);border-color:var(--purple-line);box-shadow:none}
+.xbody{border:1px solid var(--purple-line);border-top:0;padding:16px 18px;font-size:15px;line-height:1.65;color:var(--ink-2);background:#fff}
+
+.seg{display:inline-flex;border:1px solid var(--line-2);box-shadow:0 3px 0 var(--line-2);background:#fff}
+.seg button{border:0;padding:9px 16px;font-size:14px;font-weight:600;background:#fff;color:var(--ink-2);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line-2)}
+.seg button:hover:not(.on){background:var(--purple-tint);color:var(--purple)}
+.seg button.on{background:var(--purple);color:#fff}
+
+/* Hero */
+#page-hero{padding:120px 0 104px}
+@media (max-width:899px){#page-hero{padding:72px 0 64px}}
+.hero-bg{background:var(--paper)}
+.hero-grid{max-width:820px;margin:0 auto;text-align:center}
+.eyebrow{display:inline-block;margin-bottom:20px;font-size:14px;font-weight:600;letter-spacing:.01em;color:var(--purple)}
+.hero-text-col h1{font-size:clamp(40px,5.6vw,68px);line-height:1.03;letter-spacing:-.03em;font-weight:700}
+.hero-text-col h1 span{display:block;margin-top:16px;font-size:clamp(21px,2.5vw,29px);line-height:1.25;letter-spacing:-.01em;font-weight:600;color:var(--purple)}
+.hero-sub{margin:24px auto 0;max-width:54ch;font-size:18px;line-height:1.65;color:var(--ink-2)}
+.hero-sub strong{color:var(--ink);font-weight:600}
+.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:34px}
+.spec-strip{display:grid;grid-template-columns:repeat(3,1fr);max-width:680px;margin:48px auto 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:left}
+.spec-cell{padding:16px 18px}
+.spec-cell+.spec-cell{border-left:1px solid var(--line)}
+.spec-cell small{display:block;font-size:13px;font-weight:500;color:var(--ink-3)}
+.spec-cell b{display:block;margin-top:2px;font-size:15px;font-weight:600;color:var(--ink)}
+.scroll-cue{display:inline-flex;align-items:center;gap:6px;margin-top:28px;font-size:14px;font-weight:600;color:var(--purple);text-decoration:none}
+.scroll-cue:hover{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:599px){.spec-strip{grid-template-columns:1fr}.spec-cell+.spec-cell{border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:599px){.hero-cta{flex-direction:column;align-items:stretch;max-width:380px;margin-left:auto;margin-right:auto}}
+
+/* Section heads */
+.page2-head{text-align:center;max-width:720px;margin:0 auto 32px}
+.sec-kicker{margin-bottom:10px;font-size:14px;font-weight:600;letter-spacing:.01em;color:var(--purple)}
+.sec-title{font-size:clamp(28px,3.2vw,40px);font-weight:700;line-height:1.12;letter-spacing:-.025em}
+.sec-sub{margin-top:12px;max-width:56ch;font-size:18px;line-height:1.6;color:var(--ink-2)}
+
+/* The big picture */
+.hero-card{background:#fff;border:1px solid var(--line);padding:20px 24px 22px}
+.hero-card.large{max-width:780px;margin:0 auto}
+.hero-card-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.hero-card-label{font-size:14px;font-weight:600;color:var(--ink-3)}
+.hero-card svg{display:block;width:100%;height:auto;max-width:480px;margin:0 auto}
+.piccap{margin-top:12px;min-height:24px;text-align:center;font-size:15px;color:var(--ink-2)}
+.piccap b{color:var(--ink);font-weight:600}
+.pillar-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:900px;margin:28px auto 0}
+.pillar-bar a{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;background:#fff;border:1px solid var(--line-2);box-shadow:0 3px 0 var(--line-2);transition:transform .08s,box-shadow .08s,border-color .15s}
+.pillar-bar a b{color:var(--purple);font-weight:700}
+.pillar-bar a:hover{border-color:var(--purple)}
+.pillar-bar a:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line-2)}
+.pillar-bar i{width:10px;height:10px;display:inline-block;flex-shrink:0}
+
+/* Animated picture (unchanged behaviour) */
+.blk{transform-box:fill-box;transform-origin:center;transition:transform .85s cubic-bezier(.3,.75,.25,1) var(--d,0s)}
+.mh.before .blk{transform:var(--b)}
+.link{transition:opacity .45s ease .65s}.mh.before .link{opacity:0;transition-delay:0s}
+.goal rect{transition:fill .4s ease .75s}.mh.before .goal rect{fill:#f0eef6;transition-delay:0s}
+.ground{opacity:0;transition:opacity .4s}.mh.before .ground{opacity:1}
+.ptag{opacity:0;transition:opacity .35s ease var(--t,1.1s)}.mh.before .ptag{opacity:0!important}.mh:not(.before) .ptag{opacity:1}
+.vb,.va{transition:opacity .35s ease .6s}.va{opacity:1}.vb{opacity:0}.mh.before .vb{opacity:1}.mh.before .va{opacity:0}
+.flow{stroke-dasharray:6 10;opacity:0}.mh:not(.before) .flow{opacity:1;transition:opacity .3s ease .9s;animation:flow 1s linear .9s infinite}
+@media (prefers-reduced-motion:reduce){.mh:not(.before) .flow{animation:none}}
+@keyframes flow{to{stroke-dashoffset:-16}}
+
+/* The five pillars */
+.pband{background:var(--paper)}
+.pgrid{display:grid;gap:40px;align-items:center}
+@media (min-width:900px){.pgrid{grid-template-columns:1fr 1.05fr;gap:64px}.pband.flip .pvis{order:-1}}
+.phead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.pnum{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.pnum::before{content:'';width:10px;height:10px;background:var(--peb,var(--purple))}
+.ptag-name{padding-left:12px;border-left:1px solid var(--line-2);font-size:15px;font-weight:600;color:var(--ink)}
+.ptag-name b{color:var(--purple);font-weight:700}
+.pline{margin-bottom:20px;font-size:clamp(28px,3vw,40px);font-weight:700;line-height:1.12;letter-spacing:-.025em}
+.callout{margin-bottom:24px;padding:2px 0 2px 18px;border-left:3px solid var(--purple)}
+.callout b{display:block;font-size:22px;font-weight:700;line-height:1.25;color:var(--ink)}
+.callout b.gain{color:var(--green-ink)}
+.callout span{display:block;margin-top:4px;font-size:15px;color:var(--ink-3)}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:16px;color:var(--ink-2)}
+.pts li{display:grid;grid-template-columns:18px 1fr;gap:12px;align-items:start}
+.pts li::before{content:'';width:18px;height:18px;margin-top:3px;background:no-repeat center/18px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3.5 9.5l3.6 3.6L14.5 5.6' fill='none' stroke='%2300784f' stroke-width='2.2' stroke-linecap='square'/%3E%3C/svg%3E")}
+.pbtn{margin-top:26px}
+.pvis{background:#fff;border:1px solid var(--line);padding:28px 24px}
+.pvis svg{display:block;width:100%;height:auto;max-width:440px;margin:0 auto}
+@media (max-width:599px){.pvis{padding:18px 12px}.hero-card{padding:16px 12px 18px}}
+
+/* Who is on your side */
+.cmp-card{margin-top:32px;background:#fff;border:1px solid var(--line)}
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr}
+@media (min-width:860px){.cmp-grid{grid-template-columns:230px 1fr 1fr}}
+.cmp-h{padding:16px 20px;border-bottom:1px solid var(--line);font-size:15px;font-weight:600;color:var(--ink)}
+.cmp-h:first-child{font-size:13px;font-weight:500;color:var(--ink-3)}
+.cmp-col-a,.cmp-col-b{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:16px 20px;border-bottom:1px solid var(--line);border-left:1px solid var(--line)}
+.cmp-col-a b,.cmp-col-b b{font-size:16px;color:var(--ink)}
+.cmp-col-b{background:var(--green-tint);box-shadow:inset 0 3px 0 var(--green-ink)}
+.cmp-badge{display:inline-block;padding:2px 8px;background:#fff;font-size:12px;font-weight:600}
+.cmp-badge.pink{color:var(--pink-ink);border:1px solid var(--pink-line)}
+.cmp-badge.green{color:var(--green-ink);border:1px solid var(--green-line)}
+.cmp-cell{padding:16px 20px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);font-size:15px;line-height:1.55;color:var(--ink-3)}
+.cmp-cell.good{color:var(--ink-2)}
+.cmp-cell b{color:var(--ink);font-weight:600}
+.cmp-cell .no,.cmp-cell .yes{font-weight:700;margin-right:6px}
+.cmp-cell .no{color:var(--pink-ink)}
+.cmp-cell .yes{color:var(--green-ink)}
+@media (max-width:859px){
+  .cmp-h{grid-column:1/-1;padding:12px 16px;background:var(--mist)}
+  .cmp-h:first-child{display:none}
+  .cmp-col-a,.cmp-cell:not(.good){border-left:0}
+  .cmp-col-a,.cmp-col-b,.cmp-cell{padding:14px 16px;font-size:14.5px}
+}
+.fee-grid{display:grid}
+@media (min-width:760px){.fee-grid{grid-template-columns:repeat(3,1fr)}}
+.fee-card{padding:20px 22px}
+.fee-card+.fee-card{border-top:1px solid var(--line)}
+@media (min-width:760px){.fee-card+.fee-card{border-top:0;border-left:1px solid var(--line)}}
+.fee-card small{display:block;margin-bottom:6px;font-size:13px;font-weight:600;color:var(--purple)}
+.fee-card b{display:block;margin-bottom:4px;font-size:16px;font-weight:700;color:var(--ink)}
+.fee-card p{font-size:15px;color:var(--ink-3)}
+
+/* Early access */
+.early-band{background:var(--night);color:#fff;border-top:0}
+.early-grid{display:grid;gap:40px;align-items:center}
+@media (min-width:860px){.early-grid{grid-template-columns:1fr 1fr;gap:64px}}
+.early-kicker{margin-bottom:10px;font-size:14px;font-weight:600;color:var(--purple-soft)}
+.early-band h2{color:#fff;font-size:clamp(28px,3.2vw,40px);font-weight:700;line-height:1.1;letter-spacing:-.025em}
+.early-band p{margin-top:14px;max-width:44ch;font-size:18px;line-height:1.6;color:var(--on-night)}
+.early-form{background:#fff;color:var(--ink);padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.early-form label{display:block;margin-bottom:6px;font-size:14px;font-weight:600;color:var(--ink)}
+.early-form input,.early-form select{width:100%;margin-bottom:18px;padding:12px 14px;background:#fff;color:var(--ink);border:1px solid var(--field);font-size:16px}
+.early-form input::placeholder{color:var(--ink-4)}
+.early-form input:focus,.early-form select:focus{outline:2px solid var(--purple);outline-offset:0;border-color:var(--purple)}
+.early-form .btn{width:100%}
+.early-form p{color:inherit}
+.ok{margin-top:12px;font-size:15px;font-weight:600;color:var(--green-ink)!important}
+.err{margin-top:12px;font-size:14px;font-weight:600;color:var(--pink-ink)!important}
+
+footer{background:var(--night-2);color:var(--on-night-2);padding:36px 0 44px;font-size:14px;line-height:1.6;border-top:1px solid rgba(255,255,255,.08)}
+footer .links{display:flex;flex-wrap:wrap;gap:10px 28px;margin-bottom:14px}
+footer a{color:#fff;font-size:14px;font-weight:600;text-decoration:none}
+footer a:hover{text-decoration:underline;text-underline-offset:3px}
+footer p{max-width:80ch}
+
+/* ---- v3: reference-inspired layer ---- */
+.hero-bg{background:linear-gradient(135deg,#6a1fe0 0%,#4512a8 48%,#2b0a72 100%);color:#fff;border-top:0}
+#page-hero{padding:96px 0 88px;overflow:hidden}
+.hero-grid{max-width:none;display:grid;gap:40px;align-items:center;text-align:left}
+@media (min-width:960px){.hero-grid{grid-template-columns:1.12fr .88fr;gap:56px}}
+.hero-text-col h1{color:#fff;font-size:clamp(40px,5.2vw,66px)}
+.hero-text-col h1 span{color:#d9c8ff}
+.eyebrow{color:#e2d6ff}
+.hero-sub{margin:22px 0 0;color:#e6dcff}
+.hero-sub strong{color:#fff}
+.hero-cta{justify-content:flex-start}
+#page-hero .btn{background:#fff;color:#4512a8;border-color:#fff;box-shadow:0 3px 0 rgba(20,0,60,.35)}
+#page-hero .btn:hover{background:#f3edfd}
+#page-hero .btn.light{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+#page-hero .btn.light:hover{background:rgba(255,255,255,.1);color:#fff}
+#page-hero .spec-strip{margin:40px 0 0;border-color:rgba(255,255,255,.22)}
+#page-hero .spec-cell+.spec-cell{border-color:rgba(255,255,255,.22)}
+#page-hero .spec-cell small{color:#e2d6ff}
+#page-hero .spec-cell b{color:#fff}
+#page-hero .scroll-cue{color:#fff}
+.hero-art{position:relative;max-width:440px;margin:0 auto;width:100%;color:#fff}
+.hero-toon{display:block;width:100%;height:auto}
+.hero-chip{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;box-shadow:0 14px 32px rgba(20,0,60,.28);white-space:nowrap}
+.hero-chip i{width:22px;height:22px;display:grid;place-items:center;background:var(--green-tint);color:var(--green-ink);font-style:normal;font-size:13px;font-weight:700}
+.hero-chip.c1{top:8%;left:-6%}.hero-chip.c2{top:60%;right:-6%}.hero-chip.c3{bottom:3%;left:-4%}
+@media (max-width:959px){.hero-art{max-width:340px}.hero-chip{font-size:13px}.hero-chip.c1{left:0}.hero-chip.c2{right:0}}
+@media (max-width:599px){.hero-cta{margin-left:0;max-width:none}}
+
+.feel-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.feel-card{display:flex;flex-direction:column;gap:12px;padding:22px 22px 20px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s,border-color .15s}
+.feel-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(42,30,92,.10);border-color:var(--purple-line)}
+.feel-card .toon{width:112px;height:112px;color:var(--ink)}
+.feel-card p{font-size:18px;font-weight:600;line-height:1.4;color:var(--ink);flex:1}
+.feel-card span{font-size:14px;font-weight:600;color:var(--ink-3)}
+.feel-card span b{color:var(--purple)}
+.feel-card em{font-style:normal;color:var(--purple)}
+#feel{background:var(--paper)}
+
+.ptoon{width:96px;height:96px;display:block;margin:0 0 10px -6px;color:var(--ink)}
+
+/* corners: one switch */
+.btn,.seg,.pillar-bar a,details.x>summary,.menubtn,.early-form input,.early-form select,.hero-chip{border-radius:var(--r-sm)}
+.seg{overflow:hidden}
+.hero-card,.pvis,.cmp-card,.early-form,.feel-card,.ddpanel,.page-dots{border-radius:var(--r)}
+.cmp-card{overflow:hidden}
+.ddpanel em,.cmp-badge,.hero-chip i,.page-dots a{border-radius:var(--r-pill)}
+.ddpanel a{border-radius:var(--r-xs)}
+details.x[open]>summary{border-radius:var(--r-sm) var(--r-sm) 0 0}
+.xbody{border-radius:0 0 var(--r-sm) var(--r-sm)}
+.pnum::before,.pillar-bar i{border-radius:var(--r-peb)}
+:root{--r:20px;--r-sm:12px;--r-xs:8px;--r-pill:999px;--r-peb:50%}
+
+/* ---- v4 ---- */
+.pvis svg :is(rect,path,circle,ellipse),#pic :is(rect,path,circle){stroke-linecap:round;stroke-linejoin:round}
+.pvis svg rect:not(pattern rect),#pic rect,.hero-card svg rect{rx:7px}
+.resolve{background:linear-gradient(135deg,#4512a8,#2b0a72);color:#fff;border-top:0}
+.resolve-in{display:grid;gap:32px;align-items:center;max-width:980px}
+@media (min-width:860px){.resolve-in{grid-template-columns:220px 1fr;gap:56px}}
+.resolve-toon{width:200px;height:200px;color:#fff;margin:0 auto}
+.resolve h2{color:#fff;font-size:clamp(32px,4vw,52px);line-height:1.08;letter-spacing:-.03em}
+.resolve p{margin-top:14px;font-size:18px;line-height:1.6;color:#e6dcff;max-width:52ch}
+.resolve-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px!important}
+.resolve .btn{background:#fff;color:#4512a8;border-color:#fff;box-shadow:0 3px 0 rgba(20,0,60,.35)}
+.resolve .btn.light{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+
+.stitched{position:relative}
+.stitch{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+.stitched .pgrid{position:relative;z-index:2}
+.stitched .ptoon{position:relative;z-index:3;background:transparent}
+@media (max-width:899px){.stitch{display:none}}
+
+.more-grid{display:grid;gap:16px}
+@media (min-width:900px){.more-grid{grid-template-columns:repeat(6,1fr)}.more-card{grid-column:span 2}.more-card.wide{grid-column:span 3}}
+.more-card{display:flex;gap:18px;align-items:flex-start;padding:22px;background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+.more-card .toon.sm{width:84px;height:84px;flex-shrink:0;color:var(--ink)}
+.more-card h3{font-size:18px;line-height:1.3;margin-bottom:6px}
+.more-card h3 em{font-style:normal;font-size:12px;font-weight:600;padding:2px 8px;margin-left:6px;vertical-align:2px;background:var(--amber-tint);color:var(--amber-ink);border:1px solid var(--amber-line);border-radius:var(--r-pill);white-space:nowrap}
+.more-card p{font-size:15px;line-height:1.6;color:var(--ink-2)}
+
+.promise-grid{display:grid;gap:16px;max-width:980px;margin:0 auto}
+@media (min-width:860px){.promise-grid{grid-template-columns:1fr 1fr}}
+.promise{padding:26px 28px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.promise.yes{border-top:3px solid var(--green-ink)}.promise.no{border-top:3px solid var(--amber)}
+.promise h3{font-size:20px;margin-bottom:12px}
+.promise ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.promise li{position:relative;padding-left:28px;font-size:16px;line-height:1.55;color:var(--ink-2)}
+.promise li::before{content:'';position:absolute;left:2px;top:9px;width:14px;height:7px;border-left:2.5px solid var(--green-ink);border-bottom:2.5px solid var(--green-ink);transform:rotate(-45deg)}
+.promise.no li::before{width:12px;height:0;top:12px;border-left:0;border-bottom:2.5px solid var(--amber-ink);transform:none}
+
+.pts li{display:block!important;position:relative;padding-left:30px}
+.pts li::before{position:absolute;left:0;top:0}
+.pts strong,.hero-sub strong,.cmp-cell strong{color:var(--ink);font-weight:600}
+@media print{.screen-page{break-before:page}.screen-page.first-page{break-before:auto}.stitch,.thread-top{display:none}}
+.thread-top{z-index:4}
+
+/* ---- v6 ---- */
+.ptag-name{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.ptag-name b{color:var(--peb-ink,var(--purple))}
+.pnum{font-size:15px}
+.promise.yes,.promise.no{border-top:1px solid var(--line)}
+.promise h3{display:flex;align-items:center;gap:10px}
+.promise.yes h3::before,.promise.no h3::before{content:'';width:10px;height:10px;border-radius:var(--r-peb);background:var(--green)}
+.promise.no h3::before{background:var(--amber)}
+.hero-bg{background:radial-gradient(900px 520px at 82% 18%,rgba(201,179,247,.22),transparent 62%),linear-gradient(160deg,#4a3d8c 0%,#3b2f78 55%,#30266a 100%)!important}
+.resolve{background:radial-gradient(700px 420px at 15% 30%,rgba(201,179,247,.18),transparent 60%),linear-gradient(160deg,#4a3d8c,#30266a)!important}
+#page-hero .btn{color:#3b2f78}
+.resolve .btn{color:#3b2f78}
+.sorted-vis{max-width:860px;margin:0 auto;padding:32px 28px}
+.sorted-vis svg{max-width:680px!important}
+#sorted{background:var(--paper)}
+@media (max-width:599px){.sorted-vis{padding:16px 8px}}
+
+/* ---- sample1: pages, boxes and the thread ---- */
+/* backgrounds alternate so each page ends cleanly: hero, white, mist, white, mist, white (pillars), mist, white, night */
+#resolve{background:var(--paper)}
+/* hero: the commission line stays on one line */
+.spec-cell{padding:14px 16px}
+.spec-cell b{white-space:nowrap}
+@media (min-width:600px) and (max-width:959px){.spec-strip{max-width:none}}
+
+/* 03 not your fault */
+.fault-grid{display:grid;gap:18px;margin-top:36px}
+@media (min-width:860px){.fault-grid{grid-template-columns:repeat(3,1fr)}}
+.fault-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px 24px 26px}
+.fault-card .toon{display:block;width:92px;height:92px;margin:0 0 14px -6px;color:var(--ink)}
+.fault-tag{display:inline-block;margin-bottom:12px;padding:3px 11px;font-size:13px;font-weight:600;color:var(--pink-ink);background:var(--pink-tint);border-radius:var(--r-pill)}
+.fault-card h3{font-size:19px;line-height:1.3;margin-bottom:8px}
+.fault-card p{font-size:15.5px;line-height:1.65;color:var(--ink-2)}
+
+/* 04 built around your real life */
+.story-grid{display:grid;gap:36px;align-items:center}
+@media (min-width:860px){.story-grid{grid-template-columns:.95fr 1.05fr;gap:64px}}
+.story-art{background:var(--mist);border-radius:var(--r);padding:28px}
+.story-art svg{display:block;width:100%;max-width:380px;height:auto;margin:0 auto}
+.story-quote{font-size:clamp(30px,3.6vw,46px);line-height:1.1;letter-spacing:-.03em;margin-bottom:18px}
+.story-text{font-size:18px;line-height:1.65;color:var(--ink-2);max-width:46ch}
+
+/* 06 to 11: five boxes, each open on the left; one dotted thread flows down through all of them into "Your money, sorted" */
+.stitched{background:var(--paper)}
+.stitched .screen-page{background:transparent;border-top:0;padding:20px 0}
+.stitched .screen-page:first-child{padding-top:var(--sect);border-top:1px solid var(--line)}
+.stitched .screen-page:last-child{padding-bottom:var(--sect)}
+.pbox{position:relative;background:#fff;border:1.5px solid var(--line-2);border-left:0;border-radius:0 var(--r) var(--r) 0;padding:44px 44px 44px 60px}
+.pbox::before{content:'';position:absolute;left:-1.5px;top:-20px;bottom:-20px;width:3px;background:repeating-linear-gradient(to bottom,#9b6cf0 0 9px,transparent 9px 17px);background-size:3px 17px;animation:thread 1.2s linear infinite}
+.stitched .screen-page:first-child .pbox::before{top:0}
+.pbox.last::before{bottom:auto;height:calc(50% + 20px)}
+.pbox.last::after{content:'';position:absolute;left:-10px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--purple);box-shadow:0 0 0 7px var(--purple-tint)}
+@keyframes thread{to{background-position:0 17px}}
+@media (prefers-reduced-motion:reduce){.pbox::before{animation:none}}
+.pnode{position:absolute;left:-11px;top:48px;width:22px;height:22px;border-radius:50%;background:#fff;border:3.5px solid var(--peb,var(--purple));z-index:2}
+.pbox .pvis{border:0;background:var(--mist)}
+.pbox.last .page2-head{margin-bottom:24px}
+.pbox.last .sorted-vis{background:transparent;padding:8px 0 0}
+.sorted-vis svg.tall{display:none}
+@media (max-width:640px){.sorted-vis svg.wide{display:none}.sorted-vis svg.tall{display:block;max-width:360px!important}}
+
+#page-hero .hero-sub strong{color:#fff}
+@media (max-width:599px){#page-hero .spec-cell{padding:10px 14px}}
+/* phones and tablets */
+@media (max-width:899px){
+  .stitched .screen-page{padding:14px 0}
+  .pbox{padding:30px 20px 28px 30px}
+  .pbox::before{top:-14px;bottom:-14px}
+  .pbox.last::before{height:calc(50% + 14px)}
+  .pnode{top:32px}
+  .pgrid{gap:24px}
+  .ptoon{width:80px;height:80px}
+  .pline{font-size:28px}
+  .callout b{font-size:20px}
+  .story-art{padding:18px}
+  .story-text{font-size:17px}
+}
+@media (max-width:599px){
+  .wrap{padding:0 18px}
+  #page-hero{padding:56px 0 60px}
+  .hero-text-col h1{font-size:40px}
+  .hero-sub,.sec-sub{font-size:17px}
+  .hero-art{max-width:300px}
+  .hero-chip{font-size:12.5px;padding:8px 10px}
+  .hero-chip.c1{left:-2%}.hero-chip.c2{right:-2%}
+  .spec-strip{margin-top:32px}
+  .feel-card{flex-direction:row;align-items:center;gap:14px;padding:16px}
+  .feel-card .toon{width:76px;height:76px;flex-shrink:0}
+  .feel-card p{font-size:16px}
+  .feel-card span{display:none}
+  .fault-card{padding:20px}
+  .hero-card-top{justify-content:center}
+  .pillar-bar a{padding:9px 12px;font-size:13.5px}
+  .more-card{padding:18px;gap:14px}
+  .more-card .toon.sm{width:64px;height:64px}
+  .early-form{padding:22px}
+  .pbox{padding:26px 16px 24px 26px}
+}
+
+/* ---- sample2 ---- */
+/* compact pillars: two boxes to a screen; one dotted thread (drawn by the script below) runs down their open sides */
+.pgroup{background:var(--paper)}
+.stitched{position:relative}
+.stitched .screen-page{padding:28px 0}
+.stitched .screen-page:first-child{padding-top:40px}
+.stitched .screen-page:last-child{padding-bottom:40px}
+.stitched .screen-page+.screen-page{border-top:0}
+.pstack{display:grid;gap:22px}
+.pbox{padding:26px 34px 26px 46px}
+.pbox::before{display:none}
+.stitched::before{content:'';position:absolute;z-index:1;left:var(--tx,-99px);top:var(--t0,0);height:var(--th,0);width:3px;margin-left:-1.5px;background:repeating-linear-gradient(to bottom,#9b6cf0 0 9px,transparent 9px 17px);background-size:3px 17px;animation:thread 1.2s linear infinite;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.stitched::before{animation:none}}
+.pnode{top:30px}
+.pbox .pgrid{gap:36px}
+@media (min-width:900px){.pbox .pgrid{grid-template-columns:1.1fr .9fr}.pbox.flip .pvis{order:-1}.pbox.flip .pgrid{grid-template-columns:.9fr 1.1fr}}
+.pbox .phead{margin-bottom:8px}
+.pbox .pline{font-size:clamp(24px,2.3vw,30px);margin-bottom:12px}
+.pbox .callout{margin-bottom:12px}
+.pbox .callout b{font-size:19px}
+.pbox .callout span{font-size:14px;margin-top:2px}
+.pbox .pts{gap:6px;font-size:15px}
+.pbox .pvis{padding:14px}
+.pbox .pvis svg{max-height:190px}
+.pbox .seg{margin-bottom:0}
+.pbox .pbtn{margin-top:14px}
+.pacts{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;margin-top:14px}
+.pacts details.x{margin:0;flex:1 1 220px}
+.pacts details.x>summary{padding:9px 14px;font-size:14px}
+.pacts .pbtn{margin:0}
+.pbox.last{padding-top:22px;padding-bottom:22px}
+.pbox.last .page2-head{margin-bottom:8px}
+.pbox.last .sec-title{font-size:clamp(24px,2.4vw,32px)}
+.pbox.last .sec-sub{margin-top:6px;font-size:16px}
+.pbox.last .sorted-vis svg.wide{max-width:560px!important}
+
+/* start today */
+#start{background:var(--paper)}
+.tool-group{margin:22px 0 12px;font-size:15px;font-weight:700;color:var(--ink-3)}
+.tool-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.tool-card{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:var(--r);color:var(--ink-2);text-decoration:none;transition:border-color .15s,transform .15s,box-shadow .15s}
+a.tool-card:hover{border-color:var(--purple-line);transform:translateY(-2px);box-shadow:0 12px 26px rgba(42,30,92,.08)}
+.tool-card svg{width:58px;height:58px;flex-shrink:0;color:var(--ink)}
+.tool-card h4{margin:2px 0 2px;font-size:16px;color:var(--ink)}
+.tool-card p{font-size:14px;line-height:1.5}
+.tool-tag{display:inline-block;margin-top:8px;padding:2px 9px;font-size:12px;font-weight:600;border-radius:var(--r-pill)}
+.tool-tag.free{background:var(--green-tint);color:var(--green-ink)}
+.tool-tag.paid{background:var(--amber-tint);color:var(--amber-ink)}
+.tool-tag.price{background:var(--purple);color:#fff}
+.tool-tag.soon{background:var(--mist);color:var(--ink-3);border:1px solid var(--line)}
+.tool-card.off{background:var(--mist)}
+
+/* pillar pages: lilac outside, white boxes, each picture in its pillar's own tint */
+.pgroup{background:#efe8fc}
+.stitched{background:#efe8fc}
+.pbox{border-color:#d9c8fa;box-shadow:0 10px 30px rgba(91,18,176,.07)}
+#investment .pvis{background:#fff4e5}
+#retirement .pvis{background:#e6f9fd}
+#taxes .pvis{background:#f3edfd}
+#cashflow .pvis{background:#fdeef4}
+#money .pvis{background:#e8f7f0}
+#sorted .sorted-vis{background:transparent}
+/* neighbours stay plain so the lilac pages stand out */
+#page-visual,#more{background:var(--paper)}
+#start{background:var(--mist)}
+#promise{background:var(--paper)}
+/* page breaks: on a laptop or bigger, each page fills one screen and scrolling settles on it */
+@media (min-width:900px) and (min-height:620px){
+  html{scroll-snap-type:y proximity}
+  .screen-page{min-height:calc(100svh - var(--chrome-h));display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;padding-top:36px;padding-bottom:36px}
+  .stitched .screen-page,.stitched .screen-page:first-child,.stitched .screen-page:last-child{padding-top:24px;padding-bottom:24px}
+  #page-hero{padding-top:40px;padding-bottom:40px}
+  #page-visual .page2-head{margin-bottom:14px}
+  #page-visual .hero-card{padding:12px 20px 14px}
+  #page-visual .hero-card-top{padding-bottom:10px;margin-bottom:8px}
+  #pic{width:auto!important;max-width:100%;height:clamp(200px,calc(100svh - var(--chrome-h) - 340px),424px)!important}
+  #page-visual .piccap{margin-top:6px}
+  #page-visual .pillar-bar{margin-top:16px}
+  .more-card{padding:18px}
+}
+@media (max-width:899px){
+  .pbox{padding:24px 18px 24px 28px}
+  .pnode{top:24px}
+  .tool-grid{grid-template-columns:1fr}
+}
+@media (max-width:599px){.pbox{padding:22px 16px 22px 26px}}
+
+/* ===================== sample3: the story ===================== */
+:root{--line-purple:#8629ec}
+main#story{position:relative}
+/* the page-long line: one stroke from Saarthi's pen to the waitlist, drawn as you scroll */
+.lifeline{position:absolute;left:0;top:0;width:100%;z-index:1;pointer-events:none;overflow:visible}
+.lifeline path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lifeline .base{stroke:#e4d8fb;stroke-width:2;stroke-dasharray:2 9}
+.lifeline .drawn{stroke:var(--line-purple);stroke-width:3}
+.lifeline .tip{fill:var(--line-purple);opacity:0;transition:opacity .2s;filter:drop-shadow(0 0 6px rgba(134,41,236,.55))}
+.lp{position:absolute;width:2px;height:2px;pointer-events:none}
+.sec-kicker{position:relative}
+.sec-kicker .lp{left:-24px;top:50%}
+.pend{left:0;top:50%}
+.fend{left:-14px;top:50%}
+.who{position:relative;padding-right:16%}
+.hcap{right:9.57%;bottom:-18px}
+.asks{position:relative}
+.agut{left:-24px;top:22%}
+.story-art{position:relative!important;z-index:2}
+.rgap{right:-32px;top:30%}
+.tool-group{position:relative}
+.tgut{left:-24px;top:50%}
+@media (min-width:860px){.early-band .early-form{order:-1}}
+.saarthi-pts{margin:0 auto 22px}
+.pnode{z-index:3}
+.fault-card,.ask,.tool-card,.promise,.early-form{position:relative;z-index:2}
+.pstack .pbox{z-index:auto}
+
+/* hero */
+#hero3{background:radial-gradient(760px 420px at 78% 30%,rgba(201,179,247,.22),transparent 65%),var(--paper)}
+.h3grid{display:grid;gap:36px;align-items:center}
+@media (min-width:960px){.h3grid{grid-template-columns:.95fr 1.05fr;gap:48px}}
+.eyebrow3{display:inline-block;margin-bottom:18px;font-size:14px;font-weight:600;color:var(--purple)}
+.h3text h1{font-size:clamp(38px,4.1vw,56px);line-height:1.04;letter-spacing:-.03em}
+.h3text h1 span{color:var(--purple)}
+.hero-sub3{margin-top:20px;max-width:46ch;font-size:18px;line-height:1.6;color:var(--ink-2)}
+.hero-sub3 strong{color:var(--ink);font-weight:600}
+.hero-cta3{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.h3text .spec-strip{margin:34px 0 0;max-width:600px}
+.h3art{margin:0}
+.hero-duo{display:block;width:100%;height:auto;max-width:580px;margin:0 auto}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:580px;margin:6px auto 0;text-align:center}
+.who b{display:block;font-size:19px;color:var(--ink)}
+.who span{display:block;font-size:15px;color:var(--ink-2)}
+.who em{display:block;margin-top:2px;font-style:normal;font-size:13px;color:var(--ink-3)}
+.w-a b{color:var(--pink-ink)}.w-s b{color:var(--green-ink)}
+
+/* why Andaaz guesses */
+.sidehead{display:flex;gap:28px;align-items:center}
+.face{width:64px;height:64px;flex-shrink:0;color:var(--ink)}
+.face.big{width:132px;height:132px}
+.fault-card .quote{margin:0 0 8px;font-size:16px;font-weight:600;color:var(--ink);font-style:italic}
+
+/* meet Saarthi */
+.asks{display:grid;gap:18px;align-items:center;margin-top:8px}
+@media (min-width:900px){.asks{grid-template-columns:1fr 300px 1fr}}
+.askcol{display:grid;gap:16px}
+.ask{display:flex;gap:14px;align-items:center;padding:14px 18px;background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+.ask .toon{width:72px;height:72px;flex-shrink:0;color:var(--ink)}
+.ask p{font-size:17px;font-weight:600;color:var(--ink);line-height:1.35}
+.askme svg{display:block;width:100%;max-width:300px;height:auto;margin:0 auto}
+.saarthi-pts{list-style:none;margin:22px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;font-size:16px;font-weight:600;color:var(--ink)}
+.saarthi-pts li{display:flex;align-items:center;gap:8px}
+.saarthi-pts li::before{content:'';width:16px;height:16px;background:no-repeat center/16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3.5 9.5l3.6 3.6L14.5 5.6' fill='none' stroke='%2300784f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+
+/* five money moments */
+.pgroup{background:#efe8fc}
+.moment{padding:24px 30px 24px 44px}
+.mtop{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:14px}
+.mtop .phead{margin:0}
+.mtitle{font-size:clamp(22px,2.1vw,27px);line-height:1.15;letter-spacing:-.02em}
+.chat{display:grid;gap:14px}
+@media (min-width:900px){.chat{grid-template-columns:1fr 1fr;gap:20px}}
+.say{display:flex;gap:12px;align-items:flex-start}
+.bubble{position:relative;flex:1;margin:0;padding:12px 16px 13px;border-radius:16px;font-size:15.5px;line-height:1.5;color:var(--ink)}
+.bubble b{display:block;margin-bottom:2px;font-size:13px}
+.say.guess .bubble{background:var(--pink-tint);border:1px solid var(--pink-line)}
+.say.guess .bubble b{color:var(--pink-ink)}
+.say.way .bubble{background:var(--green-tint);border:1px solid var(--green-line)}
+.say.way .bubble b{color:var(--green-ink)}
+.bubble::before{content:'';position:absolute;left:-7px;top:22px;width:12px;height:12px;background:inherit;border-left:inherit;border-bottom:inherit;transform:rotate(45deg)}
+.mfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.mfoot .callout{margin:0;flex:1 1 320px}
+.mfoot .callout b{font-size:18px}
+.mfoot .callout span{font-size:13.5px}
+
+/* a year later */
+#resolve{background:var(--paper)}
+
+
+/* start today, promise, waitlist */
+#start{background:var(--mist)}
+#promise{background:var(--paper)}
+.early-band{background:#efe8fc!important;color:var(--ink)}
+.early-band h2{color:var(--ink)!important}
+.early-band p{color:var(--ink-2)!important}
+.early-kicker{color:var(--purple)!important}
+.early-form{box-shadow:0 18px 44px rgba(91,18,176,.12)!important}
+
+/* phones */
+@media (max-width:899px){
+  main#story .wrap{padding-left:42px;padding-right:16px}
+  main#story .pstack .pbox{margin-left:-22px}
+  .sidehead{flex-direction:column;align-items:flex-start;gap:14px}
+  .face.big{width:96px;height:96px}
+  .who b{font-size:17px}
+  .moment{padding:22px 16px 20px 26px}
+  .face{width:52px;height:52px}
+  .ask .toon{width:60px;height:60px}
+  .ask p{font-size:16px}
+  .askme{order:-1}
+  .lifeline .drawn{stroke-width:2.5}
+  .rgap{right:auto;left:-22px}
+  .saarthi-pts{flex-direction:column;align-items:flex-start;max-width:340px}
+}
+@media (max-width:599px){
+  .h3text h1{font-size:42px}
+  .hero-sub3{font-size:17px}
+  .hero-cta3{flex-direction:column;align-items:stretch}
+}
+</style>
+</head>
+<body class="mode-split">
+
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="#hero3" aria-label="sortmoney home">
+      <svg viewBox="0 0 218 46" width="142" height="30" role="img" aria-label="sortmoney">
+        <g transform="translate(2,4) scale(0.46)">
+          <path fill="#8629ec" d="M2 69.89C2 69.41 2.22 68.97 2.64 68.49C5.38 66.47 10.34 64.52 17.23 62.76C25.63 61.18 37.93 59.5 54 58.19C70.07 58.64 82.37 60.37 90.77 62.43C97.66 64.84 102.62 67.49 105.36 70.16C106 70.79 106 72.47 105.36 73.14C102.62 74.51 96.07 75.87 84.56 76.92C72.65 77.32 59.46 77.46 45.87 77.44C30.39 77.12 17.23 76.03 7.67 74.03C3.06 71.89 2 70.38 2 69.89Z"/>
+          <path fill="#ff2782" d="M13.6 52.72C13.6 51.6 15.61 49.2 21.43 45.75C30.5 42.79 41.93 40.71 54.6 40.13C67.27 41.22 78.7 43.14 87.77 45.41C93.59 47.98 95.6 49.8 95.6 50.67C95.6 51.54 93.59 53.2 87.77 55.28C78.7 56.43 67.27 56.18 54.6 56.07C41.93 56.7 30.5 57 21.43 56.2C15.61 54.67 13.6 53.38 13.6 52.72Z"/>
+          <path fill="#00b2d4" d="M24.09 34.33C24.09 33.23 26.69 31.31 33.02 28.76C40.74 27.1 49.81 26.28 54.59 26.2C64.01 26.66 72.51 27.92 79.26 30.13C83.59 33.08 85.09 35.17 85.09 36.16C85.09 36.91 83.59 37.71 79.26 38.87C72.51 39.16 64.01 38.58 54.59 38.02C45.16 38.16 36.66 38.51 29.91 37.87C25.58 36.31 24.09 34.99 24.09 34.33Z"/>
+          <path fill="#ff9e1b" d="M31.97 22.18C31.97 20.89 34.42 18.1 41.25 14.59C47.52 12.98 52.11 12.38 54.47 12.31C61.42 13.08 67.7 14.74 72.67 16.67C75.87 18.68 76.97 20 76.97 20.61C76.97 21.38 75.87 22.27 72.67 23.67C67.7 24.29 61.42 24.22 54.47 24.09C47.52 24.24 41.25 24.51 36.27 24.34C33.07 23.38 31.97 22.48 31.97 22.18Z"/>
+          <path fill="#00e29a" d="M39.66 8.3C39.66 7.58 41.29 5.92 45.84 3.5C50.02 2.36 53.08 2.01 54.66 2C59.29 2.54 63.47 3.62 66.79 5.22C68.92 7.24 69.66 8.6 69.66 9.2C69.66 9.67 68.92 10.08 66.79 10.87C63.47 10.95 59.29 10.52 54.66 10.21C50.02 10.37 45.84 10.63 42.52 10.35C40.39 9.38 39.66 8.55 39.66 8.3Z"/>
+        </g>
+        <text x="58" y="31" font-family="Montserrat,sans-serif" font-size="24" font-weight="700" letter-spacing="-0.6">
+          <tspan fill="#2a1e5c">sort</tspan><tspan fill="#8629ec">money</tspan>
+        </text>
+      </svg>
+    </a>
+    <button class="menubtn" id="menubtn" type="button" aria-expanded="false">Menu</button>
+    <nav class="nav" id="mainnav">
+      <!-- MENU: add or change links here. An item with class="soon" and no href shows "Coming soon". -->
+      <div class="dd">
+        <button class="ddbtn" type="button">Calculators</button>
+        <div class="ddpanel">
+          <p class="ddhead">Work out the numbers</p>
+          <a href="/calculators/#sip">SIP calculator <em>Free</em></a>
+          <a href="/calculators/#emi">EMI calculator <em>Free</em></a>
+          <a href="/calculators/#retirement">Retirement calculator <em>Free</em></a>
+          <a href="/calculators/#tax">Income tax: old or new regime <em>Free</em></a>
+        </div>
+      </div>
+      <div class="dd">
+        <button class="ddbtn" type="button">Check your money</button>
+        <div class="ddpanel">
+          <p class="ddhead">Check what you have</p>
+          <a href="https://risk.sortmoney.co" target="_blank" rel="noopener">Risk profile <em>Free</em></a>
+          <a href="https://funds.sortmoney.co" target="_blank" rel="noopener">Fund scorecard <em>Free</em></a>
+          <a href="https://funds.sortmoney.co" target="_blank" rel="noopener">Portfolio overlap <em>Free</em></a>
+        </div>
+      </div>
+      <div class="dd">
+        <button class="ddbtn" type="button">Your difference</button>
+        <div class="ddpanel wide">
+          <p class="ddhead">The difference we make, all together</p>
+          <a href="https://difference.sortmoney.co" target="_blank" rel="noopener">See your difference <em>Free</em></a>
+          <p class="ddhead">Or one area at a time</p>
+          <a href="https://difference.sortmoney.co/#funds" target="_blank" rel="noopener">Better investments <em>Free</em></a>
+          <a href="https://difference.sortmoney.co/#taxes" target="_blank" rel="noopener">Smarter taxes <em>Free</em></a>
+          <a href="https://difference.sortmoney.co/#harvest" target="_blank" rel="noopener">Booking gains on time <em>Free</em></a>
+          <a href="https://difference.sortmoney.co/#cash" target="_blank" rel="noopener">Idle cash <em>Free</em></a>
+          <a href="https://difference.sortmoney.co/#loans" target="_blank" rel="noopener">Costly loans <em>Free</em></a>
+          <a href="https://difference.sortmoney.co/#insurance" target="_blank" rel="noopener">Insurance policies <em>Free</em></a>
+          <a href="https://difference.sortmoney.co/#small" target="_blank" rel="noopener">Small savings <em>Free</em></a>
+        </div>
+      </div>
+      <div class="dd">
+        <button class="ddbtn" type="button">Insurance analysis</button>
+        <div class="ddpanel">
+          <a class="soon" aria-disabled="true">Health insurance policy review <em class="paid">Coming soon</em></a>
+        </div>
+      </div>
+      <a class="btn sm" href="#next">Join the waitlist</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Right-side page dot navigator -->
+<nav class="page-dots" id="page-dots" aria-label="Page navigation"></nav>
+
+<main id="story">
+  <svg class="lifeline" id="lifeline" aria-hidden="true"><path class="base"/><path class="drawn"/><circle class="tip" r="7"/></svg>
+
+  <section class="screen-page first-page" id="hero3" data-page-label="Home">
+    <div class="wrap h3grid">
+      <div class="h3text">
+        <span class="eyebrow3">sortmoney: all your money, planned together</span>
+        <h1>Andaaz guesses.<br><span>Saarthi plans.</span></h1>
+        <p class="hero-sub3">Most of us handle money like Andaaz: a tip here, a policy there. sortmoney helps you plan it like Saarthi, all of it together, on the <strong>same salary</strong>.</p>
+        <div class="hero-cta3"><a class="btn" href="#next">Join the waitlist</a><a class="btn light arrow" href="#side">Meet them</a></div>
+        <div class="spec-strip">
+          <div class="spec-cell"><small>Fee model</small><b>Flat annual fee</b></div>
+          <div class="spec-cell"><small>Commissions</small><b>₹0, Direct plans only</b></div>
+          <div class="spec-cell"><small>Approach</small><b>All 5, together</b></div>
+        </div>
+      </div>
+      <figure class="h3art">
+        <svg class="ink hero-duo" viewBox="0 0 580 340" role="img" aria-label="Andaaz flips a coin to decide; Saarthi draws a plan in his notebook">
+          <circle cx="124" cy="244" r="74" fill="#fbe7e1"/><circle cx="444" cy="244" r="74" fill="#e2f2ea"/>
+          <g class="bubble"><rect x="18" y="16" width="168" height="62" rx="16" fill="#fff" stroke="#f6b3cc" stroke-width="1.6"/><path d="M84 78l-6 16 20-16" fill="#fff" stroke="#f6b3cc" stroke-width="1.6" stroke-linejoin="round"/><path d="M80 77h22" stroke="#fff" stroke-width="3"/>
+            <text x="102" y="42" text-anchor="middle" font-size="15" font-weight="600" fill="#2a1e5c">Heads I buy,</text><text x="102" y="62" text-anchor="middle" font-size="15" font-weight="600" fill="#2a1e5c">tails I sell.</text></g>
+          <g class="bubble"><rect x="384" y="16" width="180" height="62" rx="16" fill="#fff" stroke="#9fdcc3" stroke-width="1.6"/><path d="M450 78l-4 16 20-16" fill="#fff" stroke="#9fdcc3" stroke-width="1.6" stroke-linejoin="round"/><path d="M448 77h22" stroke="#fff" stroke-width="3"/>
+            <text x="474" y="42" text-anchor="middle" font-size="15" font-weight="600" fill="#2a1e5c">Let’s look at all</text><text x="474" y="62" text-anchor="middle" font-size="15" font-weight="600" fill="#2a1e5c">of it, together.</text></g>
+          <g transform="translate(32 146) scale(1.15)" style="color:#2a1e5c"><g class="lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 156c4-22 20-31 40-33v-9c-16-7-26-23-26-41 0-24 17-43 38-43s38 19 38 43c0 18-10 34-26 41v9c20 2 36 11 40 33"/><path d="M44 58l6-20 8 12 6-16 8 14 8-16 6 16 8-12 6 14 6-12 8 18"/><path d="M68 89q6-5 12-1q6-4 12 1"/><path d="M58 57q7-5 14 0M88 57q7-5 14 0"/><circle cx="66" cy="70" r="2.6" fill="currentColor" stroke="none"/><circle cx="94" cy="70" r="2.6" fill="currentColor" stroke="none"/><path d="M70 96q10 7 20 0"/><path d="M116 132c18-10 30-30 30-52"/><path d="M138 84q6-10 14-4"/>
+            <ellipse cx="150" cy="40" rx="11" ry="13" stroke="#975400"/><path d="M146 36c0-6 9-6 9 0 0 4-5 4-5 8" stroke="#975400" stroke-width="2.4"/><path d="M132 50q-5-10 1-20M168 50q5-10-1-20" stroke="#975400" stroke-width="2.2"/></g></g>
+          <g transform="translate(352 146) scale(1.15)" style="color:#2a1e5c"><g class="lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 156c4-22 20-31 40-33v-9c-16-7-26-23-26-41 0-24 17-43 38-43s38 19 38 43c0 18-10 34-26 41v9c20 2 36 11 40 33"/><path d="M42 68c-3-30 16-46 38-46s41 16 38 46"/><path d="M52 44c14 8 32 8 46-2"/><circle cx="66" cy="72" r="10"/><circle cx="94" cy="72" r="10"/><path d="M76 71q4-3 8 0M56 71H43M104 71h14"/><circle cx="66" cy="73" r="2.3" fill="currentColor" stroke="none"/><circle cx="94" cy="73" r="2.3" fill="currentColor" stroke="none"/><path d="M57 56q9-4 18 0M85 56q9-4 18 0"/><path d="M68 93q12 9 24 0"/><rect x="46" y="118" width="64" height="40" rx="4" transform="rotate(-8 78 138)"/><path d="M58 146l12-8 10 4 16-13L150 112" stroke="#8629ec"/></g>
+            <circle class="anchor" data-line cx="150" cy="112" r="1" fill="none" stroke="none"/></g>
+        </svg>
+        <figcaption class="who"><span class="lp hcap" data-line></span><div class="w-a"><b>Andaaz</b><span>decides by guesswork</span><em>from andaaza, a guess</em></div><div class="w-s"><b>Saarthi</b><span>plans all of it together</span><em>the one who guides</em></div></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="screen-page band" id="side" data-page-label="Why Andaaz guesses">
+    <div class="wrap">
+      <div class="sidehead">
+        <svg class="ink face big" viewBox="0 0 160 160" role="img" aria-label="Andaaz, overwhelmed"><circle cx="82" cy="86" r="60" fill="#fbe7e1"/><g class="lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 156c4-22 20-31 40-33v-9c-16-7-26-23-26-41 0-24 17-43 38-43s38 19 38 43c0 18-10 34-26 41v9c20 2 36 11 40 33"/><path d="M44 58l6-20 8 12 6-16 8 14 8-16 6 16 8-12 6 14 6-12 8 18"/><path d="M68 89q6-5 12-1q6-4 12 1"/><path d="M58 61l13-5M102 61l-13-5"/><circle cx="66" cy="71" r="2.6" fill="currentColor" stroke="none"/><circle cx="94" cy="71" r="2.6" fill="currentColor" stroke="none"/><path d="M70 99q5-4 10 0t10 0"/><path d="M124 30c0-8 12-8 12 0 0 5-6 6-6 11"/><circle cx="130" cy="48" r="1.8" fill="currentColor" stroke="none"/><path d="M146 26v13"/><circle cx="146" cy="46" r="1.8" fill="currentColor" stroke="none"/></g></svg>
+        <div><div class="sec-kicker"><span class="lp" data-line></span>Why Andaaz guesses</div>
+          <h2 class="sec-title">Andaaz doesn’t lack discipline.<br>He lacks one unbiased picture.</h2>
+          <p class="sec-sub">Everyone around him is paid to sell one thing. Nobody is paid to look at all of it.</p></div>
+      </div>
+      <div class="fault-grid">
+        <article class="fault-card"><svg class="ink toon" viewBox="0 0 160 160" role="img" aria-label="A man in a tie, tied up in hidden strings"><circle cx="82" cy="86" r="60" fill="#fbe7e1"/><g class="lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 156c4-22 20-31 40-33v-9c-16-7-26-23-26-41 0-24 17-43 38-43s38 19 38 43c0 18-10 34-26 41v9c20 2 36 11 40 33"/><path d="M44 58c2-26 30-38 54-26 8 4 13 12 14 20"/><path d="M58 40c10 2 24 0 34-8"/><path d="M58 60h14M88 60h14"/><circle cx="66" cy="70" r="2.6" fill="currentColor" stroke="none"/><circle cx="94" cy="70" r="2.6" fill="currentColor" stroke="none"/><path d="M70 92h20"/><path d="M80 128l-7 10 7 18 7-18z"/><path d="M8 48c18-16 26 14 44 0M108 46c16-14 26 12 46-2" stroke="#c4004f"/></g></svg><span class="fault-tag">Paid by the product</span><h3>The bank RM or agent</h3><p class="quote">“This plan is perfect for you!”</p><p>Paid by the fund house or insurer, not by Andaaz.</p></article>
+        <article class="fault-card"><svg class="ink toon" viewBox="0 0 160 160" role="img" aria-label="A woman staring at a phone full of notifications"><circle cx="82" cy="86" r="60" fill="#e3f1f8"/><g class="lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 156c4-22 20-31 40-33v-9c-16-7-26-23-26-41 0-24 17-43 38-43s38 19 38 43c0 18-10 34-26 41v9c20 2 36 11 40 33"/><path d="M40 104c-8-30-4-66 22-76 22-8 44 0 54 18 8 16 8 40 2 58"/><path d="M50 52c16 4 34-2 46-16"/><circle cx="68" cy="76" r="2.6" fill="currentColor" stroke="none"/><circle cx="92" cy="76" r="2.6" fill="currentColor" stroke="none"/><path d="M62 64q6-3 11 0M87 64q6-3 11 0"/><circle cx="80" cy="94" r="3.5"/><rect x="112" y="116" width="24" height="38" rx="5"/><path d="M120 148h8"/><circle cx="140" cy="108" r="6" fill="#00b2d4" stroke="none"/><circle cx="126" cy="98" r="4" fill="#00b2d4" stroke="none"/></g></svg><span class="fault-tag">No one looking at all of it</span><h3>The DIY investing app</h3><p class="quote">“Start a SIP in two taps!”</p><p>Easy to start. No idea if it fits his EMI, tax and cover.</p></article>
+        <article class="fault-card"><svg class="ink toon" viewBox="0 0 160 160" role="img" aria-label="A curly-haired person squinting at a crowd of tips"><circle cx="82" cy="86" r="60" fill="#ece6f8"/><g class="lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 156c4-22 20-31 40-33v-9c-16-7-26-23-26-41 0-24 17-43 38-43s38 19 38 43c0 18-10 34-26 41v9c20 2 36 11 40 33"/><path d="M44 54q2-12 12-10q2-12 14-8q6-10 18-4q10-6 18 4q12 0 12 14"/><path d="M60 66l9 5-9 5M100 66l-9 5 9 5"/><path d="M64 96l4-4 4 4 4-4 4 4 4-4 4 4 4-4"/><path d="M6 14h34v18H20l-6 6v-6H6z"/><path d="M122 20h32v18h-12l-6 6v-6h-14z"/><path d="M126 64h28v16h-18l-5 5v-5h-5z"/></g></svg><span class="fault-tag">No accountability</span><h3>Tips from friends</h3><p class="quote">“This stock will double, trust me.”</p><p>They don’t know his family or his loans, and they won’t be there if it goes wrong.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen-page" id="saarthi" data-page-label="Meet Saarthi">
+    <div class="wrap">
+      <div class="page2-head"><div class="sec-kicker">Meet Saarthi</div><h2 class="sec-title">The friend everyone calls before a money decision.</h2>
+        <p class="sec-sub" style="margin-left:auto;margin-right:auto">He has nothing to sell, looks at all of it together and shows his working. That is how sortmoney plans.</p></div>
+      <ul class="saarthi-pts"><li>₹0 from fund houses, banks or insurers</li><li>All five parts planned together</li><li>The working shown for every number</li></ul>
+      <div class="asks"><span class="lp agut" data-line></span>
+        <div class="askcol"><div class="ask"><svg class="ink toon" viewBox="0 0 160 160" role="img" aria-label="confused face"><circle cx="82" cy="86" r="60" fill="#fdeedb"/><g class="lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 156c4-22 20-31 40-33v-9c-16-7-26-23-26-41 0-24 17-43 38-43s38 19 38 43c0 18-10 34-26 41v9c20 2 36 11 40 33"/><path d="M47 50c8-20 34-26 52-15 7 4 11 9 13 16"/><path d="M60 40c4 6 12 9 22 8"/><path d="M58 56q6-6 13-3"/><path d="M88 58h13"/><circle cx="67" cy="69" r="2.6" fill="currentColor" stroke="none"/><circle cx="93" cy="69" r="2.6" fill="currentColor" stroke="none"/><path d="M68 92q9-4 24 2"/><path d="M124 26c0-9 13-9 13 0 0 6-7 7-7 13"/><circle cx="130" cy="47" r="1.8" fill="currentColor" stroke="none"/></g></svg><p>“Are my funds any good?”</p></div><div class="ask"><svg class="ink toon" viewBox="0 0 160 160" role="img" aria-label="worried face"><circle cx="82" cy="86" r="60" fill="#e3f1f8"/><g class="lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 156c4-22 20-31 40-33v-9c-16-7-26-23-26-41 0-24 17-43 38-43s38 19 38 43c0 18-10 34-26 41v9c20 2 36 11 40 33"/><path d="M47 50c8-20 34-26 52-15 7 4 11 9 13 16"/><path d="M60 40c4 6 12 9 22 8"/><path d="M57 60l13-6"/><path d="M103 60l-13-6"/><circle cx="67" cy="69" r="2.6" fill="currentColor" stroke="none"/><circle cx="93" cy="69" r="2.6" fill="currentColor" stroke="none"/><path d="M65 93q4-4 7.5 0t7.5 0t7.5 0t7.5 0"/><path d="M121 46c4 6 6 10 3 13s-8 1-7-4z"/></g></svg><p>“Will we have enough by 60?”</p></div></div>
+        <div class="askme"><svg class="ink saarthi-big" viewBox="0 0 220 220" role="img" aria-label="Saarthi listening, notebook in hand">
+            <circle cx="112" cy="122" r="86" fill="#e2f2ea"/>
+            <g transform="translate(26 44) scale(1.1)" style="color:#2a1e5c"><g class="lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 156c4-22 20-31 40-33v-9c-16-7-26-23-26-41 0-24 17-43 38-43s38 19 38 43c0 18-10 34-26 41v9c20 2 36 11 40 33"/><path d="M42 68c-3-30 16-46 38-46s41 16 38 46"/><path d="M52 44c14 8 32 8 46-2"/><circle cx="66" cy="72" r="10"/><circle cx="94" cy="72" r="10"/><path d="M76 71q4-3 8 0M56 71H43M104 71h14"/><path d="M61 74q5-5 10 0M89 74q5-5 10 0"/><path d="M57 55q9-5 18 0M85 55q9-5 18 0"/><path d="M67 92q13 11 26 0"/><rect x="46" y="120" width="64" height="38" rx="4" transform="rotate(-6 78 138)"/><path d="M58 147l10-6 10 3 14-11" stroke="#8629ec"/><path d="M106 130l24-24" stroke="#8629ec" stroke-width="4"/></g>
+              <circle class="anchor" data-line cx="78" cy="140" r="1" fill="none" stroke="none"/></g>
+          </svg></div>
+        <div class="askcol"><div class="ask"><svg class="ink toon" viewBox="0 0 160 160" role="img" aria-label="stressed face"><circle cx="82" cy="86" r="60" fill="#ece6f8"/><g class="lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 156c4-22 20-31 40-33v-9c-16-7-26-23-26-41 0-24 17-43 38-43s38 19 38 43c0 18-10 34-26 41v9c20 2 36 11 40 33"/><path d="M47 50c8-20 34-26 52-15 7 4 11 9 13 16"/><path d="M60 40c4 6 12 9 22 8"/><path d="M57 54l13 6"/><path d="M103 54l-13 6"/><circle cx="67" cy="69" r="2.6" fill="currentColor" stroke="none"/><circle cx="93" cy="69" r="2.6" fill="currentColor" stroke="none"/><path d="M66 95q14-10 28 0"/><path d="M114 22l6 8-7 3 7 9"/><path d="M128 30l6 6"/><path d="M30 34l-7-5"/></g></svg><p>“Old regime or new?”</p></div><div class="ask"><svg class="ink toon" viewBox="0 0 160 160" role="img" aria-label="sad face"><circle cx="82" cy="86" r="60" fill="#fbe7e1"/><g class="lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 156c4-22 20-31 40-33v-9c-16-7-26-23-26-41 0-24 17-43 38-43s38 19 38 43c0 18-10 34-26 41v9c20 2 36 11 40 33"/><path d="M47 50c8-20 34-26 52-15 7 4 11 9 13 16"/><path d="M60 40c4 6 12 9 22 8"/><path d="M58 59l12-5"/><path d="M102 59l-12-5"/><circle cx="67" cy="69" r="2.6" fill="currentColor" stroke="none"/><circle cx="93" cy="69" r="2.6" fill="currentColor" stroke="none"/><path d="M68 96q12-9 24 0"/><path d="M94 78c2 4 4 7 2 9s-5 0-4-3z"/></g></svg><p>“Where does my salary go?”</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen-page pgroup" id="moments-1" data-page-label="Picking a fund and retiring">
+    <div class="wrap pstack">
+      <div class="pbox moment" id="investment" style="--peb:var(--amber);--peb-ink:#b86800"><span class="pnode" data-line aria-hidden="true"></span>
+        <div class="mtop"><div class="phead"><span class="pnum">01</span><span class="ptag-name">sort.<b>investment</b></span></div><h3 class="mtitle">Picking a fund</h3></div>
+        <div class="chat">
+          <div class="say guess"><svg class="ink face" viewBox="0 0 160 160" role="img" aria-label="Andaaz"><circle cx="82" cy="86" r="60" fill="#fbe7e1"/><g class="lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 156c4-22 20-31 40-33v-9c-16-7-26-23-26-41 0-24 17-43 38-43s38 19 38 43c0 18-10 34-26 41v9c20 2 36 11 40 33"/><path d="M44 58l6-20 8 12 6-16 8 14 8-16 6 16 8-12 6 14 6-12 8 18"/><path d="M68 89q6-5 12-1q6-4 12 1"/><path d="M58 60h13M89 60h13"/><path d="M60 71q6 3 12 0M88 71q6 3 12 0"/><path d="M72 97q10 4 18-4"/></g></svg><p class="bubble"><b>Andaaz</b>“My RM says this fund is the best one.”</p></div>
+          <div class="say way"><svg class="ink face" viewBox="0 0 160 160" role="img" aria-label="Saarthi"><circle cx="82" cy="86" r="60" fill="#e2f2ea"/><g class="lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 156c4-22 20-31 40-33v-9c-16-7-26-23-26-41 0-24 17-43 38-43s38 19 38 43c0 18-10 34-26 41v9c20 2 36 11 40 33"/><path d="M42 68c-3-30 16-46 38-46s41 16 38 46"/><path d="M52 44c14 8 32 8 46-2"/><circle cx="66" cy="72" r="10"/><circle cx="94" cy="72" r="10"/><path d="M76 71q4-3 8 0M56 71H43M104 71h14"/><circle cx="66" cy="73" r="2.3" fill="currentColor" stroke="none"/><circle cx="94" cy="73" r="2.3" fill="currentColor" stroke="none"/><path d="M57 56q9-4 18 0M85 56q9-4 18 0"/><path d="M68 93q12 9 24 0"/></g></svg><p class="bubble"><b>Saarthi</b>“Let’s check its score first: returns, risk and cost. And take the Direct plan, with no commission.”</p></div>
+        </div>
+        <div class="mfoot"><div class="callout"><b class="gain">+₹1 crore in 20 years</b><span>on ₹25,000 a month: better funds vs the average fund, if the 10-year gap holds</span></div><a class="btn light sm arrow" href="https://funds.sortmoney.co" target="_blank" rel="noopener">Open Fund Scorecard</a></div>
+      </div>
+      <div class="pbox moment flip" id="retirement" style="--peb:var(--cyan);--peb-ink:#00768d"><span class="pnode" data-line aria-hidden="true"></span>
+        <div class="mtop"><div class="phead"><span class="pnum">02</span><span class="ptag-name">sort.<b>retirement</b></span></div><h3 class="mtitle">Retiring</h3></div>
+        <div class="chat">
+          <div class="say guess"><svg class="ink face" viewBox="0 0 160 160" role="img" aria-label="Andaaz"><circle cx="82" cy="86" r="60" fill="#fbe7e1"/><g class="lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 156c4-22 20-31 40-33v-9c-16-7-26-23-26-41 0-24 17-43 38-43s38 19 38 43c0 18-10 34-26 41v9c20 2 36 11 40 33"/><path d="M44 58l6-20 8 12 6-16 8 14 8-16 6 16 8-12 6 14 6-12 8 18"/><path d="M68 89q6-5 12-1q6-4 12 1"/><path d="M58 53q7-6 14-2M88 51q7-2 14 2"/><circle cx="66" cy="68" r="2.6" fill="currentColor" stroke="none"/><circle cx="94" cy="68" r="2.6" fill="currentColor" stroke="none"/><path d="M74 97q6 4 12 0"/><path d="M128 40a6 6 0 1 1 0 .1M140 26a4 4 0 1 1 0 .1"/></g></svg><p class="bubble"><b>Andaaz</b>“₹1 crore by 60 should be plenty, na?”</p></div>
+          <div class="say way"><svg class="ink face" viewBox="0 0 160 160" role="img" aria-label="Saarthi"><circle cx="82" cy="86" r="60" fill="#e2f2ea"/><g class="lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 156c4-22 20-31 40-33v-9c-16-7-26-23-26-41 0-24 17-43 38-43s38 19 38 43c0 18-10 34-26 41v9c20 2 36 11 40 33"/><path d="M42 68c-3-30 16-46 38-46s41 16 38 46"/><path d="M52 44c14 8 32 8 46-2"/><circle cx="66" cy="72" r="10"/><circle cx="94" cy="72" r="10"/><path d="M76 71q4-3 8 0M56 71H43M104 71h14"/><circle cx="66" cy="73" r="2.3" fill="currentColor" stroke="none"/><circle cx="94" cy="73" r="2.3" fill="currentColor" stroke="none"/><path d="M57 56q9-4 18 0M85 56q9-4 18 0"/><path d="M68 93q12 9 24 0"/></g></svg><p class="bubble"><b>Saarthi</b>“Your ₹50,000 a month today will be about ₹2.1 lakh a month at 60. ₹1 crore would last under 4 years.”</p></div>
+        </div>
+        <div class="mfoot"><div class="callout"><b>₹5.2 crore needed at 60</b><span>to keep today’s ₹50,000 a month until 85; about ₹27,400 a month from age 35, at an assumed 12% a year</span></div><a class="btn light sm arrow" href="/calculators/#retirement">Work out your number</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen-page pgroup" id="moments-2" data-page-label="Saving tax and payday">
+    <div class="wrap pstack">
+      <div class="pbox moment" id="taxes" style="--peb:var(--purple);--peb-ink:#8629ec"><span class="pnode" data-line aria-hidden="true"></span>
+        <div class="mtop"><div class="phead"><span class="pnum">03</span><span class="ptag-name">sort.<b>taxes</b></span></div><h3 class="mtitle">Saving tax</h3></div>
+        <div class="chat">
+          <div class="say guess"><svg class="ink face" viewBox="0 0 160 160" role="img" aria-label="Andaaz"><circle cx="82" cy="86" r="60" fill="#fbe7e1"/><g class="lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 156c4-22 20-31 40-33v-9c-16-7-26-23-26-41 0-24 17-43 38-43s38 19 38 43c0 18-10 34-26 41v9c20 2 36 11 40 33"/><path d="M44 58l6-20 8 12 6-16 8 14 8-16 6 16 8-12 6 14 6-12 8 18"/><path d="M68 89q6-5 12-1q6-4 12 1"/><path d="M58 62l13-6M102 62l-13-6"/><circle cx="66" cy="71" r="4"/><circle cx="94" cy="71" r="4"/><ellipse cx="80" cy="100" rx="6" ry="5"/><path d="M120 48c4 6 6 10 3 13s-8 1-7-4z"/></g></svg><p class="bubble"><b>Andaaz</b>“It’s March! Quick, buy a policy to save tax.”</p></div>
+          <div class="say way"><svg class="ink face" viewBox="0 0 160 160" role="img" aria-label="Saarthi"><circle cx="82" cy="86" r="60" fill="#e2f2ea"/><g class="lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 156c4-22 20-31 40-33v-9c-16-7-26-23-26-41 0-24 17-43 38-43s38 19 38 43c0 18-10 34-26 41v9c20 2 36 11 40 33"/><path d="M42 68c-3-30 16-46 38-46s41 16 38 46"/><path d="M52 44c14 8 32 8 46-2"/><circle cx="66" cy="72" r="10"/><circle cx="94" cy="72" r="10"/><path d="M76 71q4-3 8 0M56 71H43M104 71h14"/><circle cx="66" cy="73" r="2.3" fill="currentColor" stroke="none"/><circle cx="94" cy="73" r="2.3" fill="currentColor" stroke="none"/><path d="M57 56q9-4 18 0M85 56q9-4 18 0"/><path d="M68 93q12 9 24 0"/></g></svg><p class="bubble"><b>Saarthi</b>“First, which regime are you on? On the new one, that policy saves no tax at all. We plan it in April.”</p></div>
+        </div>
+        <div class="mfoot"><div class="callout"><b>Planned in April, not March</b><span>plus ₹1.25 lakh of tax-free gains booked every year</span></div><a class="btn light sm arrow" href="/calculators/#tax">Old or new regime?</a></div>
+      </div>
+      <div class="pbox moment flip" id="cashflow" style="--peb:var(--pink);--peb-ink:#c4004f"><span class="pnode" data-line aria-hidden="true"></span>
+        <div class="mtop"><div class="phead"><span class="pnum">04</span><span class="ptag-name">sort.<b>cashflow</b></span></div><h3 class="mtitle">Payday</h3></div>
+        <div class="chat">
+          <div class="say guess"><svg class="ink face" viewBox="0 0 160 160" role="img" aria-label="Andaaz"><circle cx="82" cy="86" r="60" fill="#fbe7e1"/><g class="lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 156c4-22 20-31 40-33v-9c-16-7-26-23-26-41 0-24 17-43 38-43s38 19 38 43c0 18-10 34-26 41v9c20 2 36 11 40 33"/><path d="M44 58l6-20 8 12 6-16 8 14 8-16 6 16 8-12 6 14 6-12 8 18"/><path d="M68 89q6-5 12-1q6-4 12 1"/><path d="M58 57q7-6 14-2M88 61h13"/><circle cx="66" cy="70" r="2.6" fill="currentColor" stroke="none"/><circle cx="94" cy="70" r="2.6" fill="currentColor" stroke="none"/><path d="M70 98q5-4 10 0t10 0"/><path d="M124 34c0-8 12-8 12 0 0 5-6 6-6 11"/><circle cx="130" cy="52" r="1.8" fill="currentColor" stroke="none"/></g></svg><p class="bubble"><b>Andaaz</b>“My salary is gone by the 20th. No idea where.”</p></div>
+          <div class="say way"><svg class="ink face" viewBox="0 0 160 160" role="img" aria-label="Saarthi"><circle cx="82" cy="86" r="60" fill="#e2f2ea"/><g class="lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 156c4-22 20-31 40-33v-9c-16-7-26-23-26-41 0-24 17-43 38-43s38 19 38 43c0 18-10 34-26 41v9c20 2 36 11 40 33"/><path d="M42 68c-3-30 16-46 38-46s41 16 38 46"/><path d="M52 44c14 8 32 8 46-2"/><circle cx="66" cy="72" r="10"/><circle cx="94" cy="72" r="10"/><path d="M76 71q4-3 8 0M56 71H43M104 71h14"/><circle cx="66" cy="73" r="2.3" fill="currentColor" stroke="none"/><circle cx="94" cy="73" r="2.3" fill="currentColor" stroke="none"/><path d="M57 56q9-4 18 0M85 56q9-4 18 0"/><path d="M68 93q12 9 24 0"/></g></svg><p class="bubble"><b>Saarthi</b>“Investing goes out first, on payday. Bills next. What’s left is yours to spend, guilt-free.”</p></div>
+        </div>
+        <div class="mfoot"><div class="callout"><b>Every rupee gets a job on payday</b><span>idle cash moved to liquid funds, costly loans cleared first</span></div><a class="btn light sm arrow" href="/calculators/#sip">Try the SIP calculator</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen-page pgroup" id="moments-3" data-page-label="Family cover, and your money sorted">
+    <div class="wrap pstack">
+      <div class="pbox moment" id="money" style="--peb:var(--green);--peb-ink:#00784f"><span class="pnode" data-line aria-hidden="true"></span>
+        <div class="mtop"><div class="phead"><span class="pnum">05</span><span class="ptag-name">sort.<b>protection</b></span></div><h3 class="mtitle">Family cover</h3></div>
+        <div class="chat">
+          <div class="say guess"><svg class="ink face" viewBox="0 0 160 160" role="img" aria-label="Andaaz"><circle cx="82" cy="86" r="60" fill="#fbe7e1"/><g class="lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 156c4-22 20-31 40-33v-9c-16-7-26-23-26-41 0-24 17-43 38-43s38 19 38 43c0 18-10 34-26 41v9c20 2 36 11 40 33"/><path d="M44 58l6-20 8 12 6-16 8 14 8-16 6 16 8-12 6 14 6-12 8 18"/><path d="M68 89q6-5 12-1q6-4 12 1"/><path d="M58 58q7-4 14 0M88 58q7-4 14 0"/><path d="M60 71h12M88 71h12"/><path d="M68 94q12 13 24 0z"/></g></svg><p class="bubble"><b>Andaaz</b>“My company gives me insurance. That’s enough.”</p></div>
+          <div class="say way"><svg class="ink face" viewBox="0 0 160 160" role="img" aria-label="Saarthi"><circle cx="82" cy="86" r="60" fill="#e2f2ea"/><g class="lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 156c4-22 20-31 40-33v-9c-16-7-26-23-26-41 0-24 17-43 38-43s38 19 38 43c0 18-10 34-26 41v9c20 2 36 11 40 33"/><path d="M42 68c-3-30 16-46 38-46s41 16 38 46"/><path d="M52 44c14 8 32 8 46-2"/><circle cx="66" cy="72" r="10"/><circle cx="94" cy="72" r="10"/><path d="M76 71q4-3 8 0M56 71H43M104 71h14"/><circle cx="66" cy="73" r="2.3" fill="currentColor" stroke="none"/><circle cx="94" cy="73" r="2.3" fill="currentColor" stroke="none"/><path d="M57 56q9-4 18 0M85 56q9-4 18 0"/><path d="M68 93q12 9 24 0"/></g></svg><p class="bubble"><b>Saarthi</b>“That cover ends when the job does. Let’s size your own to your family and your loans.”</p></div>
+        </div>
+        <div class="mfoot"><div class="callout"><b>Cover sized to your family, not to a sales target</b><span>term and health cover, plus a Will and nominees in order</span></div><a class="btn light sm arrow" href="https://health.sortmoney.co/analyse/" target="_blank" rel="noopener">Get your policy analysed</a></div>
+      </div>
+      <div class="pbox last" id="sorted"><span class="lp pend" data-line></span>
+      <div class="page2-head">
+        <div class="sec-kicker">Five moments, one plan</div>
+        <h2 class="sec-title">Your money, sorted.</h2>
+        <p class="sec-sub" style="margin-left:auto;margin-right:auto">That is how Saarthi does it: every part planned together, on the same salary.</p>
+      </div>
+      <div class="pvis sorted-vis">
+        <svg class="wide" viewBox="0 0 600 232" role="img" aria-label="The five sort parts combine into your money, sorted">
+          <rect x="20" y="12" width="160" height="34" rx="9" fill="#fff" stroke="#cfcae2" stroke-width="1.6"/><circle cx="38" cy="29" r="5" fill="#ff9e1b"/><text x="52" y="33.5" font-size="13.5" font-weight="600" fill="#2a1e5c">sort.<tspan font-weight="700" fill="#b86800">investment</tspan></text><path d="M180 29C214 29 216 118 252 118" fill="none" stroke="#ff9e1b" stroke-width="2.2" stroke-linecap="round"/><rect x="20" y="56" width="160" height="34" rx="9" fill="#fff" stroke="#cfcae2" stroke-width="1.6"/><circle cx="38" cy="73" r="5" fill="#00b2d4"/><text x="52" y="77.5" font-size="13.5" font-weight="600" fill="#2a1e5c">sort.<tspan font-weight="700" fill="#00768d">retirement</tspan></text><path d="M180 73C214 73 216 118 252 118" fill="none" stroke="#00b2d4" stroke-width="2.2" stroke-linecap="round"/><rect x="20" y="100" width="160" height="34" rx="9" fill="#fff" stroke="#cfcae2" stroke-width="1.6"/><circle cx="38" cy="117" r="5" fill="#8629ec"/><text x="52" y="121.5" font-size="13.5" font-weight="600" fill="#2a1e5c">sort.<tspan font-weight="700" fill="#8629ec">taxes</tspan></text><path d="M180 117C214 117 216 118 252 118" fill="none" stroke="#8629ec" stroke-width="2.2" stroke-linecap="round"/><rect x="20" y="144" width="160" height="34" rx="9" fill="#fff" stroke="#cfcae2" stroke-width="1.6"/><circle cx="38" cy="161" r="5" fill="#ff2782"/><text x="52" y="165.5" font-size="13.5" font-weight="600" fill="#2a1e5c">sort.<tspan font-weight="700" fill="#c4004f">cashflow</tspan></text><path d="M180 161C214 161 216 118 252 118" fill="none" stroke="#ff2782" stroke-width="2.2" stroke-linecap="round"/><rect x="20" y="188" width="160" height="34" rx="9" fill="#fff" stroke="#cfcae2" stroke-width="1.6"/><circle cx="38" cy="205" r="5" fill="#00e29a"/><text x="52" y="209.5" font-size="13.5" font-weight="600" fill="#2a1e5c">sort.<tspan font-weight="700" fill="#00784f">protection</tspan></text><path d="M180 205C214 205 216 118 252 118" fill="none" stroke="#00e29a" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="252" y="92" width="140" height="56" rx="12" fill="#fff" stroke="#8629ec" stroke-width="2.6"/>
+          <text x="322" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="#2a1e5c">Your money,</text>
+          <text x="322" y="135" text-anchor="middle" font-size="15" font-weight="700" fill="#8629ec">sorted.</text>
+          <g fill="none" stroke="#00784f" stroke-width="2.2" stroke-linecap="round"><path d="M392 120C420 120 420 62 448 62"/><path d="M392 120H448"/><path d="M392 120C420 120 420 178 448 178"/></g>
+          <g font-size="13" font-weight="700" fill="#2a1e5c" text-anchor="middle">
+            <rect x="448" y="45" width="140" height="34" rx="9" fill="#e8f7f0" stroke="#00784f" stroke-width="1.6"/><text x="518" y="66.5">Spend guilt-free</text>
+            <rect x="448" y="103" width="140" height="34" rx="9" fill="#e8f7f0" stroke="#00784f" stroke-width="1.6"/><text x="518" y="124.5">Wealth maximised</text>
+            <rect x="448" y="161" width="140" height="34" rx="9" fill="#e8f7f0" stroke="#00784f" stroke-width="1.6"/><text x="518" y="182.5">Family protected</text>
+          </g>
+        </svg>
+        <svg class="tall" viewBox="0 0 320 440" role="img" aria-label="The five sort parts combine into your money, sorted">
+          <g font-size="14" font-weight="600" fill="#2a1e5c"><rect x="20" y="8" width="210" height="34" rx="9" fill="#fff" stroke="#cfcae2" stroke-width="1.6"/><circle cx="38" cy="25" r="5" fill="#ff9e1b"/><text x="52" y="30">sort.<tspan font-weight="700" fill="#b86800">investment</tspan></text><path d="M230 25H262" stroke="#ff9e1b" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="20" y="52" width="210" height="34" rx="9" fill="#fff" stroke="#cfcae2" stroke-width="1.6"/><circle cx="38" cy="69" r="5" fill="#00b2d4"/><text x="52" y="74">sort.<tspan font-weight="700" fill="#00768d">retirement</tspan></text><path d="M230 69H262" stroke="#00b2d4" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="20" y="96" width="210" height="34" rx="9" fill="#fff" stroke="#cfcae2" stroke-width="1.6"/><circle cx="38" cy="113" r="5" fill="#8629ec"/><text x="52" y="118">sort.<tspan font-weight="700" fill="#8629ec">taxes</tspan></text><path d="M230 113H262" stroke="#8629ec" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="20" y="140" width="210" height="34" rx="9" fill="#fff" stroke="#cfcae2" stroke-width="1.6"/><circle cx="38" cy="157" r="5" fill="#ff2782"/><text x="52" y="162">sort.<tspan font-weight="700" fill="#c4004f">cashflow</tspan></text><path d="M230 157H262" stroke="#ff2782" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="20" y="184" width="210" height="34" rx="9" fill="#fff" stroke="#cfcae2" stroke-width="1.6"/><circle cx="38" cy="201" r="5" fill="#00e29a"/><text x="52" y="206">sort.<tspan font-weight="700" fill="#00784f">protection</tspan></text><path d="M230 201H262" stroke="#00e29a" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
+          <path d="M262 25V222Q262 232 252 232H170Q160 232 160 242V250" fill="none" stroke="#8629ec" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="70" y="250" width="180" height="56" rx="12" fill="#fff" stroke="#8629ec" stroke-width="2.6"/>
+          <text x="160" y="274" text-anchor="middle" font-size="15" font-weight="700" fill="#2a1e5c">Your money,</text>
+          <text x="160" y="293" text-anchor="middle" font-size="15" font-weight="700" fill="#8629ec">sorted.</text>
+          <path d="M160 306V318H44V411M44 343H60M44 377H60M44 411H60" fill="none" stroke="#00784f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <g font-size="14" font-weight="700" fill="#2a1e5c" text-anchor="middle">
+            <rect x="60" y="326" width="200" height="34" rx="9" fill="#e8f7f0" stroke="#00784f" stroke-width="1.6"/><text x="160" y="348">Spend guilt-free</text>
+            <rect x="60" y="360" width="200" height="34" rx="9" fill="#e8f7f0" stroke="#00784f" stroke-width="1.6" transform="translate(0 0)"/><text x="160" y="382">Wealth maximised</text>
+            <rect x="60" y="394" width="200" height="34" rx="9" fill="#e8f7f0" stroke="#00784f" stroke-width="1.6"/><text x="160" y="416">Family protected</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="screen-page" id="resolve" data-page-label="A year later">
+    <div class="wrap story-grid">
+      <div class="story-art"><span class="lp rgap" data-line></span><svg class="ink" viewBox="0 0 300 250" role="img" aria-label="Andaaz, a year later, carrying his laughing child on his shoulders as the sun comes up">
+          <circle cx="150" cy="140" r="98" fill="#fdeedb"/>
+          <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <g class="lines" stroke="#975400" fill="none"><path d="M222 70a22 22 0 0 1 44 0"/><path d="M244 36v-9M272 48l6-6M216 48l-6-6"/></g>
+                        <g class="lines" stroke="#2a1e5c" fill="none" transform="translate(70 94)"><path d="M28 156c4-22 20-31 40-33v-9c-16-7-26-23-26-41 0-24 17-43 38-43s38 19 38 43c0 18-10 34-26 41v9c20 2 36 11 40 33"/><path d="M44 58l6-20 8 12 6-16 8 14 8-16 6 16 8-12 6 14 6-12 8 18"/><path d="M68 89q6-5 12-1q6-4 12 1"/><path d="M58 57q7-4 14 0M88 57q7-4 14 0"/><path d="M60 71q6-6 12 0M88 71q6-6 12 0"/><path d="M68 94q12 10 24 0"/><path d="M54 84q3 2 6 0M100 84q3 2 6 0"/></g>
+            <g class="lines" stroke="#8629ec" fill="none">
+              <g transform="translate(110 38) scale(.5)"><path d="M28 156c4-22 20-31 40-33v-9c-16-7-26-23-26-41 0-24 17-43 38-43s38 19 38 43c0 18-10 34-26 41v9c20 2 36 11 40 33" stroke-width="6"/><path d="M50 44c10-10 22-12 30-6 8-6 20-4 30 6" stroke-width="6"/><path d="M60 66q7-7 14 0M86 66q7-7 14 0" stroke-width="6"/><path d="M64 86q16 18 32 0z" stroke-width="6"/></g>
+              <path d="M126 90c-14-4-24-16-26-30M174 90c14-4 24-16 26-30"/>
+            </g>
+          </g>
+        </svg></div>
+      <div>
+        <div class="sec-kicker">Andaaz, a year later</div>
+        <h2 class="story-quote">A home. Their education. Slower mornings, one day.</h2>
+        <p class="story-text">Money isn’t a scoreboard. It’s the quiet confidence that your family is safe today and your future is already spoken for.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen-page" id="start" data-page-label="Start today">
+    <div class="wrap">
+      <div class="page2-head"><div class="sec-kicker">Start today</div><h2 class="sec-title">Start the way Saarthi would.</h2></div>
+        <h3 class="tool-group"><span class="lp tgut" data-line></span>Free tools</h3>
+        <div class="tool-grid">
+          <a class="tool-card" href="/calculators/"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="84" r="62" fill="#fdeedb"/><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="44" y="34" width="72" height="92" rx="8"/><rect x="54" y="44" width="52" height="18" rx="3"/><path d="M58 78h6M78 78h6M98 78h4M58 96h6M78 96h6M98 96h4M58 112h6M78 112h6M98 112h4"/></g></svg><div><h4>Calculators</h4><p>SIP, EMI, retirement and income tax.</p><span class="tool-tag free">Free</span></div></a>
+          <a class="tool-card" href="https://funds.sortmoney.co" target="_blank" rel="noopener"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="84" r="62" fill="#e2f2ea"/><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M36 124h88"/><rect x="46" y="88" width="16" height="36" rx="2"/><rect x="72" y="66" width="16" height="58" rx="2"/><rect x="98" y="46" width="16" height="78" rx="2"/><path d="M106 26l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></g></svg><div><h4>Fund scorecard</h4><p>Every mutual fund scored on returns, risk and cost.</p><span class="tool-tag free">Free</span></div></a>
+          <a class="tool-card" href="https://funds.sortmoney.co" target="_blank" rel="noopener"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="84" r="62" fill="#e3f1f8"/><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="64" cy="82" r="30"/><circle cx="96" cy="82" r="30"/><path d="M80 58v48" stroke-dasharray="4 5"/></g></svg><div><h4>Fund overlap checker</h4><p>See how much your funds hold the same stocks.</p><span class="tool-tag free">Free</span></div></a>
+          <div class="tool-card off"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="84" r="62" fill="#fbe7e1"/><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="70" cy="74" r="28"/><path d="M90 94l26 26"/><path d="M62 62h18M62 70h18M66 62c14 0 14 16 0 16h-4l14 14"/></g></svg><div><h4>Loan analyser</h4><p>Which loan to close first, and when to prepay.</p><span class="tool-tag soon">Coming soon</span></div></div>
+        </div>
+        <h3 class="tool-group">Services</h3>
+        <div class="tool-grid">
+          <a class="tool-card" href="https://health.sortmoney.co/analyse/" target="_blank" rel="noopener"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="84" r="62" fill="#fbe7e1"/><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M48 30h46l18 18v82H48z"/><path d="M94 30v18h18"/><path d="M80 62v24M68 74h24"/><path d="M62 106l8 8 16-16"/></g></svg><div><h4>Health policy analysis</h4><p>Your policy read clause by clause, scored on 101 benefits.</p><span class="tool-tag paid">Paid</span></div></a>
+          <div class="tool-card off"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="84" r="62" fill="#ece6f8"/><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="44" y="70" width="72" height="56" rx="8"/><path d="M58 70V56a22 22 0 0 1 44 0v14"/><path d="M80 90v14"/></g></svg><div><h4>Digital vault</h4><p>All your policies and papers in one safe place.</p><span class="tool-tag soon">Coming soon</span></div></div>
+          <div class="tool-card off"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="84" r="62" fill="#e2f2ea"/><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M80 132s-34-34-34-62a34 34 0 0 1 68 0c0 28-34 62-34 62z"/><path d="M80 56v26M67 69h26"/></g></svg><div><h4>Nearest hospitals</h4><p>Cashless hospitals near you, revised every month.</p><span class="tool-tag soon">Coming soon</span></div></div>
+          <a class="tool-card" href="#next"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="84" r="62" fill="#ece6f8"/><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="36" y="38" width="88" height="84" rx="8"/><path d="M36 58h88M56 30v16M104 30v16"/><path d="M50 76l6 6 10-10M50 100l6 6 10-10M76 78h32M76 102h32"/></g></svg><div><h4>Web planner</h4><p>Your whole plan online: goals, cash flow, tax and cover.</p><span class="tool-tag price">₹1,999 a year</span></div></a>
+        </div>
+    </div>
+  </section>
+
+  <section class="screen-page" id="promise" data-page-label="Our promise">
+    <div class="wrap">
+      <div class="page2-head"><div class="sec-kicker">Straight talk</div><h2 class="sec-title">What we promise, and what we can’t.</h2></div>
+      <div class="promise-grid">
+        <div class="promise yes"><h3>We promise</h3><ul>
+          <li>One flat annual fee, the same as your money grows.</li>
+          <li>₹0 from fund houses, banks or insurers. Direct plans only.</li>
+          <li>Plain English, with the working shown for every number.</li>
+          <li>A review every year, and whenever life changes.</li></ul></div>
+        <div class="promise no"><h3>We can’t promise</h3><ul>
+          <li>Market returns. Nobody can, and anyone who does is selling.</li>
+          <li>That every year will be a good year.</li>
+          <li>The next hot fund. We pick steady ones, scored openly.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen-page early-band" id="next" data-page-label="Early Access">
+    <div class="wrap early-grid">
+      <div>
+        <div class="early-kicker">Early access</div>
+        <h2>Swap guesswork for a plan.</h2>
+        <p>Try the free calculators now, and join the waitlist to hear first when we open.</p>
+        <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px">
+          <a class="btn light sm arrow" href="https://difference.sortmoney.co" target="_blank" rel="noopener">See your difference</a>
+          <a class="btn light sm arrow" href="/calculators/">Free calculators</a>
+        </div>
+      </div>
+      <form class="early-form" id="early" novalidate><span class="lp fend" data-line></span>
+        <label for="em">Email address</label>
+        <input id="em" name="email" type="email" placeholder="you@example.com" required>
+        <label for="mind">What’s on your mind? (optional)</label>
+        <select id="mind" name="mind">
+          <option value="">Choose one</option>
+          <option>Paying less in commissions &amp; fees</option>
+          <option>Planning taxes all year</option>
+          <option>Retirement &amp; goal planning</option>
+          <option>Insurance, Will &amp; family readiness</option>
+        </select>
+        <button class="btn" type="submit">Join the waitlist</button>
+        <p class="err" id="early-err" role="alert" hidden></p>
+        <p class="ok" id="early-ok" role="status" hidden>You’re on the waitlist! We’ll write as soon as we open.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+
+  <!-- ================================================================
+       FOOTER
+       ================================================================ -->
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://difference.sortmoney.co" target="_blank" rel="noopener">The difference we make</a>
+      <a href="https://risk.sortmoney.co" target="_blank" rel="noopener">Risk Profile</a>
+      <a href="https://funds.sortmoney.co" target="_blank" rel="noopener">Fund Scorecard</a>
+      <a href="/calculators/">Calculators</a>
+    </div>
+    <p>sortmoney offers financial education and self-guided tools. We are not registered with SEBI as an investment adviser and do not provide personalised investment advice.</p>
+  </div>
+</footer>
+
+
+<script type="module" src="/home/home.js?v=13"></script>
+
+
+
+<script>
+/* sample3, 1: the page-long line. One stroke runs from Saarthi's pen through every page and ends at the waitlist.
+   It is drawn up to the point 70% down the screen, so it grows as you read; a glowing dot is the pen tip. */
+(function () {
+  var main = document.getElementById('story'), svg = document.getElementById('lifeline');
+  if (!main || !svg) return;
+  var base = svg.querySelector('.base'), ink = svg.querySelector('.drawn'), tip = svg.querySelector('.tip');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches, L = 0, lut = [];
+  function points() {
+    var M = main.getBoundingClientRect(), phone = innerWidth < 900, out = [];
+    main.querySelectorAll('[data-line]').forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (!r.width && !r.height && !r.top && !r.left) return;          // hidden
+      var x = r.left + r.width / 2 - M.left, y = r.top + r.height / 2 - M.top;
+      if (phone) x = el.classList.contains('pnode') || el.classList.contains('pend') ? x : 20;
+      if (!out.length || y > out[out.length - 1][1] + 4) out.push([x, y]);
+    });
+    return out;
+  }
+  function build() {
+    var p = points(); if (p.length < 2) return;
+    var d = 'M' + p[0][0] + ' ' + p[0][1];
+    for (var i = 1; i < p.length; i++) {
+      var a = p[i - 1], b = p[i], dy = b[1] - a[1];
+      d += Math.abs(b[0] - a[0]) < 1 ? ' L' + b[0] + ' ' + b[1]
+        : ' C' + a[0] + ' ' + (a[1] + dy * .5) + ' ' + b[0] + ' ' + (b[1] - dy * .5) + ' ' + b[0] + ' ' + b[1];
+    }
+    var M = main.getBoundingClientRect();
+    svg.setAttribute('viewBox', '0 0 ' + M.width + ' ' + M.height); svg.style.height = M.height + 'px';
+    base.setAttribute('d', d); ink.setAttribute('d', d);
+    L = ink.getTotalLength(); lut = [];
+    for (var k = 0; k <= 600; k++) { var l = L * k / 600; lut.push([l, ink.getPointAtLength(l).y]); }
+    ink.style.strokeDasharray = L + ' ' + L;
+    update();
+  }
+  function update() {
+    if (!L) return;
+    var target = still ? 1e9 : innerHeight * .7 - main.getBoundingClientRect().top, l;
+    if (target >= lut[lut.length - 1][1]) l = L;
+    else if (target <= lut[0][1]) l = 0;
+    else {
+      var lo = 0, hi = lut.length - 1;
+      while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (lut[mid][1] < target) lo = mid; else hi = mid; }
+      var A = lut[lo], B = lut[hi]; l = A[0] + (B[0] - A[0]) * ((target - A[1]) / ((B[1] - A[1]) || 1));
+    }
+    ink.style.strokeDashoffset = L - l;
+    var pt = ink.getPointAtLength(l); tip.setAttribute('cx', pt.x); tip.setAttribute('cy', pt.y);
+    tip.style.opacity = l > 2 && l < L - 2 ? 1 : 0;
+  }
+  var raf = 0, wait;
+  addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; update(); }); }, { passive: true });
+  addEventListener('resize', build); addEventListener('load', build);
+  if (document.fonts) document.fonts.ready.then(build);
+  if ('ResizeObserver' in window) new ResizeObserver(function () { clearTimeout(wait); wait = setTimeout(build, 80); }).observe(main);
+  build();
+})();
+
+/* sample3, 2: every drawing draws itself, one line at a time, the first time it comes into view */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var svgs = document.querySelectorAll('svg.ink');
+  function lines(svg) { return svg.querySelectorAll('.lines path, .lines circle, .lines rect, .lines ellipse'); }
+  svgs.forEach(function (svg) {
+    lines(svg).forEach(function (el) {
+      if (getComputedStyle(el).stroke === 'none') { el.style.opacity = 0; return; }   // eyes and dots fade in
+      var len = el.getTotalLength ? el.getTotalLength() : 0; if (!len) return;
+      el.style.strokeDasharray = len + ' ' + len; el.style.strokeDashoffset = len;
+    });
+  });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return; io.unobserve(e.target);
+      lines(e.target).forEach(function (el, i) {
+        el.style.transition = 'stroke-dashoffset 1.1s ease ' + (i * .04) + 's, opacity .4s ease ' + (.6 + i * .03) + 's';
+        el.style.strokeDashoffset = 0; el.style.opacity = 1;
+      });
+    });
+  }, { threshold: .35 });
+  svgs.forEach(function (svg) { io.observe(svg); });
+})();
+</script>
+</body>
+</html>
