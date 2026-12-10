@@ -16,7 +16,8 @@ import { SEED } from '@/plan/seed';
 import { head } from '@/ui/layout/pageHeader';
 import { btn } from '@/ui/parts/basics';
 import { fold } from '@/ui/parts/folds';
-import { folds, month, persist, state } from '@/ui/state/store';
+import { editL, folds, month, persist, state } from '@/ui/state/store';
+import { mIn, xBtn } from '@/ui/parts/rows';
 import { esc } from '@/ui/utils/dom';
 import { money } from '@/ui/utils/format';
 
@@ -26,11 +27,12 @@ export const fundNote = name => NOTES[key(name)] || {};
 
 /* One fund per row: name and kind, then the figures in fixed columns, then why we picked it as plain text.
    "Edit" turns the reason into a box to type in; it saves when the box loses focus. */
+const infoOf = name => state.fundInfo?.[key(name)] || {};
 const whyOf = f => { const n = fundNote(f.name); return state.fundWhy?.[key(f.name)] ?? (n.why || f.note || ''); };
 const rin = (f, k, l) => `<input data-fret="${f.src}" data-ff="${k}" inputmode="decimal" value="${Number.isFinite(f[k]) ? esc(fmtIn(f[k])) : ''}" placeholder="${(k === 'ret' ? f.fallback : Number.isFinite(f.ret) ? f.ret : f.fallback).toFixed(1)}" aria-label="${l} return for ${esc(f.name)}, % a year">`;
 function row(f, tot, cols) {
   const no = NUM++;
-  const n = fundNote(f.name), kind = n.kind || f.kind || '', why = whyOf(f);
+  const n = { ...fundNote(f.name), ...infoOf(f.name) }, kind = n.kind || f.kind || '', why = whyOf(f);
   const cell = (on, v, l, cls = '') => on ? `<div class="fr-c ${cls}"><b>${v}</b><small>${l}</small></div>` : `<div class="fr-c fr-empty"></div>`;
   return `<article class="fr fr-c1" style="--c:${fundC(no)}">
    <div class="fr-top">
@@ -44,13 +46,27 @@ function row(f, tot, cols) {
   </article>`;
 }
 
+/* Edit mode for a group: name, type, amount and fund size in boxes; goal and retirement funds can be added or removed.
+   Goal and retirement funds use the same boxes as Goals & investing (data-li), so the two screens stay in step. */
+const editKey = id => id === 'fd-long' ? 'f:r' : id.startsWith('fd-g') ? 'f:' + id.slice(4) : id;
+function editRow(f) {
+  const no = NUM++, k = key(f.name), n = { ...fundNote(f.name), ...infoOf(f.name) }, txt = (attr, v, l, ph = '') => `<input ${attr} maxlength="80" autocomplete="off" value="${esc(v || '')}" placeholder="${esc(ph)}" aria-label="${esc(l)}">`;
+  const src = f.src ? f.src.split('|') : null, lk = src ? (src[0] === 'r' ? 'f:r|' + src[1] : 'f:' + src[1] + '|' + src[2]) : '';
+  const name = src ? txt(`data-li="${lk}|name"`, f.name, 'Fund name') : f.pot ? txt(`data-liqname="${esc(f.pot.name)}"`, f.name, 'Fund for the ' + f.pot.name + ' pot') : txt('data-emfund', f.name, 'Emergency fund');
+  const amount = src ? mIn(`data-li="${lk}|monthly"`, f.monthly, f.name + ' monthly') : f.em ? mIn('data-alloc="emergency"', f.lump, 'Emergency money kept') : `<span class="fe-fixed">${money(f.monthly, true)}</span>`;
+  return `<div class="fe-row" style="--c:${fundC(no)}">${fnum(no)}${name}${txt(`data-finfo="${esc(k)}|kind"`, n.kind || f.kind, f.name + ' type', 'Type')}${amount}${txt(`data-finfo="${esc(k)}|size"`, n.size, f.name + ' fund size', 'Fund size')}${src ? xBtn(src[0] === 'r' ? 'f:r' : 'f:' + src[1], +(src[0] === 'r' ? src[1] : src[2]), f.name) : '<span></span>'}</div>`;
+}
+const GC = { 'fd-pots': '#00b2d2', 'fd-emergency': '#00b886', 'fd-long': '#8629ec' }, GOALC = ['#ff9e1b', '#ff2782', '#5b6cff'];
+const gcOf = id => GC[id] || GOALC[(+id.slice(4) || 0) % GOALC.length];
 function group(id, title, sub, purpose, kindWhy, funds, go, ret, nk) {
   if (!funds.length) return '';
-  const m = sum(funds, f => f.monthly || 0), l = sum(funds, f => f.lump || 0), cols = { share: funds.length > 1 && m > 0, ret: !!ret };
+  const m = sum(funds, f => f.monthly || 0), l = sum(funds, f => f.lump || 0), cols = { share: funds.length > 1 && m > 0, ret: !!ret }, ek = editKey(id), ed = editL === ek, canAdd = ek.startsWith('f:');
+  const editBtn = btn(ed ? 'Done' : 'Edit funds', 'edit|' + ek, !ed, true), addBtn = ed && canAdd ? btn('Add a fund', 'add|' + ek, true, true) : '';
+  const list = ed ? `<div class="fe-list"><div class="fe-row fe-head"><span></span><span>Fund</span><span>Type</span><span>${funds.some(f => f.monthly > 0) ? 'Monthly ₹' : 'Kept ₹'}</span><span>Fund size</span><span></span></div>${funds.map(editRow).join('')}</div>` : `<div class="fr-list">${funds.map(f => row(f, m, cols)).join('')}</div>`;
   return fold(id, title, sub, [m ? money(m, true) + ' a month' : '', l ? money(l, true) + ' kept' : ''].filter(Boolean).join(', '),
     advNoteBox('advnote', nk, state.advNote?.[nk], false, ALLNAMES) + `<div class="fr-bar"><details class="fd-more"><summary>What it is for${kindWhy ? ', and why this kind of fund' : ''}</summary><div class="fd-purpose"><div><span class="fd-label">What it is for</span><p>${purpose}</p></div>${kindWhy ? `<div><span class="fd-label">Why this kind of fund</span><p>${kindWhy}</p></div>` : ''}<div class="fd-go">${btn(go[0], go[1], true, true)}</div></div></details>
-     ${ret ? `<p class="fr-retline"><span>Realistic return</span><b>${ret[0].toFixed(1)}% a year</b>${ret[2] ? `<span>range</span><b>${ret[2][0].toFixed(1)}% to ${ret[2][1].toFixed(1)}%</b>` : ''}<small>${ret[1]}</small></p>` : ''}</div>
-     ${cols.ret ? `<div class="fcols fr-cols"><span>Fund</span><span>Amount</span><span>Share</span><span>Fund size</span><span>Return range</span><span>Realistic return</span></div>` : ''}<div class="fr-list">${funds.map(f => row(f, m, cols)).join('')}</div>`);
+     ${ret ? `<p class="fr-retline"><span>Realistic return</span><b>${ret[0].toFixed(1)}% a year</b>${ret[2] ? `<span>range</span><b>${ret[2][0].toFixed(1)}% to ${ret[2][1].toFixed(1)}%</b>` : ''}</p>` : ''}<span class="fe-btns">${addBtn}${editBtn}</span></div>
+     ${cols.ret && !ed ? `<div class="fcols fr-cols"><span>Fund</span><span>Amount</span><span>Share</span><span>Fund size</span><span>Return range</span><span>Realistic return</span></div>` : ''}${list}`).replace('<details class="fold"', `<details class="fold fd-grp" style="--gc:${gcOf(id)}"`);
 }
 
 export function fundsView() {
@@ -63,7 +79,7 @@ export function fundsView() {
   if (s.emergencyFund) G.push(['fd-emergency', 'Emergency money', 'for a job loss or a medical bill',
     'A cushion of ' + money(s.emergencyCash || 0) + ' for a job loss, a medical bill or an urgent repair, kept apart from everything else so it is never spent by accident.',
     'It has to be there at a day’s notice, whatever the markets are doing. Liquid funds hold loans of up to 91 days only, so the value barely moves; money usually reaches the bank the next working day, and up to ₹50,000 can be taken out instantly.',
-    s.emergencyFund ? [{ name: s.emergencyFund, kind: 'Liquid fund', lump: s.emergencyCash || 0 }] : [], ['See it in Protection', 'popen|pem'], null, 'emergency']);
+    s.emergencyFund ? [{ name: s.emergencyFund, kind: 'Liquid fund', lump: s.emergencyCash || 0, em: true }] : [], ['See it in Protection', 'popen|pem'], null, 'emergency']);
   s.goals.forEach((g, i) => { if (g.hold) return; const f = (g.funds || []).filter(x => x.name); if (!f.length) return;
     G.push(['fd-g' + i, esc(g.name), 'needs ' + money(g.amount) + ' by ' + g.year, (fundNote(f[0].name).goal || 'Money building up for ' + esc(g.name.toLowerCase())) + ', aiming for ' + money(g.amount) + ' by ' + g.year + '.', fundNote(f[0].name).purpose || '', f.map(x => ({ ...x, lump: x.value, src: 'g|' + i + '|' + g.funds.indexOf(x), fallback: mixReturn(g.mix) })), ['See the goal', 'gopen|' + i], [goalRate(g), fromFunds(g.funds) ? 'weighted by each fund’s SIP, used for this goal' : 'from the goal’s asset mix, until each fund’s return is typed in', hasRange(g.funds) ? [goalRate(g, 'lo'), goalRate(g, 'hi')] : null], 'goal:' + key(g.name)]); });
   const rf = (s.retFunds || []).filter(x => x.name);
@@ -74,10 +90,10 @@ export function fundsView() {
   ALLNAMES = G.flatMap(g => g[5].map(f => f.name)); NUM = 0;
   G.forEach(g => { if (folds[g[0]] === undefined) folds[g[0]] = true; });
   const all = G.flatMap(g => g[5]), m = sum(all, f => f.monthly || 0);
-  const sumRow = `<div class="fd-sum">${G.map(g => `<button data-action="fdjump|${g[0]}"><span>${g[1]}</span><b>${g[5].length} fund${g[5].length > 1 ? 's' : ''}</b><small>${sum(g[5], f => f.monthly || 0) ? money(sum(g[5], f => f.monthly || 0), true) + ' a month' : money(sum(g[5], f => f.lump || 0), true) + ' kept'}</small></button>`).join('')}</div>`;
-  return head('', 'Suggested funds', 'Every fund in your plan, grouped by the job it does, with why we picked it. ' + (all.length ? all.length + ' funds, ' + money(m, true) + ' a month by SIP.' : ''), '') +
+  const sumRow = `<div class="fd-sum">${G.map(g => `<button data-action="fdjump|${g[0]}" style="--gc:${gcOf(g[0])}"><span>${g[1]}</span><b>${g[5].length} fund${g[5].length > 1 ? 's' : ''}</b><small>${sum(g[5], f => f.monthly || 0) ? money(sum(g[5], f => f.monthly || 0), true) + ' a month' : money(sum(g[5], f => f.lump || 0), true) + ' kept'}</small></button>`).join('')}</div>`;
+  return head('', 'Suggested funds', '', '') +
     (G.length ? sumRow + G.map(g => group(...g)).join('') : `<section class="panel"><p class="note">The funds will be listed here once we have chosen them together.</p></section>`) +
-    `<p class="note" style="margin-top:14px">Fund sizes are as of November 2026. Past returns don’t promise future ones; we review these funds with you every year.</p>`;
+    `<p class="note" style="margin-top:14px">Fund sizes as of November 2026. Past returns do not guarantee future returns.</p>`;
 }
 
 /* "Why we picked it" is typed straight into the card and saved with the plan (state.fundWhy, keyed by fund name). */
@@ -103,4 +119,16 @@ document.addEventListener('click', e => {
   box.innerHTML = `<span>Why we picked it</span><textarea data-fundwhy="${esc(k)}" rows="${Math.min(8, Math.max(3, Math.ceil(txt.length / 80)))}" placeholder="Type why this fund is in the plan.">${esc(txt)}</textarea><small class="note">Saves when you click away.</small>`;
   const ta = box.querySelector('textarea'); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
   ta.addEventListener('blur', () => setTimeout(render, 0), { once: true });
+});
+
+/* Edit mode on Suggested funds: a fund's type and size (state.fundInfo, by fund name), the fund each pot is kept in
+   (state.liquidNames) and the emergency fund. Amounts and goal or retirement funds save through the usual boxes. */
+document.addEventListener('change', e => {
+  const d = e.target.dataset, v = e.target.value.trim().slice(0, 80);
+  if (d.finfo !== undefined) { const [k, f] = d.finfo.split('|'); state.fundInfo = { ...(state.fundInfo || {}), [k]: { ...(state.fundInfo?.[k] || {}), [f]: v } }; }
+  else if (d.liqname !== undefined) { if (!v) { render(); return; } state.liquidNames = { ...(state.liquidNames || {}), [d.liqname]: v }; }
+  else if (d.emfund !== undefined) { if (!v) { render(); return; } state.emergencyFund = v; }
+  else return;
+  const a = document.activeElement, sel = a && a !== e.target && a.dataset ? Object.keys(a.dataset).map(k => `[data-${k.replace(/[A-Z]/g, m => '-' + m.toLowerCase())}="${CSS.escape(a.dataset[k])}"]`).join('') : '';
+  persist(); render(); if (sel) document.querySelector(sel)?.focus();
 });

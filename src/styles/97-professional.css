@@ -1,0 +1,88 @@
+/* Full plans as a professional document (December 2026): one line per heading, bordered summary boxes, coloured fund
+   groups, typed boxes in place of sliders and crisp tables. Loaded last, so it holds for both designs (v1 and v2). */
+
+/* ---- one line everywhere: fold and section headings never wrap ---- */
+.fold>summary>span:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fold>summary .amt,.fold>summary .pill,.dsec>summary .dright{white-space:nowrap;flex:none}
+.dsec>summary h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dsec>summary .dright{font-size:13px}
+.lrow .v.wide{white-space:nowrap;text-align:right}
+.goaltop b,.futuremetrics strong,.hl-tile b,.fd-sum b{white-space:nowrap}
+
+/* ---- summary boxes: a light full border in their own colour (house style rule 14) ---- */
+.hl-tile,html.v2 .hl-tile{border:1.5px solid color-mix(in srgb,var(--cc,#cfc6da) 50%,#fff)!important;box-shadow:0 2px 0 color-mix(in srgb,var(--cc,#cfc6da) 25%,#fff)!important}
+.hl-tile.c-net,html.v2 .hl-tile.c-net{border-color:#ddd5e6!important}
+
+/* ---- Cashflow tabs without subtitles; Money flow heading with the month on the same line ---- */
+.ctab{padding-top:11px;padding-bottom:11px}
+.mf-panel .mf-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+.mf-panel .mf-head h2{margin:0}
+.mf-month{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.fe-fixed{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;padding-right:4px}
+
+/* ---- Suggested funds: each group in its own colour ---- */
+.fd-sum button,html.v2 .fd-sum button{background:color-mix(in srgb,var(--gc,#8629ec) 7%,#fff)!important;border:1.5px solid color-mix(in srgb,var(--gc,#8629ec) 45%,#fff)!important;box-shadow:0 2px 0 color-mix(in srgb,var(--gc,#8629ec) 22%,#fff)!important}
+.fd-sum button span{color:color-mix(in srgb,var(--gc,#8629ec) 75%,#1b2a35);font-weight:600}
+.fd-sum button:hover{background:color-mix(in srgb,var(--gc,#8629ec) 12%,#fff)!important}
+.fold.fd-grp,html.v2 .fold.fd-grp{border:1.5px solid color-mix(in srgb,var(--gc) 45%,#fff)!important;box-shadow:0 2px 0 color-mix(in srgb,var(--gc) 22%,#fff)!important}
+.fold.fd-grp>summary{background:color-mix(in srgb,var(--gc) 7%,#fff)}
+.fold.fd-grp>summary:hover{background:color-mix(in srgb,var(--gc) 12%,#fff)}
+.fold.fd-grp>summary>span:first-child{color:color-mix(in srgb,var(--gc) 70%,#1b2a35)}
+.fd-grp .fr-bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.fd-grp .fr-bar .fd-more{flex:0 1 auto}
+.fe-btns{display:inline-flex;gap:8px;margin-left:auto}
+.fe-list{display:grid;gap:6px;margin-top:8px}
+.fe-row{display:grid;grid-template-columns:26px minmax(0,2.2fr) minmax(0,1fr) 130px 120px 30px;gap:8px;align-items:center}
+.fe-row input{width:100%;min-width:0}
+.fe-head{font-size:11px;font-weight:600;color:var(--muted);padding:0 0 2px}
+@media(max-width:760px){.fe-row{grid-template-columns:26px minmax(0,1fr) 30px}.fe-row>:nth-child(n+3):not(:last-child){grid-column:2}.fe-head{display:none}.fe-btns{margin-left:0}}
+
+/* ---- Goals & investing: savings set aside coloured by where the goal stands ---- */
+input.st-good,.lrow input.st-good,html.v2 input.st-good:not([type=checkbox]):not([type=radio]):not([type=range]),html.v2 input.st-good:not([type=checkbox]):not([type=radio]):not([type=range]):hover{background:#e3fcf3!important;border-color:#8ef0cc!important;color:#06563e!important}
+input.st-warn,.lrow input.st-warn,html.v2 input.st-warn:not([type=checkbox]):not([type=radio]):not([type=range]),html.v2 input.st-warn:not([type=checkbox]):not([type=radio]):not([type=range]):hover{background:#fff4e3!important;border-color:#ffd08f!important;color:#7a4600!important}
+input.st-bad,.lrow input.st-bad,html.v2 input.st-bad:not([type=checkbox]):not([type=radio]):not([type=range]),html.v2 input.st-bad:not([type=checkbox]):not([type=radio]):not([type=range]):hover{background:#fff0f6!important;border-color:#ffb3d2!important;color:#9e0049!important}
+.goaltop{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:600px){.goaltop{grid-template-columns:1fr 1fr}}
+
+/* ---- Projections: typed boxes in place of sliders, four figures, crisp table ---- */
+.wboxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end}
+.wboxes.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wbox{display:flex;flex-direction:column;gap:6px;min-width:0}
+.wbox label{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wbox-in{position:relative;display:block}
+.wbox input,.wbox select{width:100%;height:40px;box-sizing:border-box;font-size:15px;font-weight:500}
+.wbox input{text-align:right}
+.wbox-in i{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;color:var(--muted);pointer-events:none}
+.wbox-in input:has(+i){padding-right:26px}
+.panel .steprow{margin:12px 0 0}
+.futuremetrics.four{grid-template-columns:repeat(4,minmax(0,1fr));padding:4px 0 12px}
+.futuremetrics.four>div{border:1px solid var(--edge);padding:10px 14px;background:#fff}
+.futuremetrics.four strong{font-size:22px;margin-top:4px}
+html.v2 .futuremetrics.four>div{border-radius:var(--r-sm,10px)}
+table.gproj.crisp th{padding:7px 10px;font-size:11.5px;white-space:nowrap}
+table.gproj.crisp td{padding:7px 10px;vertical-align:middle;white-space:nowrap}
+table.gproj.crisp .fundbar{margin:0 0 3px}
+@media(max-width:800px){.wboxes,.wboxes.three{grid-template-columns:1fr 1fr}.futuremetrics.four{grid-template-columns:1fr 1fr}.futuremetrics.four>div:last-child{grid-column:auto}}
+@media(max-width:480px){.futuremetrics.four strong{font-size:18px}}
+
+/* single line: fund names in the Money flow chart, a fund's kind line, the side panel */
+.mf-sips li span,.mf-fhead .mf-kname,.mf-kname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.fr-nm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.sidebottom a,.sidebottom .btn{white-space:nowrap}
+.goaltop b.negative{color:var(--pink-ink)}.goaltop b.positive{color:var(--green-ink)}
+.futuremetrics strong.negative{color:var(--pink-ink)}.futuremetrics strong.positive{color:var(--green-ink)}
+.gchart svg{max-height:300px}
+/* dashboard: the investing box in two rows of three, so no label wraps */
+.dinv{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.dinv span,.dbox .sline span,.dbox .sline strong,.dmini strong,.dmini .note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:600px){.dinv{grid-template-columns:1fr 1fr!important}}
+.fundlist .lrow .v.l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* phones: a heading keeps its one line; the amount beside it moves to a line of its own below */
+@media(max-width:600px){
+ .fold>summary,.dsec>summary{flex-wrap:wrap;row-gap:2px}
+ .fold>summary>span:first-child,.dsec>summary h2{flex:1 1 calc(100% - 28px);white-space:normal;overflow:visible}
+ .fold>summary::after,.dsec>summary::after{order:2}
+ .fold>summary .amt,.fold>summary>.pill,.dsec>summary .dright{order:3;margin-left:0!important;flex:1 1 100%;text-align:left}
+}
+.fd-sum button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:600px){.fd-sum button span{font-size:11px}}

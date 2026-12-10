@@ -25,5 +25,5 @@ export function glideChart(g) {
   return `<div class="goalglide"><h3>How the mix changes until ${g.year}</h3>
   <div class="glidewrap" role="img" aria-label="How this goal’s mix moves from equity towards debt and cash until ${g.year}"><div class="gy" aria-hidden="true"><span>100%</span><span>50%</span><span>0%</span></div><div class="gplot"><svg class="glide" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">${polys}${lines}</svg><div class="gx" aria-hidden="true">${xl}</div><div class="gcap" aria-hidden="true"><span>Now</span><span>Years left until the goal</span><span>Goal date</span></div></div></div>
   <div class="glegend">${key}</div>
-  <p class="note">Equity steps down as the date comes closer (at most 70% with 7 to 10 years left, 50% with 5 to 7, 30% with 3 to 5, 10% with 1 to 3), and in the final year the money waits in a liquid fund or deposits. Move existing money gradually; new money goes to debt first. The figures above use today’s mix.</p></div>`;
+  </div>`;
 }

@@ -583,6 +583,37 @@
         "house"
       ],
       "fitSavings": true
+    },
+    {
+      "id": "2026-12-10-december-january",
+      "set": {
+        "months": {
+          "2026-12": {
+            "income": 550000,
+            "invest": 280000,
+            "retInvest": 140000,
+            "goals": {
+              "Building the business": 140000
+            },
+            "note": "December and January together bring in ₹11 L, ₹5.5 L a month. Spending and the pots stay the same. Of the ₹2.8 L left each month, ₹1.4 L goes to the retirement SIP and ₹1.4 L to Quantum Liquid Fund for the business. From February the usual plan comes back."
+          },
+          "2027-01": {
+            "income": 550000,
+            "invest": 280000,
+            "retInvest": 140000,
+            "goals": {
+              "Building the business": 140000
+            },
+            "note": "December and January together bring in ₹11 L, ₹5.5 L a month. Spending and the pots stay the same. Of the ₹2.8 L left each month, ₹1.4 L goes to the retirement SIP and ₹1.4 L to Quantum Liquid Fund for the business. From February the usual plan comes back."
+          }
+        }
+      }
+    },
+    {
+      "id": "2026-12-10-no-payments-from-salary",
+      "monthlyFrom": {
+        "Salary account": []
+      }
     }
   ],
   "fundNotes": {
@@ -634,5 +665,6 @@
       "why": "Tracks the Nasdaq-100: the 100 largest non-financial companies on the US Nasdaq exchange, such as Apple, Microsoft and Nvidia. It adds a second country and the dollar. It starts at ₹20,000 a month and may rise as you get used to US investing."
     }
   },
-  "theme": "v2"
+  "theme": "v2",
+  "salaryCurrent": true
 }

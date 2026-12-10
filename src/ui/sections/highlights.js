@@ -73,6 +73,7 @@ export function glance(area, tiles, s = state) {
   const look = items.filter(x => x[0] !== 'good').sort((a, b) => rank[a[0]] - rank[b[0]]), well = items.filter(x => x[0] === 'good');
   const item = ([lv, title, detail, action]) => `<li><button class="hl-item ${lv}" data-action="${action}"><i aria-hidden="true">${lv === 'good' ? '✓' : '!'}</i><span><strong>${title}</strong><small>${detail}</small></span><em aria-hidden="true">→</em></button></li>`;
   const list = (title, cls, a, empty, max) => `<div class="hl-list ${cls}"><h3>${title} <span class="${a.length?'':'zero'}">${a.length}</span></h3>${a.length ? `<ul>${a.slice(0, max).map(item).join('')}</ul>${a.length > max ? `<p class="note">And ${a.length - max} more.</p>` : ''}` : `<p class="note">${empty}</p>`}</div>`;
+  if (area !== 'dash') return `<div class="hl-tiles">${tiles.join('')}</div>`;   // the tiles carry the status; the lists only on the dashboard
   return `<div class="hl-tiles">${tiles.join('')}</div><div class="hl-lists">${list('Needs attention', 'look', look, 'Nothing right now. Everything here is where it should be.', 5)}${list('Going well', 'well', well, 'Nothing to show yet.', 5)}</div>`;
 }
 
@@ -83,5 +84,5 @@ export function highlights(s = state) {
     tile('c-salary', 'Income after tax', money(t.available, true), 'a month', 'inputs'),
     tile('c-basic', 'Spending', money(t.spending, true), 'monthly list and pots', 'cash'),
     tile('c-invest', 'Investing', money(s.invest, true), pct(s.invest, t.gross) + ' of income', 'goals'),
-    tile('c-net', 'Net worth', money(st.net, true), money(st.assets, true) + ' owned · ' + money(st.loans, true) + ' owed', 'own')], s);
+    tile('c-net', 'Net worth', money(st.net, true), money(st.assets, true) + ' owned, ' + money(st.loans, true) + ' owed', 'own')], s);
 }

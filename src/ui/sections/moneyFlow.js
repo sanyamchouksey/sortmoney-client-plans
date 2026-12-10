@@ -26,20 +26,20 @@ const drop = label => `<i class="mf-drop" aria-hidden="true"><span>${label}</spa
 
 export function flowChart(e) {
   const f = moneyFlow(e), t = f.t, w = e.salary + e.spouse + e.freelance + e.other;
-  const funds = f.funds.map((x, i) => `<li><div class="mf-kid mf-fund" style="--fc:${FUND_SHADES[i]}"><div class="mf-fhead"><span class="mf-kname">${x.scheme ? `<mark class="mf-fundname">${esc(x.scheme)}</mark>` : esc(fundLabel(x.name))}</span>${amt(x.monthly)}</div>${x.scheme ? `<div class="mf-scheme">For the ${esc(x.name)} pot</div>` : ''}
+  const funds = f.funds.map((x, i) => `<li><div class="mf-kid mf-fund" style="--fc:${FUND_SHADES[i]}"><div class="mf-fhead"><span class="mf-kname" title="${esc(x.scheme || fundLabel(x.name))}">${x.scheme ? `<mark class="mf-fundname">${esc(x.scheme)}</mark>` : esc(fundLabel(x.name))}</span>${amt(x.monthly)}</div>${x.scheme ? `<div class="mf-scheme">For the ${esc(x.name)} pot</div>` : ''}
    <div class="mf-fpots">${x.pots.length ? x.pots.map(b => `<span>${esc(b.name)}</span>`).join('') : '<em>No pot kept here yet</em>'}</div>
    <div class="mf-swap"><span>↓ SIP from account 2</span><span>↑ Redeem to account 2</span></div></div></li>`).join('');
   const kept = `<li><div class="mf-kid mf-stay"><div class="mf-fhead"><span class="mf-kname">Stays in account 2</span>${amt(f.kept.monthly)}</div><div class="mf-fpots">${f.kept.pots.map(b => `<span>${esc(b.name)}</span>`).join('') || '<em>Nothing</em>'}</div></div></li>`;
-  const col = (cls, num, title, sub, value, edge, kids, owner = '') => `<div class="mf-col ${cls}">${drop(edge)}<div class="mf-node"><h4><span class="number">${num}</span>${title}</h4>${who(owner)}${amt(value, 'big')}<p>${sub}</p></div><ul class="mf-kids">${kids}</ul></div>`;
+  const col = (cls, num, title, sub, value, edge, kids, owner = '') => `<div class="mf-col ${cls}">${drop(edge)}<div class="mf-node"><h4><span class="number">${num}</span>${title}</h4>${who(owner)}${amt(value, 'big')}</div><ul class="mf-kids">${kids}</ul></div>`;
   return `<div class="mflow" role="figure" aria-label="Where the money goes each month">
   <div class="mf-legend"><span class="k-salary">Salary account</span><span class="k-basic">1 Basic spends</span><span class="k-yearly">2 Yearly spends &amp; its liquid funds</span><span class="k-invest">Monthly investing</span></div>
   <div class="mf-top"><div class="mf-node mf-income"><h4>Income</h4>${amt(w, 'big')}<div class="mf-src">${[['Main income', e.salary], ['Spouse', e.spouse], ['Freelance', e.freelance], ['Other', e.other]].filter(x => x[1] > 0).map(x => `<span>${x[0]} <b>${money(x[1], true)}</b></span>`).join('')}</div>${e.tds > 0 ? `<p>${money(e.tds, true)} tax taken at source before it lands</p>` : ''}</div>
    <i class="mf-stem" aria-hidden="true"></i>
-   <div class="mf-node mf-salary"><h4><span class="number">₹</span>Salary account</h4>${who('salary')}${amt(t.bank, 'big')}<p>Everything lands here first</p></div><i class="mf-stem" aria-hidden="true"></i></div>
+   <div class="mf-node mf-salary"><h4><span class="number">₹</span>Salary account</h4>${who('salary')}${amt(t.bank, 'big')}</div><i class="mf-stem" aria-hidden="true"></i></div>
   <div class="mf-cols">
    ${col('c-basic', '1', 'Basic spends account', 'Everyday spending through the month', t.toBasic, 'Transfer', f.basic.map(x => kid(x.name, amt(x.monthly))).join(''), 'basic')}
    ${col('c-yearly', '2', 'Yearly spends account', 'The pots, for bills that come a few times a year', t.toYearly, 'Transfer', funds + kept, 'yearly')}
-   ${col('c-invest', '↗', 'Monthly investing', 'Paid straight from Salary by SIP', t.investit, 'SIP', f.invest.map(x => kid(esc(x.name), amt(x.monthly, x.spare ? (x.monthly < 0 ? 'neg' : 'spare') : ''), x.funds?.length ? `<ul class="mf-sips">${x.funds.map(s => `<li><span>${esc(s.name)}</span><b>${money(s.monthly, true)}</b></li>`).join('')}</ul>` : '')).join(''))}
+   ${col('c-invest', '↗', 'Monthly investing', 'Paid straight from Salary by SIP', t.investit, 'SIP', f.invest.map(x => kid(esc(x.name), amt(x.monthly, x.spare ? (x.monthly < 0 ? 'neg' : 'spare') : ''), x.funds?.length ? `<ul class="mf-sips">${x.funds.map(s => `<li><span title="${esc(s.name)}">${esc(s.name)}</span><b>${money(s.monthly, true)}</b></li>`).join('')}</ul>` : '')).join(''))}
    ${col('c-stay', '₹', 'Stays in Salary', t.own > 0 ? 'Own spends, tax, work and the unexpected' : 'Kept back for tax, work and the unexpected', t.own + t.tax + e.work + t.buffer, 'Stays', (t.own > 0 ? kid('Own monthly spends', amt(t.own), `<div class="mf-fpots mf-ownpots">${f.own.map(b => `<span>${esc(b.name)}</span>`).join('')}</div>`) : '') + kid('Tax reserve', amt(t.tax)) + kid('Work costs', amt(e.work)) + (e.contingency ? kid('Contingency', amt(e.contingency)) : '') + kid('Working buffer', amt(t.buffer - (e.contingency || 0), t.buffer - (e.contingency || 0) < -1 ? 'neg' : 'pos')))}
   </div></div>`;
 }
@@ -48,14 +48,13 @@ export function yearlySplit(e) {
   const f = moneyFlow(e), total = f.t.toYearly || 1, s = state;
   const parts = [...f.funds.map((x, i) => ({ name: fundLabel(x.name), sub: x.scheme, v: x.monthly, c: FUND_SHADES[i] })), { name: 'Stays in account 2', v: f.kept.monthly, c: '#d9d2e0' }];
   const bar = `<div class="mf-bar" role="img" aria-label="${parts.map(p => p.name + ' ' + Math.round(p.v / total * 100) + '%').join(', ')}">${parts.filter(p => p.v > 0).map(p => `<span style="flex:${p.v};background:${p.c}"></span>`).join('')}</div>
-   <div class="mf-barkey">${parts.map(p => `<div><i style="background:${p.c}"></i><span>${esc(p.name)}${p.sub ? `<em>${esc(p.sub)}</em>` : ''}</span><b>${money(p.v, true)}</b><small>${Math.round(p.v / total * 100)}% · ${money(p.v * 12, true)} a year</small></div>`).join('')}</div>`;
+   <div class="mf-barkey">${parts.map(p => `<div><i style="background:${p.c}"></i><span>${esc(p.name)}${p.sub ? `<em>${esc(p.sub)}</em>` : ''}</span><b>${money(p.v, true)}</b><small>${Math.round(p.v / total * 100)}%, ${money(p.v * 12, true)} a year</small></div>`).join('')}</div>`;
   const opts = [KEEP, ...LIQUID.map(potLabel)];
   const rows = s.budget.map((b, i) => ({ b, i })).filter(x => x.b.annual).map(({ b, i }) => {
     const v = e.budget[i].amount, where = b.fund ? potLabel(b.fund) : KEEP;
     return [nmc(b.name), vc(money(v, true), 'm'), vc(money(v * 12, true), 'm'), sIn(`data-fund="${i}"`, opts, where, 'Where ' + b.name + ' is kept')];
   });
-  return bar + `<div class="mf-split">${lrows('minmax(0,1fr) 96px 110px 270px', ['Pot', '>Per month', '>A year', 'Kept in'], rows, 'one')}</div>` +
-    note('Choose where each pot’s money waits. A pot in a liquid fund goes in by SIP from account 2, and is redeemed back into account 2 when its bill is due. A pot kept in account 2 simply stays there. Amounts are for ' + monthName(month) + '.');
+  return bar + `<div class="mf-split">${lrows('minmax(0,1fr) 96px 110px 270px', ['Pot', '>Per month', '>A year', 'Kept in'], rows, 'one')}</div>`;
 }
 
 /* Who pays each monthly row: account 1 (the household account), or Salary, for one person's own spends that are
@@ -66,9 +65,9 @@ export function monthlySplit(e) {
     return [nmc(b.name), vc(money(v, true), 'm'), vc(esc(b.priority), 'm'), sIn(`data-payer="${i}"`, [payLabel(0), payLabel(1)], payLabel(where), 'Who pays ' + b.name)];
   });
   const t = moneyFlow(e).t;
+  if (SEED.salaryCurrent && t.own < 1) return `<div class="mf-split">${lrows('minmax(0,1fr) 96px 100px 200px', ['Item', '>Per month', '>Priority', 'Paid from'], state.budget.map((b, i) => ({ b, i })).filter(x => !x.b.annual).map(({ b, i }) => [nmc(b.name), vc(money(e.budget[i].amount, true), 'm'), vc(esc(b.priority), 'm'), vc(esc(payLabel(0)), 'l')]), 'one')}</div>`;
   return `<div class="mf-paysum"><div class="c-basic"><span>${esc(payLabel(0))}</span><b>${money(t.toBasic, true)}</b><small>transferred on the first working day</small></div><div class="c-salary"><span>${esc(payLabel(1))}</span><b>${money(t.own, true)}</b><small>own spends, not transferred</small></div></div>` +
-    `<div class="mf-split">${lrows('minmax(0,1fr) 96px 100px 270px', ['Item', '>Per month', '>Priority', 'Paid from'], rows, 'one')}</div>` +
-    note('Rows that stay in Salary are one person’s own monthly spends: they are paid from the Salary account and left out of the transfer to account 1. Amounts are for ' + monthName(month) + '.');
+    `<div class="mf-split">${lrows('minmax(0,1fr) 96px 100px 270px', ['Item', '>Per month', '>Priority', 'Paid from'], rows, 'one')}</div>`;
 }
 
 export function monthSteps(e) {

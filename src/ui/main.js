@@ -5,6 +5,7 @@ import '@/ui/events/changes';
 import '@/ui/events/typing';
 import '@/ui/events/submit';
 import '@/ui/events/keys';
+import '@/ui/events/whatif';
 import { render } from '@/ui/render';
 import { startSync } from '@/ui/state/sync';
 
