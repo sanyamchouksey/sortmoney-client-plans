@@ -15,7 +15,7 @@
      They have no online copy, so each visitor's changes stay in their own browser and the sample stays as it is.
    - Adviser tools (TOOLS below, for example /concentrationcheck) are plain pages in public/<tool>/, built in SortMomey.
      They sit behind the same gate with their own password (node scripts/set-password.mjs <tool>); only the password
-     page's wording differs.
+     page's wording differs. OPEN_TOOLS (for example /funds1) are adviser tools open to anyone with the link.
    - /<client>/data is the plan's online copy (server/plans.js): the page loads and autosaves it, with the same password. */
 
 import { PASSWORDS } from './passwords.js';
@@ -28,6 +28,9 @@ const PUBLIC = [/^\/_next\/static\//, /^\/plan-app\.js$/, /^\/favicon\.ico$/, /^
 const DAYS = 30;
 const SAMPLES = new Set(['corporatesample']);   // made-up figures only: open to anyone, never saved online
 const TOOLS = { concentrationcheck: 'Concentration check' };  // adviser tools in public/<tool>/: password page wording only
+// Open adviser tools: plain pages in public/<tool>/ built from public market data only (no client figures are stored),
+// open to anyone with the link at the user's choice, never indexed. funds1: the fund hindsight check, built in SortMomey/fund-retro.
+const OPEN_TOOLS = new Set(['funds1']);
 
 const enc = new TextEncoder();
 const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -86,6 +89,12 @@ export async function gate({ request, next, env }) {
   // /DrGauravsorted → /drgauravsorted: plan addresses are lower case, so a capitalised link still opens the plan
   const first = path.split('/')[1] || '';
   if (first !== first.toLowerCase() && Object.hasOwn(PASSWORDS, id)) return Response.redirect(new URL('/' + first.toLowerCase() + path.slice(first.length + 1) + url.search, url).toString(), 301);
+  if (OPEN_TOOLS.has(id)) {
+    if (request.method !== 'GET' && request.method !== 'HEAD') return notFound();
+    const res = await next(), out = new Response(res.body, res);
+    out.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return out;
+  }
   if (SAMPLES.has(id)) {
     if (path === '/' + id + '/data' || request.method !== 'GET' && request.method !== 'HEAD') return notFound();
     const res = await next(), out = new Response(res.body, res);
