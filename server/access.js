@@ -15,7 +15,7 @@
      They have no online copy, so each visitor's changes stay in their own browser and the sample stays as it is.
    - Adviser tools (TOOLS below, for example /concentrationcheck) are plain pages in public/<tool>/, built in SortMomey.
      They sit behind the same gate with their own password (node scripts/set-password.mjs <tool>); only the password
-     page's wording differs. OPEN_TOOLS (/funds1, /funds2) are adviser tools open to anyone with the link.
+     page's wording differs. OPEN_TOOLS (/funds1, /funds2 and their plain versions /fundss1, /fundss2) are open to anyone with the link.
    - /<client>/data is the plan's online copy (server/plans.js): the page loads and autosaves it, with the same password. */
 
 import { PASSWORDS } from './passwords.js';
@@ -30,7 +30,7 @@ const SAMPLES = new Set(['corporatesample']);   // made-up figures only: open to
 const TOOLS = { concentrationcheck: 'Concentration check' };  // adviser tools in public/<tool>/: password page wording only
 // Open adviser tools: plain pages in public/<tool>/ built from public market data only (no client figures are stored),
 // open to anyone with the link at the user's choice, never indexed. funds1: the fund hindsight check, built in SortMomey/fund-retro.
-const OPEN_TOOLS = new Set(['funds1', 'funds2']);
+const OPEN_TOOLS = new Set(['funds1', 'funds2', 'fundss1', 'fundss2']);
 
 const enc = new TextEncoder();
 const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
