@@ -5198,6 +5198,20 @@ html.v2 .lrows.parts .lrow>:first-child{grid-column:auto;white-space:nowrap}
           (Math.abs(e) * 100).toFixed(t) +
           " pp",
     me = (e) => (e > 0 ? "+" : "") + A(e),
+    PG = (c, t) => {
+      let p = (x) => (x < 0.1 ? (x * 100).toFixed(1) : Math.round(x * 100)) + "%";
+      return c > 0
+        ? t >= c
+          ? `${p((t - c) / c)} more profit`
+          : `${p((c - t) / c)} less profit`
+        : c < 0
+          ? t > 0
+            ? "a profit instead of a loss"
+            : t > c
+              ? `${p((t - c) / -c)} smaller loss`
+              : `${p((c - t) / -c)} bigger loss`
+          : "";
+    },
     K = (e) => Math.round(e * 100) + "%",
     E = (e) => (e > 0 ? "up" : e < 0 ? "down" : ""),
     ge = (e) => `${Ie[e % 12]} ${Math.floor(e / 12)}`,
@@ -5545,9 +5559,9 @@ html.v2 .lrows.parts .lrow>:first-child{grid-column:auto;white-space:nowrap}
         $ = `<div class="planstats five">
       ${F("SIP", Ke(l.months), nt(e, ne(x.asOf)))}
       ${F("Invested", A(l.invested))}
-      ${F("Client\u2019s funds", A(l.value), `XIRR ${C(l.xirr)}`, "c-amber")}
-      ${F(`Top ${h.N}`, A(i.value), `XIRR ${C(i.xirr)}`, "c-purple")}
-      ${F("Difference", me(g), `${D(i.xirr - l.xirr)} a year`, g >= 0 ? "c-green" : "c-pink", E(g))}</div>`,
+      ${F("Gains with current portfolio", me(l.value - l.invested), `XIRR ${C(l.xirr)}`, "c-amber")}
+      ${F(`Gains with top ${h.N} funds`, me(i.value - i.invested), `XIRR ${C(i.xirr)}`, "c-purple")}
+      ${F("Difference", me(g), `${PG(l.value - l.invested, i.value - i.invested)}<br>${D(i.xirr - l.xirr)} a year`, g >= 0 ? "c-green" : "c-pink", E(g))}</div>`,
         k = n.anyRegular
           ? te(
               "d:parts",
