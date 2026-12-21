@@ -2050,7 +2050,7 @@ html.v2 .lrows.parts .lrow>:first-child{grid-column:auto;white-space:nowrap}
       return ue(z, e);
     })();
   var SCORE_MODE = "new",
-    W3 = { alpha: 34, momentum_6m: 33, activeness: 33 };
+    W3 = { alpha: 45, momentum_6m: 45, activeness: 10 };
   function BM(e, o, t, n) {
     let lv = o.index ? e.levels[o.index] : null;
     if (SCORE_MODE === "old" || o.type !== "active") return lv;
@@ -5509,7 +5509,7 @@ html.v2 .lrows.parts .lrow>:first-child{grid-column:auto;white-space:nowrap}
         d ? `${S(Le[n.index] || n.index)} ${C(d)}` : "",
         B +
           (n.type === "active"
-            ? '<p class="note">Score: alpha, return over the last 6 months and activeness, equal weights, over 1, 3, 5 and 10 years (40, 30, 20 and 10%). Alpha, activeness, max fall and volatility shown here are over 3 years. Max fall and volatility are for information and do not change the score.</p>'
+            ? '<p class="note">Score: alpha 45%, return over the last 6 months 45% and activeness 10%, over 1, 3, 5 and 10 years (40, 30, 20 and 10%). Alpha, activeness, max fall and volatility shown here are over 3 years. Max fall and volatility are for information and do not change the score.</p>'
             : ""),
       )
     );
@@ -5856,15 +5856,17 @@ html.v2 .lrows.parts .lrow>:first-child{grid-column:auto;white-space:nowrap}
             "Jensen\u2019s alpha: return above what the fund\u2019s market exposure would predict, against the category index. Step: 1% a year.",
             "Last 6 months: NAV growth over the latest six months, the fund\u2019s recent form. Step: 2%.",
             "Activeness: how much of the fund\u2019s monthly ups and downs its index does not explain (1 \u2212 R\u00B2). Step: 2 points.",
-            `Equal weights. Scored over 1, 3, 5 and 10 years and combined ${fe.map(([t, n]) => `${Je(t)} ${n}%`).join(", ")}; the last 6 months are the same in each.`,
+            `Weights: alpha 45%, last 6 months 45%, activeness 10%. Scored over 1, 3, 5 and 10 years and combined ${fe.map(([t, n]) => `${Je(t)} ${n}%`).join(", ")}; the last 6 months are the same in each.`,
             "At least 3 years of history; a period a fund is too young for passes its weight to the others.",
             "Only NAVs and index levels up to that date. Where index levels do not cover a period, the category\u2019s average fund stands in for the index.",
             "Hybrid, debt and index funds keep the funds.sortmoney.co weights.",
             "Direct plans began in January 2013: rankings from 2016.",
           ]) +
           e(2, "green", "Why these measures", [
-            "Tested as monthly SIPs on 455 equity funds since 2009, Regular plans, closed and merged funds included, with new picks every year: in 3-year SIPs the top 5 by this score beat the category\u2019s average fund 61% of the time, by about 0.5 pp a year of XIRR. The old score: 51% and 0.0 pp.",
-            "On this page\u2019s data (Direct plans, live funds only, sector funds included), Does it work? shows the new score\u2019s top 5 about level with the average fund in 3- and 5-year SIPs and ahead of the old score in every setting. The gain is mostly in avoiding the old score\u2019s misses.",
+            "Tested as monthly SIPs on 455 equity funds since 2009, Regular plans, closed and merged funds included, with new picks every year: in 3-year SIPs the top 5 by this score beat the category\u2019s average fund 58% of the time, by about 0.4 pp a year of XIRR, ahead in 11 of 15 starting years. The old score: 51% and 0.0 pp.",
+            "Since 2016 the edge is smaller: on Direct plans the top 5 were about level with the average fund in 3- and 5-year SIPs, and the old score about 0.2 to 0.3 pp a year behind. Does it work? runs both scores on this page\u2019s data.",
+            "Activeness is kept at 10%. On its own it helped in rising markets and cost in flat and falling ones, and it widens outcomes: more funds end up in the top quarter, and more in the bottom quarter.",
+            "No score avoids poor funds reliably: about 1 in 4 top-5 picks ended in the bottom quarter of their category over the next 3 years, for this score, the old score and 3-year return rankings alike. Allowing only funds with 5+ years and a top-half 5-year return did not help and cost about 0.3 to 0.4 pp a year.",
             "Maximum drawdown and volatility picked calmer funds, not better ones: a little ahead in falling years, further behind in rising years. They are shown, not scored.",
             "Benchmark beat rate, rolling 25th percentile and the 10-year-only measures added nothing, so they are left out.",
             "TER is shown, not scored: past TERs are not in the data, so its effect could not be tested.",
