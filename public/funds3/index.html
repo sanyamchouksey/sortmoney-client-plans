@@ -1017,6 +1017,16 @@ html.v2 .lrows.parts .lrow>:first-child{grid-column:auto;white-space:nowrap}
   html.v2 .card{padding:14px 14px 16px}
   html.v2 .planstats>div>b{font-size:22px}
 }
+
+.planstats.three{grid-template-columns:repeat(3,1fr)}
+.filters .sipinfo{flex:0 1 auto;min-width:0}
+.filters .sipinfo b{display:flex;align-items:center;min-height:40px;font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap}
+.projrow{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;padding:10px 14px;background:#f8f5fb;border:1px solid var(--line,#eee8f4);font-size:13.5px;color:var(--ink-2,#5b5375)}
+.projrow b{color:var(--ink);font-weight:600;margin-left:4px}
+.projrow b.up{color:var(--green-ink)}.projrow b.down{color:var(--pink-ink)}
+.projrow .pr-h{flex-basis:100%;font-size:12px;color:var(--muted)}
+@media(max-width:800px){.filters .sipinfo{flex:1 1 100%}.filters .sipinfo b{min-height:0}}
+@media(max-width:600px){.planstats.three{grid-template-columns:1fr 1fr}.planstats.three>div:last-child{grid-column:1/-1}.projrow span:not(.pr-h){flex:1 1 40%}.projrow b{display:block;margin-left:0}.lrows.parts{--cols:minmax(0,1fr) 88px 84px}.lrows.parts .v{white-space:nowrap}}
 </style>
 </head><body>
 <aside>
@@ -5530,7 +5540,7 @@ html.v2 .lrows.parts .lrow>:first-child{grid-column:auto;white-space:nowrap}
     let { start: e, end: t } = Q(x, h.D),
       n = He(x, h.D, h.years, h.N, h.holdings, h.amount, h.rf),
       r = h.holdings.reduce((l, i) => l + (i.w > 0 ? i.w : 0), 0),
-      a = `<div class="filters">${Qe()}${Te()}<div class="field amount"><label class="flabel" for="amount">Monthly SIP (\u20B9)</label><input id="amount" data-set="amount" inputmode="decimal" value="${h.amount.toLocaleString("en-IN")}"></div>${tt("rf", [["1", "Every year"], ["0", "Never"]], h.rf ? "1" : "0", "New picks")}</div>`,
+      a = `<div class="filters">${Qe()}${Te()}<div class="field amount"><label class="flabel" for="amount">Monthly SIP (\u20B9)</label><input id="amount" data-set="amount" inputmode="decimal" value="${h.amount.toLocaleString("en-IN")}"></div>${n.client ? `<div class="sipinfo"><span class="flabel">${nt(e, ne(x.asOf))}</span><b>${Ke(n.client.months)}, ${A(n.client.invested)} invested</b></div>` : ""}${tt("rf", [["1", "Every year"], ["0", "Never"]], h.rf ? "1" : "0", "New picks")}</div>`,
       s = `<section class="card"><header class="cardhead"><h3>Client\u2019s funds</h3>${Math.round(r) !== 100 ? `<span class="cardmeta">Total ${Math.round(r)}%, scaled to 100%</span>` : ""}</header>
     <div class="hrow hhead"><span>Category</span><span>Fund</span><span>Plan</span><span class="r">Share</span><span></span></div>
     <div class="hlist">${h.holdings
@@ -5556,9 +5566,7 @@ html.v2 .lrows.parts .lrow>:first-child{grid-column:auto;white-space:nowrap}
         i = n.recommended,
         p = n.clientDirect,
         g = i.value - l.value,
-        $ = `<div class="planstats five">
-      ${F("SIP", Ke(l.months), nt(e, ne(x.asOf)))}
-      ${F("Invested", A(l.invested))}
+        $ = `<div class="planstats three">
       ${F("Gains with current portfolio", me(l.value - l.invested), `XIRR ${C(l.xirr)}`, "c-amber")}
       ${F(`Gains with top ${h.N} funds`, me(i.value - i.invested), `XIRR ${C(i.xirr)}`, "c-purple")}
       ${F("Difference", me(g), `${PG(l.value - l.invested, i.value - i.invested)}<br>${D(i.xirr - l.xirr)} a year`, g >= 0 ? "c-green" : "c-pink", E(g))}</div>`,
@@ -5577,7 +5585,7 @@ html.v2 .lrows.parts .lrow>:first-child{grid-column:auto;white-space:nowrap}
           : "";
       o =
         $ +
-        te("d:chart", "Growth of the SIP", "", "", Lt(n)) +
+        te("d:chart", "Growth of the SIP, and the next 15 years", "", "", Lt(n)) +
         k +
         te("d:detail", "Fund by fund", "", "", n.refresh ? OtR(n) : Ot(n), !1);
     } else
@@ -5616,16 +5624,36 @@ html.v2 .lrows.parts .lrow>:first-child{grid-column:auto;white-space:nowrap}
       n = e.recommended.path,
       r = e.anyRegular ? e.clientDirect.path : null,
       a = 900,
-      s = 320,
+      s = 340,
       c = 78,
       u = 18,
       o = 14,
       l = 34,
       i = t.length - 1,
-      p = [...t, ...n].flatMap((y) => [y.value, y.invested]),
+      H15 = 180,
+      amt = h.amount,
+      proj = (path, xr) => {
+        if (xr == null || !Number.isFinite(xr) || xr <= -1) return null;
+        let mr = Math.pow(1 + xr, 1 / 12) - 1,
+          v = path[i].value,
+          inv = path[i].invested,
+          out = [];
+        for (let j = 1; j <= H15; j++) {
+          v = (v + amt) * (1 + mr);
+          inv += amt;
+          out.push({ k: path[i].k + j, value: v, invested: inv });
+        }
+        return out;
+      },
+      pc = proj(t, e.client.xirr),
+      pn = proj(n, e.recommended.xirr),
+      P = !!(pc && pn),
+      T = i + (P ? H15 : 0),
+      kAt = (y) => (y <= i ? t[y].k : t[i].k + (y - i)),
+      p = [...t, ...n, ...(P ? [...pc, ...pn] : [])].flatMap((y) => [y.value, y.invested]),
       g = Math.max(...p) * 1.04,
       $ = 0,
-      k = (y) => c + ((a - c - u) * y) / Math.max(i, 1),
+      k = (y) => c + ((a - c - u) * y) / Math.max(T, 1),
       m = (y) => o + (s - o - l) * (1 - (y - $) / (g - $)),
       f = (y, _) =>
         y
@@ -5634,30 +5662,56 @@ html.v2 .lrows.parts .lrow>:first-child{grid-column:auto;white-space:nowrap}
               (v ? "L" : "M") + k(v).toFixed(1) + " " + m(_(B)).toFixed(1),
           )
           .join(""),
+      fp = (last, arr, _) =>
+        "M" + k(i).toFixed(1) + " " + m(_(last)).toFixed(1) +
+        arr.map((B, v) => "L" + k(i + 1 + v).toFixed(1) + " " + m(_(B)).toFixed(1)).join(""),
       d = (g - $) / 5,
       b = Math.pow(10, Math.floor(Math.log10(d))),
       w = [1, 2, 2.5, 5, 10].map((y) => y * b).find((y) => y >= d),
       M = [];
     for (let y = 0; y <= g; y += w) M.push(y);
-    let R = [];
-    t.forEach((y, _) => {
-      y.k % 12 === 0 && (i < 72 || Math.floor(y.k / 12) % 2 === 0) && R.push(_);
-    });
-    let N = (a - c - u) / Math.max(i, 1),
-      P = (y) =>
-        `${t[y].last ? ne(x.asOf) : ge(t[y].k)}: invested ${A(t[y].invested)}, client ${A(t[y].value)}, top ${h.N} ${A(n[y].value)}${r ? `, client\u2019s funds as Direct ${A(r[y].value)}` : ""}`;
-    return `<svg class="chart" viewBox="0 0 ${a} ${s}" role="img" aria-label="Value of the SIP">
+    let span = T / 12,
+      step = span <= 6 ? 1 : span <= 20 ? 2 : 5,
+      R = [];
+    for (let y = 0; y <= T; y++) {
+      let K = kAt(y);
+      K % 12 === 0 && Math.floor(K / 12) % step === 0 && R.push(y);
+    }
+    let N = (a - c - u) / Math.max(T, 1),
+      Q2 = (y) =>
+        `${t[y].last ? ne(x.asOf) : ge(t[y].k)}: invested ${A(t[y].invested)}, current portfolio ${A(t[y].value)}, top ${h.N} ${A(n[y].value)}${r ? `, current funds as Direct ${A(r[y].value)}` : ""}`,
+      Q3 = (j) =>
+        `${ge(pc[j].k)}, if returns continue: invested ${A(pc[j].invested)}, current portfolio ${A(pc[j].value)}, top ${h.N} ${A(pn[j].value)}, gap ${me(pn[j].value - pc[j].value)}`,
+      xe = k(T),
+      ce = P ? pc[H15 - 1] : null,
+      re2 = P ? pn[H15 - 1] : null,
+      gap = P ? re2.value - ce.value : 0,
+      yc = P ? m(ce.value) : 0,
+      yn = P ? m(re2.value) : 0;
+    return `<svg class="chart" viewBox="0 0 ${a} ${s}" role="img" aria-label="Value of the SIP${P ? ", and the next 15 years if returns continue" : ""}">
+    ${P ? `<rect x="${k(i).toFixed(1)}" y="${o}" width="${(xe - k(i)).toFixed(1)}" height="${s - o - l}" fill="#f8f5fb"/>` : ""}
     <g>${M.map((y) => `<line x1="${c}" x2="${a - u}" y1="${m(y).toFixed(1)}" y2="${m(y).toFixed(1)}" stroke="#eee8f4"/><text x="${c - 8}" y="${(m(y) + 4).toFixed(1)}" text-anchor="end">${A(y)}</text>`).join("")}
-    ${R.map((y) => `<text x="${k(y).toFixed(1)}" y="${s - 10}" text-anchor="middle">${Math.floor(t[y].k / 12)}</text>`).join("")}</g>
+    ${R.map((y) => `<text x="${k(y).toFixed(1)}" y="${s - 10}" text-anchor="middle">${Math.floor(kAt(y) / 12)}</text>`).join("")}</g>
+    ${P ? `<line x1="${k(i).toFixed(1)}" x2="${k(i).toFixed(1)}" y1="${o}" y2="${s - l}" stroke="#cfc4dc" stroke-width="1"/><text x="${(k(i) + 6).toFixed(1)}" y="${o + 12}">Today</text><text x="${(k(i) + 6).toFixed(1)}" y="${o + 26}">Dashed: if returns continue</text>` : ""}
     <path d="${f(t, (y) => y.invested)}" fill="none" stroke="${L.ink}" stroke-width="1.5" stroke-dasharray="5 4"/>
+    ${P ? `<path d="${fp(t[i], pc, (y) => y.invested)}" fill="none" stroke="${L.ink}" stroke-width="1.2" stroke-dasharray="5 4" opacity=".6"/>` : ""}
     ${r ? `<path d="${f(r, (y) => y.value)}" fill="none" stroke="${L.client}" stroke-width="1.5" stroke-dasharray="2 3"/>` : ""}
     <path d="${f(t, (y) => y.value)}" fill="none" stroke="${L.client}" stroke-width="2.2"/>
     <path d="${f(n, (y) => y.value)}" fill="none" stroke="${L.rec}" stroke-width="2.5"/>
+    ${P ? `<path d="${fp(t[i], pc, (y) => y.value)}" fill="none" stroke="${L.client}" stroke-width="2.2" stroke-dasharray="7 5"/>
+    <path d="${fp(n[i], pn, (y) => y.value)}" fill="none" stroke="${L.rec}" stroke-width="2.5" stroke-dasharray="7 5"/>
+    <line x1="${xe.toFixed(1)}" x2="${xe.toFixed(1)}" y1="${yc.toFixed(1)}" y2="${yn.toFixed(1)}" stroke="${L.ink}" stroke-width="1.5"/>
+    <circle cx="${xe.toFixed(1)}" cy="${yc.toFixed(1)}" r="4" fill="${L.client}" stroke="#fff" stroke-width="1.5"/>
+    <circle cx="${xe.toFixed(1)}" cy="${yn.toFixed(1)}" r="4" fill="${L.rec}" stroke="#fff" stroke-width="1.5"/>
+    <text x="${(xe - 10).toFixed(1)}" y="${((yc + yn) / 2 + 4).toFixed(1)}" text-anchor="end" style="fill:${L.ink};font-weight:600;font-size:13px" stroke="#f8f5fb" stroke-width="5" paint-order="stroke">Gap ${me(gap)}</text>` : ""}
     <circle cx="${k(i).toFixed(1)}" cy="${m(t[i].value).toFixed(1)}" r="4.5" fill="${L.client}" stroke="#fff" stroke-width="1.5"/>
     <circle cx="${k(i).toFixed(1)}" cy="${m(n[i].value).toFixed(1)}" r="4.5" fill="${L.rec}" stroke="#fff" stroke-width="1.5"/>
-    ${t.map((y, _) => `<rect x="${(k(_) - N / 2).toFixed(1)}" y="${o}" width="${N.toFixed(2)}" height="${s - o - l}" fill="transparent"><title>${S(P(_))}</title></rect>`).join("")}
+    ${t.map((y, _) => `<rect x="${(k(_) - N / 2).toFixed(1)}" y="${o}" width="${N.toFixed(2)}" height="${s - o - l}" fill="transparent"><title>${S(Q2(_))}</title></rect>`).join("")}
+    ${P ? pc.map((y, j) => `<rect x="${(k(i + 1 + j) - N / 2).toFixed(1)}" y="${o}" width="${N.toFixed(2)}" height="${s - o - l}" fill="transparent"><title>${S(Q3(j))}</title></rect>`).join("") : ""}
   </svg>
-  <div class="legend"><span><i style="background:${L.rec}"></i>Top ${h.N} ${A(n[i].value)}</span><span><i style="background:${L.client}"></i>Client\u2019s funds ${A(t[i].value)}</span>${r ? `<span><i style="background:repeating-linear-gradient(90deg,${L.client} 0 2px,transparent 2px 5px)"></i>Client\u2019s funds, Direct ${A(r[i].value)}</span>` : ""}<span><i style="background:repeating-linear-gradient(90deg,${L.ink} 0 5px,transparent 5px 9px)"></i>Invested ${A(t[i].invested)}</span></div>`;
+  <div class="legend"><span><i style="background:${L.rec}"></i>Top ${h.N} ${A(n[i].value)}</span><span><i style="background:${L.client}"></i>Current portfolio ${A(t[i].value)}</span>${r ? `<span><i style="background:repeating-linear-gradient(90deg,${L.client} 0 2px,transparent 2px 5px)"></i>Current funds as Direct ${A(r[i].value)}</span>` : ""}<span><i style="background:repeating-linear-gradient(90deg,${L.ink} 0 5px,transparent 5px 9px)"></i>Invested ${A(t[i].invested)}</span></div>
+  ${P ? `<div class="projrow"><span class="pr-h">In ${ge(ce.k)}, if returns continue</span><span>Current portfolio <b>${A(ce.value)}</b></span><span>Top ${h.N} <b>${A(re2.value)}</b></span><span>Gap <b class="${E(gap)}">${me(gap)}</b></span><span>Invested <b>${A(ce.invested)}</b></span></div>
+  <p class="note">After today: the same ${A(amt, !0)} SIP every month for 15 more years, each growing at its XIRR so far (current portfolio ${C(e.client.xirr)}, top ${h.N} ${C(e.recommended.xirr)}). An illustration, not a forecast: past returns may not continue.</p>` : ""}`;
   }
   var ee = { key: "", tests: null };
   function Yt() {
