@@ -40,6 +40,12 @@ export function emi({ loan, rate, years }) {
   return { emi: pay, total: pay * n, interest: pay * n - loan, byYear };
 }
 
+/* What pays a yearly income for n years, taken at the start of each year and rising with inflation, while the rest earns ret */
+export function risingIncome({ firstYear, n, infl, ret }) {
+  const q = (1 + infl) / (1 + ret);
+  return Math.abs(q - 1) < 1e-12 ? firstYear * n : firstYear * (1 - q ** n) / (1 - q);
+}
+
 /* ---------- Retirement ---------- */
 
 /* Corpus needed on the day you retire so that a yearly income, rising with inflation, lasts until lifeAge.
@@ -47,12 +53,44 @@ export function emi({ loan, rate, years }) {
 export function retirement({ age = 30, retireAge = 60, lifeAge = 85, expense = 50000, infl = 0.06, preRet = 0.12, postRet = 0.08, saved = 0, stepUp = 0 }) {
   const years = Math.max(0, retireAge - age), n = Math.max(0, lifeAge - retireAge);
   const firstYear = expense * 12 * (1 + infl) ** years;
-  const q = (1 + infl) / (1 + postRet);
-  const corpus = Math.abs(q - 1) < 1e-12 ? firstYear * n : firstYear * (1 - q ** n) / (1 - q);
+  const corpus = risingIncome({ firstYear, n, infl, ret: postRet });
   const savedGrows = saved * (1 + preRet / 12) ** (years * 12);
   const gap = Math.max(0, corpus - savedGrows);
   const sip = years > 0 ? sipNeeded({ target: gap, years, ret: preRet, stepUp }) : 0;
   return { years, n, monthlyThen: firstYear / 12, corpus, savedGrows, gap, sip, todayMoney: corpus / (1 + infl) ** years };
+}
+
+/* ---------- Term insurance ---------- */
+
+/* Yearly premium for ₹1 crore of cover by age at purchase: healthy non-smoking man, cover to about 60 to 65.
+   Same table and small-cover loading as Wealth Check (wealth-check/src/sections/insurance/parameters.js, sources listed
+   there, checked 26 Nov 2026). From age 45 the figures are our own extrapolation, so show them only as a rough range. */
+export const TERM = {
+  perCrore: [[18, 7500], [25, 8500], [30, 11000], [35, 15000], [40, 22000], [45, 32000], [50, 48000], [55, 75000], [60, 120000], [65, 190000]],
+  roundTo: 2500000,       // cover is rounded up to the next ₹25 lakh, also the smallest cover most insurers sell
+  smallCover: 5000000, smallLoading: 1.3,
+  spread: 0.2,            // quotes differ between insurers: shown as 20% either side
+  incomeLow: 10, incomeHigh: 15   // the usual rule of thumb: 10 to 15 times yearly income
+};
+
+/* Rough yearly premium; null outside the ages in the table */
+export function termPremium(age, cover) {
+  const t = TERM.perCrore;
+  if (!(cover > 0)) return 0;
+  if (age < t[0][0] || age > t.at(-1)[0]) return null;
+  const k = Math.max(1, t.findIndex(([a]) => a >= age)), [a0, p0] = t[k - 1], [a1, p1] = t[k];
+  return (p0 + (p1 - p0) * (age - a0) / (a1 - a0)) * cover / 1e7 * (cover < TERM.smallCover ? TERM.smallLoading : 1);
+}
+
+/* Life cover needed today: the family's expenses for `years` years (less income that carries on), loans and goals,
+   minus savings and life cover already in place. Goals are taken at today's cost, as if the money set aside for them
+   grows as fast as their price. */
+export function termCover({ expense = 0, otherIncome = 0, years = 30, loans = 0, goals = 0, saved = 0, existing = 0, infl = 0.06, ret = 0.07 }) {
+  const monthly = Math.max(0, expense - otherIncome);
+  const living = risingIncome({ firstYear: monthly * 12, n: years, infl, ret });
+  const need = living + loans + goals;
+  const gap = Math.max(0, need - saved - existing);
+  return { monthly, living, need, gap, cover: gap > 0 ? Math.ceil(gap / TERM.roundTo) * TERM.roundTo : 0 };
 }
 
 /* ---------- Income tax, resident individual, FY 2026-27 (tax year 2026-27, AY 2027-28) ----------

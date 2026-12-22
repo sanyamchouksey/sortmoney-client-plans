@@ -1,15 +1,15 @@
 <!doctype html>
-<!-- sortmoney.co/calculators: SIP, EMI, retirement and income tax. Source: SortMomey/calculators (publish.sh copies it into
+<!-- sortmoney.co/calculators: SIP, EMI, retirement, term insurance and income tax. Source: SortMomey/calculators (publish.sh copies it into
      Client Plans public/calculators). Maths in engine.js, checked by tests/engine.test.mjs.
      TODO(compliance): educational estimates only; sort.money is not SEBI-registered yet. Keep the note at the foot of the page. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free calculators — SIP, EMI, retirement and income tax | sort.money</title>
-<meta name="description" content="Free SIP, EMI, retirement and income tax (old vs new regime, FY 2026-27) calculators from sort.money. Try different combinations side by side.">
+<title>Free calculators — SIP, EMI, retirement, term insurance and income tax | sort.money</title>
+<meta name="description" content="Free SIP, EMI, retirement, term insurance and income tax (old vs new regime, FY 2026-27) calculators from sort.money. Try different combinations side by side.">
 <meta property="og:title" content="Free calculators | sort.money">
-<meta property="og:description" content="SIP, EMI, retirement and income tax calculators. Try different combinations side by side.">
+<meta property="og:description" content="SIP, EMI, retirement, term insurance and income tax calculators. Try different combinations side by side.">
 <meta property="og:image" content="https://sortmoney.co/home/og.png">
 <link rel="icon" href="/home/pebbles.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -144,6 +144,7 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
       <button type="button" role="tab" data-tab="sip"><i style="background:var(--amber)"></i>SIP</button>
       <button type="button" role="tab" data-tab="emi"><i style="background:var(--pink)"></i>EMI</button>
       <button type="button" role="tab" data-tab="retirement"><i style="background:var(--cyan)"></i>Retirement</button>
+      <button type="button" role="tab" data-tab="term"><i style="background:var(--green)"></i>Term insurance</button>
       <button type="button" role="tab" data-tab="tax"><i style="background:var(--purple)"></i>Income tax</button>
     </nav>
   </section>
@@ -211,6 +212,36 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
     </div>
   </section>
 
+  <!-- Term insurance -->
+  <section class="panel" id="panel-term" role="tabpanel" style="--acc-shadow:#b9f5df" hidden>
+    <div class="grid">
+      <div class="card">
+        <h2>Term insurance calculator</h2>
+        <div class="f"><label for="c-age">Your age today</label><div class="in"><input id="c-age" type="number" min="18" max="65" value="35"><span>yrs</span></div></div>
+        <div class="f"><label for="c-until">Stop working at<small>the cover runs until then</small></label><div class="in"><input id="c-until" type="number" min="30" max="85" value="60"><span>yrs</span></div></div>
+        <div class="f"><label for="c-income">Your yearly income<small>only for the 10 to 15 times check</small></label><div class="in"><span>₹</span><input id="c-income" type="number" min="0" step="50000" value="1500000" inputmode="numeric"></div><div class="amt" data-for="c-income"></div></div>
+        <p class="sub">What your family would need</p>
+        <div class="f"><label for="c-exp">Family’s monthly expenses<small>today, without your own spending and EMIs</small></label><div class="in"><span>₹</span><input id="c-exp" type="number" min="0" step="1000" value="50000" inputmode="numeric"></div><div class="amt" data-for="c-exp"></div></div>
+        <div class="f"><label for="c-other">Monthly income that carries on<small>partner’s salary, rent</small></label><div class="in"><span>₹</span><input id="c-other" type="number" min="0" step="1000" value="0" inputmode="numeric"></div><div class="amt" data-for="c-other"></div></div>
+        <div class="f"><label for="c-years">They need this for</label><div class="in"><input id="c-years" type="number" min="1" max="60" value="30"><span>yrs</span></div></div>
+        <div class="f"><label for="c-loans">Loans to clear<small>what is still owed</small></label><div class="in"><span>₹</span><input id="c-loans" type="number" min="0" step="50000" value="3000000" inputmode="numeric"></div><div class="amt" data-for="c-loans"></div></div>
+        <div class="f"><label for="c-goals">Children’s education and other goals<small>at today’s cost</small></label><div class="in"><span>₹</span><input id="c-goals" type="number" min="0" step="50000" value="2500000" inputmode="numeric"></div><div class="amt" data-for="c-goals"></div></div>
+        <p class="sub">What is already there</p>
+        <div class="f"><label for="c-saved">Savings and investments<small>leave out the home you live in</small></label><div class="in"><span>₹</span><input id="c-saved" type="number" min="0" step="50000" value="1000000" inputmode="numeric"></div><div class="amt" data-for="c-saved"></div></div>
+        <div class="f"><label for="c-have">Life cover you have<small>your own policies; employer cover ends with the job</small></label><div class="in"><span>₹</span><input id="c-have" type="number" min="0" step="100000" value="0" inputmode="numeric"></div><div class="amt" data-for="c-have"></div></div>
+        <p class="sub">Assumptions</p>
+        <div class="f"><label for="c-infl">Prices rise by<small>inflation, a year</small></label><div class="in"><input id="c-infl" type="number" min="0" max="15" step="0.5" value="6"><span>%</span></div></div>
+        <div class="f"><label for="c-ret">Return on the money paid out<small>after tax, a safer mix</small></label><div class="in"><input id="c-ret" type="number" min="0" max="20" step="0.5" value="7"><span>%</span></div></div>
+      </div>
+      <div>
+        <div class="res" id="c-res"></div>
+        <div class="combo"><h3>How it adds up</h3><div class="scroll"><table id="c-sum"></table></div></div>
+        <div class="combo"><h3>Other combinations</h3><p>Extra cover needed if your family spends less or more, or needs the money for longer. Your choice is highlighted.</p><div class="scroll"><table id="c-combo"></table></div></div>
+        <details class="x"><summary>How this is worked out</summary><div class="xbody"><p>The cover is the amount that, invested on the day it is paid out, gives your family their monthly expenses (less any income that carries on) for the years you chose, rising with inflation, and also clears the loans and pays for the goals. Savings and life cover you already have are taken off, and the rest is rounded up to the next ₹25 lakh.</p><p>Goals are counted at today’s cost, as if money set aside for them grows as fast as their price. The need usually falls over time as loans are repaid and savings grow, so work it out again every few years.</p><p>The premium is a rough range for a healthy man who does not use tobacco, with cover until about 60 to 65. Women usually pay about 15% less; tobacco users 50% to 100% more. Your health, job, the insurer and how long the cover runs all change it, and insurers limit cover by income and age. Get actual quotes before deciding.</p></div></details>
+      </div>
+    </div>
+  </section>
+
   <!-- Income tax -->
   <section class="panel" id="panel-tax" role="tabpanel" style="--acc-shadow:#dfd0fa" hidden>
     <div class="grid">
@@ -243,6 +274,6 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
 </main>
 
 <footer><div class="wrap"><p><a href="/">sort.money</a> offers financial education and self-guided tools. We are not registered with SEBI as an investment adviser and do not provide personalised investment advice. Calculator results are estimates based on the figures and assumptions you enter.</p></div></footer>
-<script type="module" src="/calculators/app.js?v=1"></script>
+<script type="module" src="/calculators/app.js?v=2"></script>
 </body>
 </html>

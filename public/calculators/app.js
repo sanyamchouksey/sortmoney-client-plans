@@ -1,5 +1,5 @@
 /* sortmoney.co/calculators: reads the inputs, shows the results. All maths is in engine.js. */
-import { sipGrowth, sipNeeded, emi, retirement, compareRegimes, hraExempt, oldDeductions, inr, short } from './engine.js?v=1';
+import { sipGrowth, sipNeeded, emi, retirement, TERM, termCover, termPremium, compareRegimes, hraExempt, oldDeductions, inr, short } from './engine.js?v=2';
 
 const $ = id => document.getElementById(id);
 const num = id => { const v = parseFloat($(id).value); return Number.isFinite(v) && v >= 0 ? v : 0; };
@@ -10,7 +10,7 @@ const bar = parts => `<div class="bar">${parts.map(([v, c, label, ink]) => `<spa
 const share = (a, total) => total > 0 ? `${Math.round(a / total * 100)}%` : '';
 
 /* ---------- Tabs (the URL hash picks one: /calculators/#emi) ---------- */
-const TABS = ['sip', 'emi', 'retirement', 'tax'];
+const TABS = ['sip', 'emi', 'retirement', 'term', 'tax'];
 function openTab(t) {
   if (!TABS.includes(t)) t = 'sip';
   document.querySelectorAll('[data-tab]').forEach(b => { const on = b.dataset.tab === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
@@ -85,6 +85,41 @@ function renderRet() {
     + `<tr><td>Corpus needed</td>${ages.map(a => `<td>${short(retirement(retInput({ retireAge: a })).corpus)}</td>`).join('')}</tr>`;
 }
 
+/* ---------- Term insurance ---------- */
+function termInput(over = {}) {
+  return { expense: num('c-exp'), otherIncome: num('c-other'), years: Math.max(1, num('c-years')), loans: num('c-loans'), goals: num('c-goals'),
+    saved: num('c-saved'), existing: num('c-have'), infl: pct('c-infl'), ret: pct('c-ret'), ...over };
+}
+/* Quotes vary, so the premium is always shown as a range, to the nearest ₹500 */
+function premiumRange(age, cover) {
+  const p = termPremium(age, cover), r = x => inr(Math.round(x / 500) * 500);
+  return p === null ? 'Ask for quotes' : p === 0 ? 'None' : `${r(p * (1 - TERM.spread))} to ${r(p * (1 + TERM.spread))}`;
+}
+function renderTerm() {
+  const age = num('c-age'), until = num('c-until'), income = num('c-income'), i = termInput();
+  if (age < 18 || until <= age) { $('c-res').innerHTML = '<p class="say">Please check the ages: you should be 18 or older, and stop working after today.</p>'; $('c-sum').innerHTML = $('c-combo').innerHTML = ''; return; }
+  const c = termCover(i), term = until - age, total = c.cover + i.existing;
+  const low = income * TERM.incomeLow, high = income * TERM.incomeHigh;
+  const check = income <= 0 || c.cover === 0 ? '' : `<p class="say" style="font-size:13.5px;color:var(--muted)">A quick check: 10 to 15 times your yearly income is ${short(low)} to ${short(high)}. With this cover you would have ${short(total)} in all, ${total < low ? 'below that range, as your family needs less or already has more' : total > high ? 'above that range; insurers limit cover by income, so you may be offered less' : 'within that range'}.</p>`;
+  const say = c.cover > 0
+    ? `If you were not there, your family would need <b>${short(c.need)}</b> today: ${inr(c.monthly)} a month for ${i.years} years, rising ${fmtPct(i.infl)} a year${i.loans + i.goals > 0 ? `, plus ${short(i.loans + i.goals)} for loans and goals` : ''}. After what is already there, the gap is ${short(c.gap)}, so <b>${short(c.cover)}</b> of cover until you are ${until} would fill it.`
+    : `Your savings and existing cover (<b>${short(i.saved + i.existing)}</b>) already meet what your family would need (<b>${short(c.need)}</b>), so these figures show no need for extra cover.`;
+  $('c-res').innerHTML = `<div class="big"><div class="hl"><small>Extra cover needed</small><b>${c.cover > 0 ? short(c.cover) : 'None'}</b></div>${c.cover > 0 ? `<div><small>Keep it for</small><b>${term} years</b></div><div><small>Rough yearly premium</small><b style="font-size:17px">${premiumRange(age, c.cover)}</b></div>` : ''}</div>`
+    + `<p class="say">${say}</p>`
+    + (c.need > 0 ? bar([[c.living, '#00e29a', share(c.living, c.need), null, 'Living expenses'], [i.loans, '#ff2782', share(i.loans, c.need), '#fff', 'Loans'], [i.goals, '#ff9e1b', share(i.goals, c.need), null, 'Goals']].filter(p => p[0] > 0)) : '')
+    + check;
+  const row = (name, v, strong) => `<tr${strong ? ' style="font-weight:700"' : ''}><td>${name}</td><td>${v}</td></tr>`;
+  $('c-sum').innerHTML = row(`Living expenses for ${i.years} years`, short(c.living)) + row('Loans', short(i.loans)) + row('Goals', short(i.goals)) + row('Your family would need', short(c.need), true)
+    + row('Less savings and investments', short(-i.saved)) + row('Less life cover you have', short(-i.existing)) + row('Gap', short(c.gap), true)
+    + `<tr><td>Extra cover, rounded up</td><td class="me">${c.cover > 0 ? short(c.cover) : 'None'}</td></tr>`;
+
+  // combinations: monthly expenses × years
+  const yrs = [...new Set([20, 25, 30, 40, i.years])].sort((a, b) => a - b);
+  const exps = [...new Set([0.75, 1, 1.25].map(k => i.expense * k))];
+  const cell = (e, y) => termCover(termInput({ expense: e, years: y })).cover;
+  $('c-combo').innerHTML = `<tr><th>Monthly expenses</th>${yrs.map(y => `<th>${y} yrs</th>`).join('')}</tr>` + exps.map(e => `<tr><td>${inr(e)}</td>${yrs.map(y => `<td class="${e === i.expense && y === i.years ? 'me' : ''}">${cell(e, y) > 0 ? short(cell(e, y)) : 'None'}</td>`).join('')}</tr>`).join('');
+}
+
 /* ---------- Income tax ---------- */
 function taxInput() {
   const age = $('t-age').value;
@@ -108,6 +143,6 @@ function renderTax() {
 }
 
 /* ---------- Wire up ---------- */
-const renderAll = () => { words(); renderSip(); renderEmi(); renderRet(); renderTax(); };
+const renderAll = () => { words(); renderSip(); renderEmi(); renderRet(); renderTerm(); renderTax(); };
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', renderAll));
 renderAll();
