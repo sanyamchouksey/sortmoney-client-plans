@@ -2,7 +2,7 @@
 import { sipGrowth, sipNeeded, emi, retirement, TERM, termCover, termPremium, compareRegimes, hraExempt, oldDeductions, inr, short } from './engine.js?v=2';
 
 const $ = id => document.getElementById(id);
-const num = id => { const v = parseFloat($(id).value); return Number.isFinite(v) && v >= 0 ? v : 0; };
+const num = id => { const v = parseFloat($(id).value.replace(/,/g, '')); return Number.isFinite(v) && v >= 0 ? v : 0; };
 const pct = id => num(id) / 100;
 const fmtPct = x => `${+(x * 100).toFixed(2)}%`;
 const bar = parts => `<div class="bar">${parts.map(([v, c, label, ink]) => `<span style="flex:${Math.max(v, 0)} 1 0;background:${c};color:${ink || '#2a1e5c'}">${label}</span>`).join('')}</div>`
@@ -152,6 +152,26 @@ menubtn.addEventListener('click', () => setMenu(!hdr.classList.contains('open'))
 document.addEventListener('click', e => { if (!e.target.closest('.dd')) closeAll(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeAll(); setMenu(false); } });
 document.querySelectorAll('.ddpanel a[href^="#"]').forEach(a => a.addEventListener('click', () => { closeAll(); setMenu(false); document.querySelector('.tabs').scrollIntoView(); }));
+
+/* ---------- Commas in ₹ amounts, as they are typed (15,00,000) ---------- */
+const digits = t => t.replace(/\D/g, '');
+document.querySelectorAll('[data-money]').forEach(el => {
+  el.addEventListener('beforeinput', e => {   // deleting next to a comma removes the digit beyond it
+    const at = el.selectionStart;
+    if (at !== el.selectionEnd) return;
+    if (e.inputType === 'deleteContentBackward' && el.value[at - 1] === ',') el.setSelectionRange(at - 1, at - 1);
+    if (e.inputType === 'deleteContentForward' && el.value[at] === ',') el.setSelectionRange(at + 1, at + 1);
+  });
+  el.addEventListener('input', e => {
+    const after = digits(el.value.slice(el.selectionEnd)).length;   // digits to the right of the cursor stay to its right
+    const d = digits(e.inputType === 'insertFromPaste' ? el.value.replace(/\.\d*/, '') : el.value).slice(0, 13);
+    el.value = d === '' ? '' : Number(d).toLocaleString('en-IN');
+    let at = el.value.length;
+    for (let left = after; left > 0 && at > 0; at--) if (el.value[at - 1] !== ',') left--;
+    if (document.activeElement === el) el.setSelectionRange(at, at);
+  });
+  el.addEventListener('blur', () => { if (el.value === '') el.value = '0'; });
+});
 
 /* ---------- Wire up ---------- */
 const renderAll = () => { words(); renderSip(); renderEmi(); renderRet(); renderTerm(); renderTax(); };
