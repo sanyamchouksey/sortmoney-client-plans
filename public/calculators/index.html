@@ -6,140 +6,268 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free calculators — SIP, EMI, retirement, term insurance and income tax | sort.money</title>
-<meta name="description" content="Free SIP, EMI, retirement, term insurance and income tax (old vs new regime, FY 2026-27) calculators from sort.money. Try different combinations side by side.">
-<meta property="og:title" content="Free calculators | sort.money">
+<title>Free calculators — SIP, EMI, retirement, term insurance and income tax | sortmoney</title>
+<meta name="description" content="Free SIP, EMI, retirement, term insurance and income tax (old vs new regime, FY 2026-27) calculators from sortmoney. Try different combinations side by side.">
+<meta property="og:title" content="Free calculators | sortmoney">
 <meta property="og:description" content="SIP, EMI, retirement, term insurance and income tax calculators. Try different combinations side by side.">
 <meta property="og:image" content="https://sortmoney.co/home/og.png">
 <link rel="icon" href="/home/pebbles.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+/* Same look as the new sortmoney home page (morning-field worker, Dec 2026): cream page, purple band, rounded white cards,
+   raised buttons, Instrument Serif italic for the accent words and the main figure. */
 :root{
-  --font:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --ink:#1b2a35; --muted:#5f5a6d; --paper:#fff; --lilac:#faf7fe; --lilac-2:#f3ebfd;
-  --line:#e6dff0; --ctl-line:#b594ea; --ctl-edge:#d5c1f5;
-  --purple:#8629ec; --purple-deep:#5b12b0; --purple-dark:#260059; --hover:#f4ecff; --selected:#efe4ff;
-  --green:#00e29a; --green-ink:#00875d; --green-tint:#e8fcf5; --green-border:#7be8c2;
-  --pink:#ff2782; --pink-ink:#d80063; --pink-tint:#fff0f6;
-  --amber:#ff9e1b; --amber-ink:#b86800; --amber-tint:#fff6e8;
-  --cyan:#00b2d4; --cyan-ink:#00768d; --cyan-tint:#e6f9fd;
+  --font:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif; --serif:'Instrument Serif',Georgia,serif;
+  --ink:#2a1e5c; --ink-2:#4b4470; --ink-3:#625b84; --muted:var(--ink-3); --cream:#fbf7ef; --mist:#f5f4fa;
+  --line:#e6e3f0; --line-2:#cfcae2; --field:#8b84a8;
+  --purple:#8629ec; --purple-hover:#7420d6; --purple-edge:#5b12b0; --purple-tint:#f3edfd; --purple-line:#d9c8fa; --purple-soft:#c9b3f7;
+  --night:#260059; --night-2:#1c0045; --on-night:#d8cdf0; --on-night-2:#b7a6dc;
+  --green:#00e29a; --green-ink:#00784f; --green-tint:#e8f7f0; --green-line:#9fdcc3;
+  --pink:#ff2782; --amber:#ff9e1b; --amber-ink:#975400; --amber-tint:#fff4e5; --amber-line:#f7cf95; --cyan:#00b2d4;
+  --r:20px; --r-sm:12px; --r-xs:8px; --r-pill:999px; --chrome-h:66px;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .12 0 0 0 5 -2.6'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");
 }
-*,*::before,*::after{box-sizing:border-box;border-radius:0!important}
-html{scroll-behavior:smooth}
-body{margin:0;font:400 15.5px/1.6 var(--font);color:var(--ink);background:var(--lilac);-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--chrome-h)}
+body{margin:0;font:400 16px/1.65 var(--font);color:var(--ink-2);background:var(--cream);-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums;overflow-x:hidden}
 button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+:is(.hero,.early-band,footer) :focus-visible{outline-color:var(--purple-soft)}
 h1,h2,h3,p{margin:0}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{color:var(--ink);text-wrap:balance}
+p{text-wrap:pretty}
+svg text{font-family:var(--font)}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 24px}
 [hidden]{display:none!important}
+.accent{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.15em;line-height:.95;letter-spacing:-.005em}
 
-.hdr{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
-.hdr a.back{font-size:13.5px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;padding:6px 2px}
-.hdr a.back:hover{color:var(--purple);border-bottom-color:var(--purple)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;font-size:15px;font-weight:600;line-height:1.2;color:#fff;background:var(--purple);border:1px solid var(--purple-edge);border-radius:var(--r-sm);box-shadow:0 3px 0 var(--purple-edge);text-decoration:none;cursor:pointer;transition:background .15s,transform 80ms,box-shadow 80ms}
+.btn:hover{background:var(--purple-hover)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--purple-edge)}
+.btn.sm{padding:10px 16px;font-size:14px}
+.btn.white{color:var(--purple-edge);background:#fff;border-color:#fff;box-shadow:0 3px 0 #00000059}
+.btn.white:hover{background:var(--purple-tint)}
+.btn.on-purple{background:transparent;border-color:#ffffff80;box-shadow:0 3px 0 #00000059}
+.btn.on-purple:hover{background:#ffffff14;border-color:#fff}
 
-.top{padding:34px 0 18px}
-.kicker{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--purple);margin-bottom:6px}
-.top h1{font-size:clamp(28px,3.6vw,42px);font-weight:700;letter-spacing:-.8px;line-height:1.1}
-.top p{margin-top:8px;color:var(--muted);font-size:16px}
+/* header and menu */
+.hdr{position:sticky;top:0;z-index:40;background:#fbf7effb;border-bottom:1px solid var(--line)}
+.hdr-in{height:var(--chrome-h);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:inline-flex;flex-shrink:0}
+.nav{display:flex;align-items:center;gap:2px}
+.ddbtn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;font-size:14px;font-weight:500;color:var(--ink-2);white-space:nowrap;background:none;border:0;border-bottom:2px solid transparent;cursor:pointer}
+.ddbtn::after{content:'';width:6px;height:6px;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-2px) rotate(45deg)}
+.ddbtn:hover,.dd.open .ddbtn{color:var(--purple);border-bottom-color:var(--purple)}
+.nav>.btn{white-space:nowrap;margin-left:10px}
+.dd{position:relative}
+.ddpanel{display:none;position:absolute;top:calc(100% + 8px);left:0;z-index:50;min-width:300px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 18px 40px #1018281f,0 2px 6px #1018280f}
+.dd.open .ddpanel{display:grid}
+.ddpanel.wide{grid-template-columns:1fr 1fr;column-gap:4px;min-width:580px;left:auto;right:0}
+.ddhead{grid-column:1/-1;margin:10px 12px 4px;font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.ddhead:first-child{margin-top:4px}
+.ddpanel a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px;font-size:14px;font-weight:500;color:var(--ink);border-radius:var(--r-xs);text-decoration:none}
+.ddpanel a[href]:hover{background:var(--purple-tint);color:var(--purple)}
+.ddpanel em{padding:2px 8px;font-size:12px;font-style:normal;font-weight:600;white-space:nowrap;color:var(--ink-3);background:var(--mist);border:1px solid var(--line);border-radius:var(--r-pill)}
+.ddpanel em.paid{color:var(--amber-ink);background:var(--amber-tint);border-color:var(--amber-line)}
+.menubtn{display:none;padding:8px 14px;font-size:14px;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--line-2);border-radius:var(--r-sm);box-shadow:0 3px 0 var(--line-2);cursor:pointer}
+@media (max-width:1023px){
+  .menubtn{display:inline-flex}
+  .nav{display:none;position:absolute;top:var(--chrome-h);left:0;right:0;flex-direction:column;align-items:stretch;max-height:calc(100dvh - var(--chrome-h));overflow-y:auto;padding:8px 24px 20px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 40px #1018281f}
+  .hdr.open .nav{display:flex}
+  .ddbtn{width:100%;justify-content:space-between;padding:13px 2px;border-bottom:1px solid var(--line)}
+  .ddpanel,.ddpanel.wide{position:static;grid-template-columns:1fr;min-width:0;margin:4px 0 8px;padding:4px 0;border:0;box-shadow:none}
+  .nav>.btn{margin:16px 0 0}
+}
 
-/* tabs: each a real button */
-.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.tabs button{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;font-size:14px;font-weight:700;background:#fff;border:1.5px solid var(--ctl-line);box-shadow:0 4px 0 var(--ctl-edge);cursor:pointer;transition:transform .1s,box-shadow .1s}
-.tabs button i{width:9px;height:9px;display:inline-block}
-.tabs button:hover{background:var(--hover);border-color:var(--purple)}
-.tabs button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ctl-edge)}
-.tabs button.on{background:var(--purple);border-color:var(--purple);color:#fff;box-shadow:0 4px 0 var(--purple-deep)}
+/* purple band */
+.hero{position:relative;padding:52px 0 72px;color:#fff;overflow:hidden;background:radial-gradient(760px 560px at 78% 42%,#a05cff8c,#0000 66%),radial-gradient(700px 420px at 4% 100%,#00b2d429,#0000 62%),linear-gradient(150deg,#4a14a6 0%,#36107f 52%,#260059 100%)}
+.hero-in{display:flex;align-items:center;justify-content:space-between;gap:40px}
+.eyebrow{margin-bottom:12px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#e2d6ff}
+.hero h1{font-size:clamp(34px,4.6vw,56px);font-weight:700;line-height:1.05;letter-spacing:-.03em;color:#fff}
+.hero p{max-width:54ch;margin-top:18px;font-size:18px;color:#e6dcff}
+.hero-art{flex:0 0 170px;width:170px;color:#fff}
+.mark{position:relative;display:inline-block;white-space:nowrap}
+.mark svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.16em;overflow:visible;pointer-events:none}
+.mark path{fill:none;stroke:var(--purple-soft);stroke-width:2.4px;stroke-linecap:round;vector-effect:non-scaling-stroke}
+@media (max-width:759px){.hero{padding:36px 0 56px}.hero p{font-size:17px;margin-top:14px}.hero-art{display:none}}
+.wave{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:24px;overflow:visible;color:var(--cream);pointer-events:none}
+.wave-dots{fill:none;stroke:var(--purple);stroke-width:1.6px;stroke-linecap:round;stroke-dasharray:.1 8;vector-effect:non-scaling-stroke;opacity:.6}
 
-.panel{padding:8px 0 40px}
-.grid{display:grid;gap:22px;align-items:start;grid-template-columns:minmax(0,1fr)}
+/* calculators */
+.calc{position:relative;z-index:1;padding:20px 0 96px;background:var(--cream) var(--grain)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px;scroll-margin-top:20px}
+.tabs button{display:inline-flex;align-items:center;gap:10px;padding:11px 16px;font-size:14px;font-weight:600;line-height:1.4;color:var(--ink);background:#fff;border:1px solid var(--line-2);border-radius:var(--r-sm);box-shadow:0 3px 0 var(--line-2);cursor:pointer;transition:transform 80ms,box-shadow 80ms,border-color .15s}
+.tabs button i{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.tabs button:hover{border-color:var(--purple)}
+.tabs button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line-2)}
+.tabs button.on{color:#fff;background:var(--purple);border-color:var(--purple-edge);box-shadow:0 3px 0 var(--purple-edge)}
+.tabs button.on i{box-shadow:0 0 0 2px #fff}
+
+.grid{display:grid;gap:24px;align-items:start;grid-template-columns:minmax(0,1fr)}
 .grid>*{min-width:0}
-@media (min-width:920px){.grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
-.card{background:#fff;border:1px solid var(--line);padding:20px 22px}
-.card h2{font-size:18px;font-weight:700;margin-bottom:14px}
-.seg{display:inline-flex;border:1.5px solid var(--ctl-line);box-shadow:0 3px 0 var(--ctl-edge);background:#fff;margin-bottom:16px}
-.seg button{border:0;padding:8px 14px;font-size:12.5px;font-weight:700;background:#fff;cursor:pointer}
-.seg button+button{border-left:1.5px solid var(--ctl-line)}
-.seg button.on{background:var(--purple);color:#fff}
+@media (min-width:920px){.grid{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}}
+.card,.res{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px 28px}
+.res{border-color:var(--purple-line);box-shadow:0 18px 44px #2a1e5c12}
+.card h2{margin-bottom:12px;font-size:21px;font-weight:700;line-height:1.25;letter-spacing:-.015em}
+.seg{display:inline-flex;margin:4px 0 12px;background:#fff;border:1px solid var(--line-2);border-radius:var(--r-sm);box-shadow:0 3px 0 var(--line-2);overflow:hidden}
+.seg button{padding:9px 14px;font-size:13.5px;font-weight:600;line-height:1.35;color:var(--ink-2);background:#fff;border:0;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line-2)}
+.seg button:hover:not(.on){color:var(--purple);background:var(--purple-tint)}
+.seg button.on{color:#fff;background:var(--purple)}
+.seg button:focus-visible{outline-offset:-4px}
 
-.f{display:grid;grid-template-columns:1fr 150px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--lilac-2)}
-.f:last-of-type{border-bottom:0}
-.f label{font-size:14px;font-weight:600}
-.f label small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
-.f .in{display:flex;align-items:center;border:1.5px solid var(--ctl-line);background:#fff}
-.f .in span{padding:0 8px;font-size:13px;color:var(--muted);font-weight:600}
-.f input,.f select{width:100%;border:0;padding:9px 10px;font-size:15px;font-weight:600;background:transparent;text-align:right;min-width:0}
-.f select{text-align:left}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 152px;gap:4px 14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.f:last-child{border-bottom:0;padding-bottom:0}
+.f label{font-size:14.5px;font-weight:600;line-height:1.4;color:var(--ink)}
+.f label small{display:block;margin-top:1px;font-size:13px;font-weight:400;color:var(--ink-3)}
+.f .in{display:flex;align-items:center;background:#fff;border:1px solid var(--field);border-radius:var(--r-sm);overflow:hidden}
+.f .in span{padding:0 12px;font-size:14px;font-weight:500;color:var(--ink-3)}
+.f .in span:first-child{padding-right:0}
+.f input,.f select{width:100%;min-width:0;padding:10px 12px;font-size:16px;font-weight:600;color:var(--ink);background:transparent;border:0;text-align:right}
+.f input:not(:last-child){padding-right:0}
+.f select{text-align:left;cursor:pointer}
 .f input:focus,.f select:focus{outline:none}
-.f .in:focus-within{border-color:var(--purple);box-shadow:0 0 0 2px var(--selected)}
-.f .amt{grid-column:1/-1;text-align:right;font-size:12px;color:var(--purple-deep);font-weight:600;margin-top:-6px;min-height:0}
-.sub{margin-top:12px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--purple-deep)}
+.f .in:focus-within{border-color:var(--purple);outline:2px solid var(--purple);outline-offset:0}
+.f .amt{grid-column:1/-1;text-align:right;font-size:13px;font-weight:600;line-height:1.3;color:var(--purple-edge)}
+.f .amt:empty{display:none}
+.sub{margin-top:20px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--purple)}
 
-.res{background:#fff;border:1px solid var(--line);box-shadow:7px 7px 0 var(--acc-shadow,#dfd0fa);padding:20px 22px}
-.big{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.big div{background:var(--lilac);border-left:4px solid var(--purple);padding:12px 14px}
-.big div.hl{background:var(--green-tint);border-left-color:var(--green-ink)}
-.big small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.big b{display:block;font-size:22px;font-weight:700;margin-top:2px;line-height:1.2}
-.say{margin-top:14px;font-size:15.5px}
-.say b{color:var(--purple-deep)}
-.bar{display:flex;height:30px;margin-top:16px;border:1.5px solid var(--ink)}
-.bar span{display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;min-width:0;transition:flex-grow .3s}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:12.5px;color:var(--muted)}
-.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.big{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.big div{padding:14px 18px;background:var(--mist);border-radius:var(--r-sm)}
+.big small{display:block;font-size:13.5px;font-weight:500;line-height:1.4;color:var(--ink-3)}
+.big b{display:block;margin-top:2px;font-size:20px;font-weight:700;line-height:1.25;color:var(--ink)}
+.big div.hl{order:-1;grid-column:1/-1;padding:18px 22px 20px;background:var(--tint,var(--purple-tint))}
+.big .hl small{font-size:14.5px;font-weight:600;color:var(--ink)}
+.big .hl b{font:400 clamp(42px,5vw,56px)/1.05 var(--serif);letter-spacing:-.005em}
+.say{margin-top:18px;font-size:16px}
+.say b{font-weight:600;color:var(--ink)}
+.say.small{font-size:14px;color:var(--ink-3)}
+.bar{display:flex;gap:3px;height:34px;margin-top:20px;border-radius:var(--r-xs);overflow:hidden}
+.bar span{display:flex;align-items:center;justify-content:center;min-width:0;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;transition:flex-grow .3s}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:13.5px;color:var(--ink-3)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%}
 
-.combo{margin-top:22px}
-.combo h3{font-size:16px;font-weight:700}
-.combo p{font-size:13.5px;color:var(--muted);margin:2px 0 10px}
-table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
-th,td{padding:10px 12px;border:1px solid var(--line);text-align:right;white-space:nowrap}
-th{background:var(--lilac);font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-th:first-child,td:first-child{text-align:left}
-td.me{background:var(--green-tint);font-weight:700;outline:2px solid var(--green-ink);outline-offset:-2px}
-.scroll{overflow-x:auto}
+.combo{margin-top:30px}
+.combo h3{font-size:18px;font-weight:700;line-height:1.3}
+.combo p{margin:4px 0 0;font-size:14.5px;line-height:1.55;color:var(--ink-3)}
+.scroll{margin-top:12px;overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:var(--r-sm)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums lining-nums}
+th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;font-weight:600;line-height:1.35;color:var(--ink-3);background:var(--mist);white-space:normal;min-width:74px}
+th:first-child,td:first-child{text-align:left;padding-left:14px}
+th:last-child,td:last-child{padding-right:12px}
+td{color:var(--ink-2)}
+td:first-child{font-weight:500;color:var(--ink)}
+tr[style] td{font-weight:700;color:var(--ink)}
+td.me{font-weight:700;color:var(--green-ink);background:var(--green-tint)}
 
-.vs{display:grid;gap:12px;grid-template-columns:1fr 1fr}
-.vs div{border:1.5px solid var(--line);padding:14px}
-.vs div.win{border-color:var(--green-ink);background:var(--green-tint)}
-.vs h3{font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:center}
-.vs h3 em{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;background:var(--green);color:var(--ink)}
-.vs b{display:block;font-size:24px;margin:6px 0 2px}
-.vs dl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:8px 0 0;font-size:13px;color:var(--muted)}
-.vs dd{margin:0;text-align:right;color:var(--ink);font-weight:600}
+.vs{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.vs div{padding:18px;border:1px solid var(--line);border-radius:var(--r-sm)}
+.vs div.win{border-color:var(--green-line);background:var(--green-tint)}
+.vs h3{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;font-size:15px;font-weight:600}
+.vs h3 em{padding:2px 9px;font-size:12px;font-style:normal;font-weight:600;color:var(--green-ink);background:#fff;border:1px solid var(--green-line);border-radius:var(--r-pill)}
+.vs b{display:block;margin:8px 0 2px;font:400 40px/1.05 var(--serif);color:var(--ink)}
+.vs span{font-size:13.5px;color:var(--ink-3)}
+.vs dl{display:grid;grid-template-columns:1fr auto;gap:5px 10px;margin:12px 0 0;font-size:13.5px;line-height:1.4;color:var(--ink-3)}
+.vs dd{margin:0;text-align:right;font-weight:600;color:var(--ink)}
 
-details.x{margin-top:18px}
-details.x>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;padding:10px 15px;font-size:13.5px;font-weight:600;background:#fff;border:1.5px solid var(--ctl-line);box-shadow:0 3px 0 var(--ctl-edge)}
+details.x{margin-top:26px}
+details.x>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;font-size:14.5px;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--line-2);border-radius:var(--r-sm);box-shadow:0 3px 0 var(--line-2);list-style:none;cursor:pointer}
 details.x>summary::-webkit-details-marker{display:none}
-details.x>summary::after{content:'+';font-weight:700;color:var(--purple)}
+details.x>summary:hover{border-color:var(--purple)}
+details.x>summary::after{content:'+';font-size:20px;font-weight:500;line-height:1;color:var(--purple)}
+details.x[open]>summary{background:var(--purple-tint);border-color:var(--purple-line);border-radius:var(--r-sm) var(--r-sm) 0 0;box-shadow:none}
 details.x[open]>summary::after{content:'−'}
-details.x[open]>summary{background:var(--selected);box-shadow:none}
-.xbody{border:1.5px solid var(--ctl-line);border-top:0;padding:12px 16px;font-size:13.5px;color:var(--muted);background:#fff}
-.xbody p+p{margin-top:8px}
+.xbody{padding:16px 18px;font-size:15px;background:#fff;border:1px solid var(--purple-line);border-top:0;border-radius:0 0 var(--r-sm) var(--r-sm)}
+.xbody p+p{margin-top:10px}
 
-.cta{margin-top:10px;background:var(--purple);color:#fff;padding:22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
-.cta p{font-size:16px;font-weight:600;max-width:60ch}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;background:#fff;color:var(--purple-deep);font-size:13px;font-weight:700;text-decoration:none;border:1.5px solid #fff;box-shadow:0 4px 0 var(--purple-dark)}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--purple-dark)}
-footer{background:var(--purple-dark);color:#cbb6e8;padding:26px 0 34px;font-size:12.5px;margin-top:40px}
-footer a{color:#fff;font-weight:700;text-decoration:none}
-@media (max-width:560px){.f{grid-template-columns:1fr 130px}.vs{grid-template-columns:1fr}.wrap{padding:0 16px}}
+/* waitlist band and footer */
+.early-band{position:relative;z-index:1;padding:64px 0;color:#fff;background:radial-gradient(700px 460px at 82% 50%,#8629ec6b,transparent 66%),var(--night)}
+.early-band .wave{color:var(--night)}
+.early-band .wave-dots{stroke:var(--purple-soft)}
+.early-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 48px}
+.early-band h2{font-size:clamp(28px,3.2vw,40px);font-weight:700;line-height:1.12;letter-spacing:-.025em;color:#fff}
+.early-band p{max-width:48ch;margin-top:12px;font-size:18px;line-height:1.6;color:var(--on-night)}
+.early-links{display:flex;flex-wrap:wrap;gap:12px}
+footer{position:relative;padding-top:56px;font-size:14px;color:var(--on-night-2);background:var(--night-2);border-top:1px solid #ffffff14;overflow:hidden}
+footer .links{display:flex;flex-wrap:wrap;gap:12px 36px;margin-bottom:24px}
+footer a{font-weight:600;color:#fff;text-decoration:none}
+footer a:hover{text-decoration:underline;text-underline-offset:3px}
+footer p{max-width:70ch;line-height:1.8}
+.wordmark{height:.78em;margin-top:48px;font-size:21.6vw;font-weight:800;line-height:.95;letter-spacing:-.05em;text-align:center;white-space:nowrap;color:var(--cream);opacity:.07;user-select:none;pointer-events:none}
+.wordmark em{font-family:var(--serif);font-size:1.15em;font-weight:400;line-height:0}
+
+@media (max-width:599px){
+  .wrap{padding:0 18px}
+  .tabs{gap:9px 8px}.tabs button{padding:10px 12px;font-size:13.5px;gap:8px}
+  .card,.res{padding:20px 18px}
+  .f{grid-template-columns:minmax(0,1fr) 136px}
+  .big div{padding:12px 14px}.big div.hl{padding:16px}.big b{font-size:18px}
+  .vs{grid-template-columns:1fr}
+  .early-band{padding:52px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="hdr">
+<header class="hdr" id="hdr">
   <div class="wrap hdr-in">
-    <a href="/" aria-label="sort.money home"><img src="/home/logo.svg" alt="sort.money" width="142" height="30"></a>
-    <a class="back" href="/">← Back to sortmoney.co</a>
+    <a class="logo" href="/" aria-label="sortmoney home"><svg viewBox="0 0 218 46" width="142" height="30" aria-hidden="true"><g class="pebbles" transform="translate(2,4) scale(0.46)"><path fill="#8629ec" d="M2 69.89C2 69.41 2.22 68.97 2.64 68.49C5.38 66.47 10.34 64.52 17.23 62.76C25.63 61.18 37.93 59.5 54 58.19C70.07 58.64 82.37 60.37 90.77 62.43C97.66 64.84 102.62 67.49 105.36 70.16C106 70.79 106 72.47 105.36 73.14C102.62 74.51 96.07 75.87 84.56 76.92C72.65 77.32 59.46 77.46 45.87 77.44C30.39 77.12 17.23 76.03 7.67 74.03C3.06 71.89 2 70.38 2 69.89Z"></path><path fill="#ff2782" d="M13.6 52.72C13.6 51.6 15.61 49.2 21.43 45.75C30.5 42.79 41.93 40.71 54.6 40.13C67.27 41.22 78.7 43.14 87.77 45.41C93.59 47.98 95.6 49.8 95.6 50.67C95.6 51.54 93.59 53.2 87.77 55.28C78.7 56.43 67.27 56.18 54.6 56.07C41.93 56.7 30.5 57 21.43 56.2C15.61 54.67 13.6 53.38 13.6 52.72Z"></path><path fill="#00b2d4" d="M24.09 34.33C24.09 33.23 26.69 31.31 33.02 28.76C40.74 27.1 49.81 26.28 54.59 26.2C64.01 26.66 72.51 27.92 79.26 30.13C83.59 33.08 85.09 35.17 85.09 36.16C85.09 36.91 83.59 37.71 79.26 38.87C72.51 39.16 64.01 38.58 54.59 38.02C45.16 38.16 36.66 38.51 29.91 37.87C25.58 36.31 24.09 34.99 24.09 34.33Z"></path><path fill="#ff9e1b" d="M31.97 22.18C31.97 20.89 34.42 18.1 41.25 14.59C47.52 12.98 52.11 12.38 54.47 12.31C61.42 13.08 67.7 14.74 72.67 16.67C75.87 18.68 76.97 20 76.97 20.61C76.97 21.38 75.87 22.27 72.67 23.67C67.7 24.29 61.42 24.22 54.47 24.09C47.52 24.24 41.25 24.51 36.27 24.34C33.07 23.38 31.97 22.48 31.97 22.18Z"></path><path fill="#00e29a" d="M39.66 8.3C39.66 7.58 41.29 5.92 45.84 3.5C50.02 2.36 53.08 2.01 54.66 2C59.29 2.54 63.47 3.62 66.79 5.22C68.92 7.24 69.66 8.6 69.66 9.2C69.66 9.67 68.92 10.08 66.79 10.87C63.47 10.95 59.29 10.52 54.66 10.21C50.02 10.37 45.84 10.63 42.52 10.35C40.39 9.38 39.66 8.55 39.66 8.3Z"></path></g><g font-size="24" font-weight="700" letter-spacing="-0.6"><text x="58" y="31"><tspan fill="#2a1e5c">sort</tspan><tspan fill="#8629ec">money</tspan></text></g></svg></a>
+    <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button>
+    <nav class="nav" id="mainnav">
+      <!-- Same links as the menu in home/index.html -->
+      <div class="dd"><button class="ddbtn" type="button" aria-expanded="false">Calculators</button><div class="ddpanel">
+        <p class="ddhead">Work out the numbers</p>
+        <a href="#sip">SIP calculator <em>Free</em></a>
+        <a href="#emi">EMI calculator <em>Free</em></a>
+        <a href="#retirement">Retirement calculator <em>Free</em></a>
+        <a href="#term">Term insurance calculator <em>Free</em></a>
+        <a href="#tax">Income tax: old or new regime <em>Free</em></a>
+      </div></div>
+      <div class="dd"><button class="ddbtn" type="button" aria-expanded="false">Check your money</button><div class="ddpanel">
+        <p class="ddhead">Check what you have</p>
+        <a href="https://risk.sortmoney.co" target="_blank" rel="noopener">Risk profile <em>Free</em></a>
+        <a href="https://funds.sortmoney.co" target="_blank" rel="noopener">Fund scorecard <em>Free</em></a>
+        <a href="https://funds.sortmoney.co" target="_blank" rel="noopener">Portfolio overlap <em>Free</em></a>
+      </div></div>
+      <div class="dd"><button class="ddbtn" type="button" aria-expanded="false">Your difference</button><div class="ddpanel wide">
+        <p class="ddhead">The difference we make, all together</p>
+        <a href="https://difference.sortmoney.co" target="_blank" rel="noopener">See your difference <em>Free</em></a>
+        <p class="ddhead">Or one area at a time</p>
+        <a href="https://difference.sortmoney.co/#funds" target="_blank" rel="noopener">Better investments <em>Free</em></a>
+        <a href="https://difference.sortmoney.co/#taxes" target="_blank" rel="noopener">Smarter taxes <em>Free</em></a>
+        <a href="https://difference.sortmoney.co/#harvest" target="_blank" rel="noopener">Booking gains on time <em>Free</em></a>
+        <a href="https://difference.sortmoney.co/#cash" target="_blank" rel="noopener">Idle cash <em>Free</em></a>
+        <a href="https://difference.sortmoney.co/#loans" target="_blank" rel="noopener">Costly loans <em>Free</em></a>
+        <a href="https://difference.sortmoney.co/#insurance" target="_blank" rel="noopener">Insurance policies <em>Free</em></a>
+        <a href="https://difference.sortmoney.co/#small" target="_blank" rel="noopener">Small savings <em>Free</em></a>
+      </div></div>
+      <div class="dd"><button class="ddbtn" type="button" aria-expanded="false">Insurance analysis</button><div class="ddpanel">
+        <a class="soon" aria-disabled="true">Health insurance policy review <em class="paid">Coming soon</em></a>
+      </div></div>
+      <a class="btn sm" href="/#next">Join the waitlist</a>
+    </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="top">
-    <div class="kicker">Free calculators</div>
-    <h1>Work out the numbers yourself.</h1>
-    <p>Change any figure and see the result at once, with other combinations side by side.</p>
+<main>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <div class="eyebrow">Free calculators</div>
+        <h1>Work out the numbers <span class="mark"><span class="accent">yourself.</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 6C16 3 32 7.6 50 5.4S82 3.2 99 6.4"/></svg></span></h1>
+        <p>Change any figure and see the result at once, with other combinations side by side.</p>
+      </div>
+      <svg class="hero-art" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="54" fill="#ffffff17"/><circle cx="80" cy="80" r="70" fill="none" stroke="#ffffff52" stroke-width="1.2" stroke-dasharray="2 7" stroke-linecap="round"/><circle cx="80" cy="10" r="5" fill="#ff9e1b"/><circle cx="146.6" cy="58.4" r="5" fill="#00b2d4"/><circle cx="121.1" cy="136.6" r="5" fill="#b06bff"/><circle cx="38.9" cy="136.6" r="5" fill="#ff2782"/><circle cx="13.4" cy="58.4" r="5" fill="#00e29a"/><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="51" y="43" width="58" height="74" rx="8"/><rect x="59" y="51" width="42" height="15" rx="3"/><path d="M62 79h5M78 79h5M94 79h4M62 92h5M78 92h5M94 92h4M62 105h5M78 105h5M94 105h4"/></g></svg>
+    </div>
+  </section>
+
+  <section class="calc"><svg class="wave" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 12C90 4 170 3 270 8S430 18 540 14 690 2 800 5s170 14 260 11 100-9 140-8V24H0Z"></path><path class="wave-dots" d="M0 18C90 10 170 9 270 14S430 24 540 20 690 8 800 11s170 14 260 11 100-9 140-8"></path></svg>
+   <div class="wrap">
     <nav class="tabs" role="tablist" aria-label="Calculators">
       <button type="button" role="tab" data-tab="sip"><i style="background:var(--amber)"></i>SIP</button>
       <button type="button" role="tab" data-tab="emi"><i style="background:var(--pink)"></i>EMI</button>
@@ -147,10 +275,9 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
       <button type="button" role="tab" data-tab="term"><i style="background:var(--green)"></i>Term insurance</button>
       <button type="button" role="tab" data-tab="tax"><i style="background:var(--purple)"></i>Income tax</button>
     </nav>
-  </section>
 
   <!-- SIP -->
-  <section class="panel" id="panel-sip" role="tabpanel" style="--acc-shadow:#ffe3ba">
+  <section class="panel" id="panel-sip" role="tabpanel" style="--tint:#fdeedb">
     <div class="grid">
       <div class="card">
         <h2>SIP calculator</h2>
@@ -171,7 +298,7 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
   </section>
 
   <!-- EMI -->
-  <section class="panel" id="panel-emi" role="tabpanel" style="--acc-shadow:#ffd0e4" hidden>
+  <section class="panel" id="panel-emi" role="tabpanel" style="--tint:#fdeef4" hidden>
     <div class="grid">
       <div class="card">
         <h2>EMI calculator</h2>
@@ -189,7 +316,7 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
   </section>
 
   <!-- Retirement -->
-  <section class="panel" id="panel-retirement" role="tabpanel" style="--acc-shadow:#c2f0f9" hidden>
+  <section class="panel" id="panel-retirement" role="tabpanel" style="--tint:#e5f6fa" hidden>
     <div class="grid">
       <div class="card">
         <h2>Retirement calculator</h2>
@@ -213,7 +340,7 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
   </section>
 
   <!-- Term insurance -->
-  <section class="panel" id="panel-term" role="tabpanel" style="--acc-shadow:#b9f5df" hidden>
+  <section class="panel" id="panel-term" role="tabpanel" style="--tint:#e8f7f0" hidden>
     <div class="grid">
       <div class="card">
         <h2>Term insurance calculator</h2>
@@ -243,10 +370,10 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
   </section>
 
   <!-- Income tax -->
-  <section class="panel" id="panel-tax" role="tabpanel" style="--acc-shadow:#dfd0fa" hidden>
+  <section class="panel" id="panel-tax" role="tabpanel" style="--tint:#f3edfd" hidden>
     <div class="grid">
       <div class="card">
-        <h2>Income tax: old or new regime? <small style="font-size:13px;color:var(--muted);font-weight:600">FY 2026-27</small></h2>
+        <h2>Income tax: old or new regime? <small style="font-size:14px;color:var(--muted);font-weight:500">FY 2026-27</small></h2>
         <div class="f"><label for="t-salary">Salary for the year<small>gross, before any deduction</small></label><div class="in"><span>₹</span><input id="t-salary" type="number" min="0" step="10000" value="1800000" inputmode="numeric"></div><div class="amt" data-for="t-salary"></div></div>
         <div class="f"><label for="t-other">Other income<small>interest, rent, freelance</small></label><div class="in"><span>₹</span><input id="t-other" type="number" min="0" step="5000" value="50000" inputmode="numeric"></div><div class="amt" data-for="t-other"></div></div>
         <div class="f"><label for="t-age">Your age</label><div class="in"><select id="t-age"><option value="below60">Below 60</option><option value="from60">60 to 79</option><option value="from80">80 or more</option></select></div></div>
@@ -270,10 +397,25 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
     </div>
   </section>
 
-  <div class="cta"><p>Numbers are the easy part. A plan that joins your SIPs, loans, tax and cover is where the difference is.</p><a class="btn" href="/#next">Join the waitlist →</a></div>
+   </div>
+  </section>
+
+  <section class="early-band"><svg class="wave" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 12C90 4 170 3 270 8S430 18 540 14 690 2 800 5s170 14 260 11 100-9 140-8V24H0Z"></path><path class="wave-dots" d="M0 18C90 10 170 9 270 14S430 24 540 20 690 8 800 11s170 14 260 11 100-9 140-8"></path></svg>
+    <div class="wrap early-in">
+      <div><h2>Numbers are the <span class="accent">easy part.</span></h2><p>A plan that joins your SIPs, loans, tax and cover is where the difference is.</p></div>
+      <div class="early-links"><a class="btn white" href="/#next">Join the waitlist</a><a class="btn on-purple" href="https://difference.sortmoney.co" target="_blank" rel="noopener">See your difference</a></div>
+    </div>
+  </section>
 </main>
 
-<footer><div class="wrap"><p><a href="/">sort.money</a> offers financial education and self-guided tools. We are not registered with SEBI as an investment adviser and do not provide personalised investment advice. Calculator results are estimates based on the figures and assumptions you enter.</p></div></footer>
-<script type="module" src="/calculators/app.js?v=2"></script>
+<footer>
+  <div class="wrap">
+    <div class="links"><a href="https://difference.sortmoney.co" target="_blank" rel="noopener">The difference we make</a><a href="https://risk.sortmoney.co" target="_blank" rel="noopener">Risk profile</a><a href="https://funds.sortmoney.co" target="_blank" rel="noopener">Fund scorecard</a><a href="/">Home</a></div>
+    <p>sortmoney offers financial education and self-guided tools. We are not registered with SEBI as an investment adviser and do not provide personalised investment advice. Calculator results are estimates based on the figures and assumptions you enter.</p>
+  </div>
+  <div class="wordmark" aria-hidden="true">sort<em>money</em></div>
+</footer>
+
+<script type="module" src="/calculators/app.js?v=3"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@ const $ = id => document.getElementById(id);
 const num = id => { const v = parseFloat($(id).value); return Number.isFinite(v) && v >= 0 ? v : 0; };
 const pct = id => num(id) / 100;
 const fmtPct = x => `${+(x * 100).toFixed(2)}%`;
-const bar = parts => `<div class="bar">${parts.map(([v, c, label, ink]) => `<span style="flex:${Math.max(v, 0)} 1 0;background:${c};color:${ink || '#1b2a35'}">${label}</span>`).join('')}</div>`
+const bar = parts => `<div class="bar">${parts.map(([v, c, label, ink]) => `<span style="flex:${Math.max(v, 0)} 1 0;background:${c};color:${ink || '#2a1e5c'}">${label}</span>`).join('')}</div>`
   + `<div class="legend">${parts.map(([v, c, label, , name]) => `<span><i style="background:${c}"></i>${name}: ${short(v)}</span>`).join('')}</div>`;
 const share = (a, total) => total > 0 ? `${Math.round(a / total * 100)}%` : '';
 
@@ -43,7 +43,7 @@ function renderSip() {
   const say = sipMode === 'grow'
     ? `<p class="say">${inr(sip)} a month${stepUp ? `, raised ${fmtPct(stepUp)} a year (to ${inr(g.lastSip)} in the last year)` : ''}, at ${fmtPct(ret)} a year, grows to <b>${short(g.value)}</b>. Growth is ${share(g.gain, g.value)} of it.</p>`
     : `<p class="say">To reach <b>${short(num('sip-target'))}</b> in ${years} years at ${fmtPct(ret)}, start with <b>${inr(sip)} a month</b>${stepUp ? ` and raise it ${fmtPct(stepUp)} every year` : ''}.</p>`;
-  $('sip-res').innerHTML = head + say + bar([[g.invested, '#ede6f4', share(g.invested, g.value), null, 'Put in'], [g.gain, '#00e29a', share(g.gain, g.value), null, 'Growth']]);
+  $('sip-res').innerHTML = head + say + bar([[g.invested, '#e4dcf6', share(g.invested, g.value), null, 'Put in'], [g.gain, '#00e29a', share(g.gain, g.value), null, 'Growth']]);
 
   // combinations: returns × step-up
   const rets = [...new Set([ret - 0.02, ret, ret + 0.02].map(x => Math.max(0, +x.toFixed(4))))], steps = [...new Set([0, 0.05, 0.10, stepUp].map(x => +x.toFixed(4)))].sort((a, b) => a - b);
@@ -59,7 +59,7 @@ function renderEmi() {
   const e = emi({ loan, rate, years });
   $('emi-res').innerHTML = `<div class="big"><div class="hl"><small>Monthly EMI</small><b>${inr(e.emi)}</b></div><div><small>Total interest</small><b>${short(e.interest)}</b></div><div><small>Total you pay</small><b>${short(e.total)}</b></div></div>`
     + `<p class="say">Over ${years} years you pay <b>${short(e.interest)}</b> in interest on a ${short(loan)} loan: ${share(e.interest, loan)} of the loan itself.</p>`
-    + bar([[loan, '#ede6f4', share(loan, e.total), null, 'Loan'], [e.interest, '#ff2782', share(e.interest, e.total), '#fff', 'Interest']]);
+    + bar([[loan, '#e4dcf6', share(loan, e.total), null, 'Loan'], [e.interest, '#ff2782', share(e.interest, e.total), null, 'Interest']]);
   const tenures = [...new Set([10, 15, 20, 25, 30, years])].filter(t => t <= 30).sort((a, b) => a - b);
   const rates = [...new Set([rate - 0.01, rate - 0.005, rate, rate + 0.005, rate + 0.01].map(x => Math.max(0, +x.toFixed(4))))];
   $('emi-combo').innerHTML = `<tr><th>Rate</th>${tenures.map(t => `<th>${t} yrs</th>`).join('')}</tr>` + rates.map(r => `<tr><td>${fmtPct(r)}</td>${tenures.map(t => `<td class="${Math.abs(r - rate) < 1e-9 && t === years ? 'me' : ''}">${inr(emi({ loan, rate: r, years: t }).emi)}</td>`).join('')}</tr>`).join('')
@@ -78,7 +78,7 @@ function renderRet() {
   const r = retirement(i);
   $('r-res').innerHTML = `<div class="big"><div><small>Monthly expenses at ${i.retireAge}</small><b>${inr(r.monthlyThen)}</b></div><div><small>Corpus needed at ${i.retireAge}</small><b>${short(r.corpus)}</b></div><div class="hl"><small>Monthly SIP from now</small><b>${inr(r.sip)}</b></div></div>`
     + `<p class="say">${inr(i.expense)} a month today will cost about <b>${inr(r.monthlyThen)}</b> a month at ${i.retireAge}. To pay that until ${i.lifeAge}, you need <b>${short(r.corpus)}</b> (${short(r.todayMoney)} in today's money). What you have saved grows to ${short(r.savedGrows)}; a SIP of <b>${inr(r.sip)} a month</b>${i.stepUp ? `, raised ${fmtPct(i.stepUp)} a year,` : ''} covers the rest.</p>`
-    + bar([[Math.min(r.savedGrows, r.corpus), '#e6f9fd', share(Math.min(r.savedGrows, r.corpus), r.corpus), null, 'From savings'], [r.gap, '#00b2d4', share(r.gap, r.corpus), '#fff', 'From the SIP']]);
+    + bar([[Math.min(r.savedGrows, r.corpus), '#cdeef5', share(Math.min(r.savedGrows, r.corpus), r.corpus), null, 'From savings'], [r.gap, '#00b2d4', share(r.gap, r.corpus), null, 'From the SIP']]);
   const ages = [...new Set([55, 58, 60, 62, 65, i.retireAge])].filter(a => a > i.age && a < i.lifeAge).sort((a, b) => a - b);
   const rets = [...new Set([i.preRet - 0.02, i.preRet, i.preRet + 0.02].map(x => Math.max(0, +x.toFixed(4))))];
   $('r-combo').innerHTML = `<tr><th>Return until retiring</th>${ages.map(a => `<th>Retire at ${a}</th>`).join('')}</tr>` + rets.map(p => `<tr><td>${fmtPct(p)}</td>${ages.map(a => `<td class="${a === i.retireAge && Math.abs(p - i.preRet) < 1e-9 ? 'me' : ''}">${inr(retirement(retInput({ retireAge: a, preRet: p })).sip)}</td>`).join('')}</tr>`).join('')
@@ -100,13 +100,13 @@ function renderTerm() {
   if (age < 18 || until <= age) { $('c-res').innerHTML = '<p class="say">Please check the ages: you should be 18 or older, and stop working after today.</p>'; $('c-sum').innerHTML = $('c-combo').innerHTML = ''; return; }
   const c = termCover(i), term = until - age, total = c.cover + i.existing;
   const low = income * TERM.incomeLow, high = income * TERM.incomeHigh;
-  const check = income <= 0 || c.cover === 0 ? '' : `<p class="say" style="font-size:13.5px;color:var(--muted)">A quick check: 10 to 15 times your yearly income is ${short(low)} to ${short(high)}. With this cover you would have ${short(total)} in all, ${total < low ? 'below that range, as your family needs less or already has more' : total > high ? 'above that range; insurers limit cover by income, so you may be offered less' : 'within that range'}.</p>`;
+  const check = income <= 0 || c.cover === 0 ? '' : `<p class="say small">A quick check: 10 to 15 times your yearly income is ${short(low)} to ${short(high)}. With this cover you would have ${short(total)} in all, ${total < low ? 'below that range, as your family needs less or already has more' : total > high ? 'above that range; insurers limit cover by income, so you may be offered less' : 'within that range'}.</p>`;
   const say = c.cover > 0
     ? `If you were not there, your family would need <b>${short(c.need)}</b> today: ${inr(c.monthly)} a month for ${i.years} years, rising ${fmtPct(i.infl)} a year${i.loans + i.goals > 0 ? `, plus ${short(i.loans + i.goals)} for loans and goals` : ''}. After what is already there, the gap is ${short(c.gap)}, so <b>${short(c.cover)}</b> of cover until you are ${until} would fill it.`
     : `Your savings and existing cover (<b>${short(i.saved + i.existing)}</b>) already meet what your family would need (<b>${short(c.need)}</b>), so these figures show no need for extra cover.`;
-  $('c-res').innerHTML = `<div class="big"><div class="hl"><small>Extra cover needed</small><b>${c.cover > 0 ? short(c.cover) : 'None'}</b></div>${c.cover > 0 ? `<div><small>Keep it for</small><b>${term} years</b></div><div><small>Rough yearly premium</small><b style="font-size:17px">${premiumRange(age, c.cover)}</b></div>` : ''}</div>`
+  $('c-res').innerHTML = `<div class="big"><div class="hl"><small>Extra cover needed</small><b>${c.cover > 0 ? short(c.cover) : 'None'}</b></div>${c.cover > 0 ? `<div><small>Keep it for</small><b>${term} years</b></div><div><small>Rough yearly premium</small><b>${premiumRange(age, c.cover)}</b></div>` : ''}</div>`
     + `<p class="say">${say}</p>`
-    + (c.need > 0 ? bar([[c.living, '#00e29a', share(c.living, c.need), null, 'Living expenses'], [i.loans, '#ff2782', share(i.loans, c.need), '#fff', 'Loans'], [i.goals, '#ff9e1b', share(i.goals, c.need), null, 'Goals']].filter(p => p[0] > 0)) : '')
+    + (c.need > 0 ? bar([[c.living, '#00e29a', share(c.living, c.need), null, 'Living expenses'], [i.loans, '#ff2782', share(i.loans, c.need), null, 'Loans'], [i.goals, '#ff9e1b', share(i.goals, c.need), null, 'Goals']].filter(p => p[0] > 0)) : '')
     + check;
   const row = (name, v, strong) => `<tr${strong ? ' style="font-weight:700"' : ''}><td>${name}</td><td>${v}</td></tr>`;
   $('c-sum').innerHTML = row(`Living expenses for ${i.years} years`, short(c.living)) + row('Loans', short(i.loans)) + row('Goals', short(i.goals)) + row('Your family would need', short(c.need), true)
@@ -129,18 +129,29 @@ function taxInput() {
 }
 function renderTax() {
   const inp = taxInput(), c = compareRegimes(inp);
-  const card = (t, name) => `<div class="${c.better === t.regime ? 'win' : ''}"><h3>${name}${c.better === t.regime ? '<em>Pays less</em>' : ''}</h3><b>${inr(t.total)}</b><span style="font-size:13px;color:var(--muted)">${inr(t.total / 12)} a month</span>
+  const card = (t, name) => `<div class="${c.better === t.regime ? 'win' : ''}"><h3>${name}${c.better === t.regime ? '<em>Pays less</em>' : ''}</h3><b>${inr(t.total)}</b><span>${inr(t.total / 12)} a month</span>
     <dl><dt>Standard deduction</dt><dd>${inr(t.sd)}</dd>${t.regime === 'old' ? `<dt>Other deductions</dt><dd>${inr(t.deductions)}</dd>` : ''}<dt>Taxable income</dt><dd>${inr(t.taxable)}</dd><dt>Tax (after rebate, surcharge)</dt><dd>${inr(t.beforeCess)}</dd><dt>Cess 4%</dt><dd>${inr(t.cess)}</dd></dl></div>`;
   const income = inp.salary + inp.other;
   const be = c.breakEven === null ? 'At this income the old regime cannot beat the new one.' : `The old regime pays less only when your deductions add up to more than <b>${inr(c.breakEven)}</b>; yours are ${inr(inp.deductions)}.`;
   $('t-res').innerHTML = `<div class="vs">${card(c.new, 'New regime')}${card(c.old, 'Old regime')}</div>`
     + `<p class="say">${c.saving < 1 ? 'Both regimes come to the same tax.' : `The <b>${c.better} regime saves ${inr(c.saving)}</b> a year (${inr(c.saving / 12)} a month).`} ${be}</p>`
-    + `<p class="say" style="font-size:13.5px;color:var(--muted)">Tax is ${income > 0 ? (Math.min(c.new.total, c.old.total) / income * 100).toFixed(1) : 0}% of your income in the better regime. Old-regime deductions counted: 80C ${inr(inp.d.c80)}, 80D ${inr(inp.d.d80)}, NPS ${inr(inp.d.nps1b)}, home loan ${inr(inp.d.homeLoan)}, HRA ${inr(inp.d.hra)}.</p>`;
+    + `<p class="say small">Tax is ${income > 0 ? (Math.min(c.new.total, c.old.total) / income * 100).toFixed(1) : 0}% of your income in the better regime. Old-regime deductions counted: 80C ${inr(inp.d.c80)}, 80D ${inr(inp.d.d80)}, NPS ${inr(inp.d.nps1b)}, home loan ${inr(inp.d.homeLoan)}, HRA ${inr(inp.d.hra)}.</p>`;
   const sals = [...new Set([800000, 1200000, 1500000, 2000000, 2500000, 3000000, 5000000, inp.salary])].sort((a, b) => a - b);
   $('t-combo').innerHTML = `<tr><th>Salary</th><th>New regime</th><th>Old regime</th><th>Better</th></tr>` + sals.map(s => {
     const x = compareRegimes({ ...inp, salary: s }), me = s === inp.salary ? ' style="font-weight:700"' : '';
     return `<tr${me}><td>${short(s)}${s === inp.salary ? ' (you)' : ''}</td><td class="${x.better === 'new' ? 'me' : ''}">${inr(x.new.total)}</td><td class="${x.better === 'old' ? 'me' : ''}">${inr(x.old.total)}</td><td>${x.saving < 1 ? 'Same' : `${x.better === 'new' ? 'New' : 'Old'} by ${inr(x.saving)}`}</td></tr>`; }).join('');
 }
+
+/* ---------- Menu ---------- */
+const hdr = $('hdr'), menubtn = $('menubtn'), dds = [...document.querySelectorAll('.dd')];
+const setDd = (d, open) => { d.classList.toggle('open', open); d.querySelector('.ddbtn').setAttribute('aria-expanded', String(open)); };
+const setMenu = open => { hdr.classList.toggle('open', open); menubtn.textContent = open ? 'Close' : 'Menu'; menubtn.setAttribute('aria-expanded', String(open)); };
+const closeAll = () => dds.forEach(d => setDd(d, false));
+dds.forEach(d => d.querySelector('.ddbtn').addEventListener('click', () => { const open = !d.classList.contains('open'); closeAll(); setDd(d, open); }));
+menubtn.addEventListener('click', () => setMenu(!hdr.classList.contains('open')));
+document.addEventListener('click', e => { if (!e.target.closest('.dd')) closeAll(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeAll(); setMenu(false); } });
+document.querySelectorAll('.ddpanel a[href^="#"]').forEach(a => a.addEventListener('click', () => { closeAll(); setMenu(false); document.querySelector('.tabs').scrollIntoView(); }));
 
 /* ---------- Wire up ---------- */
 const renderAll = () => { words(); renderSip(); renderEmi(); renderRet(); renderTerm(); renderTax(); };
