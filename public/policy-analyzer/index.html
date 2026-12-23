@@ -193,9 +193,9 @@ footer p{max-width:70ch;line-height:1.8}
 
 /* form */
 .formwrap{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start}
-.formwrap .f label:not(.drop),.formwrap .lab{display:block;margin-bottom:6px;font-size:14px;font-weight:600;color:var(--ink)}
+.formwrap .f label:not(.drop,.chk),.formwrap .lab{display:block;margin-bottom:6px;font-size:14px;font-weight:600;color:var(--ink)}
 .formwrap .lab small{font-size:12.5px;font-weight:400;color:var(--ink-3)}
-.f input:not([type=file]){width:100%;height:46px;padding:0 14px;color:var(--ink);background:#fff;border:1px solid var(--field);border-radius:var(--r-xs)}
+.f input:not([type=file],[type=checkbox]){width:100%;height:46px;padding:0 14px;color:var(--ink);background:#fff;border:1px solid var(--field);border-radius:var(--r-xs)}
 .f input:focus{outline:2px solid var(--purple);outline-offset:0}
 .drop{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:84px;padding:16px;color:var(--purple-edge);background:var(--purple-tint);border:1.5px dashed var(--purple);border-radius:var(--r-sm);cursor:pointer}
 .drop input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
@@ -206,6 +206,7 @@ footer p{max-width:70ch;line-height:1.8}
 .files button{padding:0;font-weight:600;color:var(--purple-edge);background:none;border:0;cursor:pointer}
 .hp{position:absolute;left:-9999px}
 .chk{display:flex;gap:10px;font-size:13px;line-height:1.5;cursor:pointer}.chk input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--purple)}
+.drop[hidden],.files[hidden]{display:none}.formwrap .f .later{display:flex;margin:12px 0 0;font-size:14.5px;font-weight:600}
 .msg{font-size:14px;font-weight:600;color:#c4005d}.msg:empty{display:none}
 #send{width:100%}
 .what ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:16px}
@@ -261,13 +262,14 @@ footer p{max-width:70ch;line-height:1.8}
     <div class="f"><label for="phone">Mobile</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20"></div>
     <div class="f"><span class="lab">Health policy <small>PDF, up to 4 files, 15 MB in all</small></span>
       <label class="drop" id="drop"><input id="files" type="file" accept="application/pdf,.pdf" multiple aria-label="Health policy PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>Upload your policy</b></label>
-      <ul class="files" id="list"></ul></div>
+      <ul class="files" id="list"></ul>
+      <label class="chk later"><input id="later" name="later" type="checkbox" value="yes"><span>I will share my policy later</span></label></div>
     <div class="hp" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
     <label class="chk"><input name="consent" type="checkbox" value="yes" required><span>sortmoney may use my documents to review my policy. This is a paid service: the fee is emailed to me first, and nothing is charged until I agree.</span></label>
     <p class="msg" id="msg" role="alert"></p>
     <button class="btn" id="send" type="submit">Send my policy</button>
   </form>
-  <div class="card done" id="done" tabindex="-1" hidden><h2>We have your policy</h2><p>We will email you within one working day with the fee and payment details.</p><p>Your reference is <b id="ref"></b>.</p></div>
+  <div class="card done" id="done" tabindex="-1" hidden><h2 id="doneh">We have your policy</h2><p>We will email you within one working day with the fee and payment details.<span id="donelater" hidden> You can send your policy as a reply to that email.</span></p><p>Your reference is <b id="ref"></b>.</p></div>
   <aside class="card what"><h2>What you get</h2><ol>
     <li><b>A score out of 100</b><span>Your policy checked on 101 benefits.</span></li>
     <li><b>What it will not pay</b><span>Room rent limits, co-pays, waiting periods and exclusions, with the clause.</span></li>
@@ -287,6 +289,6 @@ footer p{max-width:70ch;line-height:1.8}
   </div>
   <div class="wordmark" aria-hidden="true">sort<em>money</em></div>
 </footer>
-<script defer src="/policy-analyzer/app.js?v=83825b99"></script>
+<script defer src="/policy-analyzer/app.js?v=15cb1eaa"></script>
 </body>
 </html>

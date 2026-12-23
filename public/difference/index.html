@@ -589,25 +589,17 @@ table.insp td{padding-top:6px;padding-bottom:6px}
 .areas i{width:9px;height:9px;border-radius:50%}
 .areas .on i{box-shadow:0 0 0 2px #fff}
 .areas .parts{display:contents}
-@media (min-width:760px) and (max-width:999px){
-  .areas{display:block;background:#fff;border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden}
-  .areas .all{width:100%;padding:13px 18px;font-size:15px;font-weight:700;background:var(--purple-tint);border:0;border-bottom:1px solid var(--line-2);border-radius:0;box-shadow:none}
-  .areas .all.on{background:var(--purple);box-shadow:none}
-  .areas .all:focus-visible{outline-offset:-3px}
-  .areas .parts{display:flex;flex-wrap:wrap;gap:9px;padding:14px}
+/* one box: the "All areas together" button on top, a line, then a button for each area */
+@media (min-width:760px){
+  .areas{display:block;padding:12px;background:var(--purple-tint);border:1px solid var(--purple-line);border-radius:var(--r)}
+  .areas .all{width:100%;justify-content:center;padding:12px 14px;font-size:14.5px;font-weight:700}
+  .areas .parts{display:flex;flex-wrap:wrap;gap:10px 9px;margin-top:15px;padding-top:12px;border-top:1px solid var(--purple-line)}
 }
 @media (min-width:1000px){
-  .cols{display:grid;grid-template-columns:232px minmax(0,1fr);gap:28px;align-items:start}
-  /* one box: "All areas together" is its heading, the areas sit inside it */
-  .cols .areas{position:sticky;top:calc(var(--chrome-h) + 18px);display:block;margin:0;background:#fff;border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden}
-  .cols .areas button{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;box-shadow:none}
-  .cols .areas button:focus-visible{outline-offset:-3px}
-  .cols .areas .all{padding:15px 18px;font-size:15px;font-weight:700;background:var(--purple-tint);border-bottom:1px solid var(--line-2);border-radius:0}
-  .cols .areas .parts{display:block;padding:8px}
-  .cols .areas .parts button{padding:9px 10px;border-radius:var(--r-xs)}
-  .cols .areas button:hover{color:var(--purple-edge)}
-  .cols .areas .parts button:hover{background:var(--purple-tint)}
-  .cols .areas button.on,.cols .areas .parts button.on{color:#fff;background:var(--purple)}
+  .cols{display:grid;grid-template-columns:244px minmax(0,1fr);gap:26px;align-items:start}
+  .cols .areas{position:sticky;top:calc(var(--chrome-h) + 18px);margin:0;padding-bottom:15px}
+  .cols .areas .parts{flex-direction:column;flex-wrap:nowrap}
+  .cols .areas .parts button{gap:10px;width:100%;text-align:left}
 }
 #content{font-size:15px;line-height:1.6}
 #content>*+*{margin-top:16px}

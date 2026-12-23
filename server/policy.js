@@ -29,7 +29,8 @@ export async function policyRequest(request, env) {
   if (form.get('consent') !== 'yes') return json({ ok: false, error: 'Please tick the box to agree.' }, 400);
 
   const files = form.getAll('files').filter(x => x && typeof x === 'object' && x.size);
-  if (!files.length) return json({ ok: false, error: 'Please upload your health policy as a PDF.' }, 400);
+  const later = form.get('later') === 'yes' && !files.length;   // they ticked "I will share my policy later"
+  if (!files.length && !later) return json({ ok: false, error: 'Please upload your policy, or tick that you will share it later.' }, 400);
   if (files.length > MAX_FILES) return json({ ok: false, error: `Up to ${MAX_FILES} files, please.` }, 400);
   if (files.reduce((a, x) => a + x.size, 0) > MAX_BYTES) return json({ ok: false, error: 'The files add up to more than 15 MB.' }, 413);
   const attachments = [];
@@ -43,7 +44,7 @@ export async function policyRequest(request, env) {
   if (!env.MAILER) return json({ ok: false, error: 'Uploads are not switched on yet. Please try again later.' }, 503);
   const ref = 'SM-' + new Date().toISOString().slice(2, 10).replace(/-/g, '') + '-' + crypto.randomUUID().slice(0, 4).toUpperCase();
   const res = await env.MAILER.fetch('https://mailer/send', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ref, name, email, phone, message: 'Sent from sortmoney.co/policy-analyzer', received: new Date().toISOString(), ip: request.headers.get('CF-Connecting-IP') || '', attachments }) }).catch(() => null);
-  if (!res || !res.ok) return json({ ok: false, error: 'Your policy could not be sent just now. Please try again in a few minutes.' }, 502);
+    body: JSON.stringify({ ref, name, email, phone, message: later ? 'NO POLICY ATTACHED: they ticked "I will share my policy later", so ask for it. Sent from sortmoney.co/policy-analyzer' : 'Sent from sortmoney.co/policy-analyzer', received: new Date().toISOString(), ip: request.headers.get('CF-Connecting-IP') || '', attachments }) }).catch(() => null);
+  if (!res || !res.ok) return json({ ok: false, error: `Your ${later ? 'details' : 'policy'} could not be sent just now. Please try again in a few minutes.` }, 502);
   return json({ ok: true, ref });
 }
