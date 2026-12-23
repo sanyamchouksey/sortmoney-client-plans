@@ -20,14 +20,14 @@
    raised buttons, Instrument Serif italic for the accent words and the main figure. */
 :root{
   --font:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif; --serif:'Instrument Serif',Georgia,serif;
-  --ink:#2a1e5c; --ink-2:#4b4470; --ink-3:#625b84; --muted:var(--ink-3); --cream:#fbf7ef; --mist:#f5f4fa;
+  --ink:#2a1e5c; --ink-2:#4b4470; --ink-3:#625b84; --muted:var(--ink-3); --cream:#fcfaf7; --mist:#f5f4fa;
   --line:#e6e3f0; --line-2:#cfcae2; --field:#8b84a8;
   --purple:#8629ec; --purple-hover:#7420d6; --purple-edge:#5b12b0; --purple-tint:#f3edfd; --purple-line:#d9c8fa; --purple-soft:#c9b3f7;
   --night:#260059; --night-2:#1c0045; --on-night:#d8cdf0; --on-night-2:#b7a6dc;
   --green:#00e29a; --green-ink:#00784f; --green-tint:#e8f7f0; --green-line:#9fdcc3;
   --pink:#ff2782; --amber:#ff9e1b; --amber-ink:#975400; --amber-tint:#fff4e5; --amber-line:#f7cf95; --cyan:#00b2d4;
   --r:20px; --r-sm:12px; --r-xs:8px; --r-pill:999px; --chrome-h:66px;
-  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .12 0 0 0 5 -2.6'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .12 0 0 0 5 -2.6'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:var(--chrome-h)}
@@ -54,7 +54,7 @@ svg text{font-family:var(--font)}
 .btn.on-purple:hover{background:#ffffff14;border-color:#fff}
 
 /* header and menu */
-.hdr{position:sticky;top:0;z-index:40;background:#fbf7effb;border-bottom:1px solid var(--line)}
+.hdr{position:sticky;top:0;z-index:40;background:#fcfaf7fb;border-bottom:1px solid var(--line)}
 .hdr-in{height:var(--chrome-h);display:flex;align-items:center;justify-content:space-between;gap:20px}
 .logo{display:inline-flex;flex-shrink:0}
 .nav{display:flex;align-items:center;gap:2px}
@@ -219,14 +219,12 @@ footer p{max-width:70ch;line-height:1.8}
     <a class="logo" href="/" aria-label="sortmoney home"><svg viewBox="0 0 218 46" width="142" height="30" aria-hidden="true"><g class="pebbles" transform="translate(2,4) scale(0.46)"><path fill="#8629ec" d="M2 69.89C2 69.41 2.22 68.97 2.64 68.49C5.38 66.47 10.34 64.52 17.23 62.76C25.63 61.18 37.93 59.5 54 58.19C70.07 58.64 82.37 60.37 90.77 62.43C97.66 64.84 102.62 67.49 105.36 70.16C106 70.79 106 72.47 105.36 73.14C102.62 74.51 96.07 75.87 84.56 76.92C72.65 77.32 59.46 77.46 45.87 77.44C30.39 77.12 17.23 76.03 7.67 74.03C3.06 71.89 2 70.38 2 69.89Z"></path><path fill="#ff2782" d="M13.6 52.72C13.6 51.6 15.61 49.2 21.43 45.75C30.5 42.79 41.93 40.71 54.6 40.13C67.27 41.22 78.7 43.14 87.77 45.41C93.59 47.98 95.6 49.8 95.6 50.67C95.6 51.54 93.59 53.2 87.77 55.28C78.7 56.43 67.27 56.18 54.6 56.07C41.93 56.7 30.5 57 21.43 56.2C15.61 54.67 13.6 53.38 13.6 52.72Z"></path><path fill="#00b2d4" d="M24.09 34.33C24.09 33.23 26.69 31.31 33.02 28.76C40.74 27.1 49.81 26.28 54.59 26.2C64.01 26.66 72.51 27.92 79.26 30.13C83.59 33.08 85.09 35.17 85.09 36.16C85.09 36.91 83.59 37.71 79.26 38.87C72.51 39.16 64.01 38.58 54.59 38.02C45.16 38.16 36.66 38.51 29.91 37.87C25.58 36.31 24.09 34.99 24.09 34.33Z"></path><path fill="#ff9e1b" d="M31.97 22.18C31.97 20.89 34.42 18.1 41.25 14.59C47.52 12.98 52.11 12.38 54.47 12.31C61.42 13.08 67.7 14.74 72.67 16.67C75.87 18.68 76.97 20 76.97 20.61C76.97 21.38 75.87 22.27 72.67 23.67C67.7 24.29 61.42 24.22 54.47 24.09C47.52 24.24 41.25 24.51 36.27 24.34C33.07 23.38 31.97 22.48 31.97 22.18Z"></path><path fill="#00e29a" d="M39.66 8.3C39.66 7.58 41.29 5.92 45.84 3.5C50.02 2.36 53.08 2.01 54.66 2C59.29 2.54 63.47 3.62 66.79 5.22C68.92 7.24 69.66 8.6 69.66 9.2C69.66 9.67 68.92 10.08 66.79 10.87C63.47 10.95 59.29 10.52 54.66 10.21C50.02 10.37 45.84 10.63 42.52 10.35C40.39 9.38 39.66 8.55 39.66 8.3Z"></path></g><g font-size="24" font-weight="700" letter-spacing="-0.6"><text x="58" y="31"><tspan fill="#2a1e5c">sort</tspan><tspan fill="#8629ec">money</tspan></text></g></svg></a>
     <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button>
     <nav class="nav" id="mainnav">
-      <!-- Same links as the menu in home/index.html and difference/src/index.html -->
-      <div class="dd"><button class="ddbtn" type="button" aria-expanded="false">Check your money</button><div class="ddpanel">
-        <p class="ddhead">Check what you have</p>
-        <a href="https://risk.sortmoney.co" target="_blank" rel="noopener">Risk profile</a>
-        <a href="https://funds.sortmoney.co" target="_blank" rel="noopener">Fund scorecard</a>
-        <a href="https://funds.sortmoney.co" target="_blank" rel="noopener">Portfolio overlap</a>
+      <!-- Repeated in calculators/index.html and difference/src/index.html (which also feeds insurance/) -->
+      <div class="dd"><button class="ddbtn" type="button" aria-expanded="false">Rankings</button><div class="ddpanel">
+        <a href="/rankings/health/">Health insurer ranking</a>
+        <a href="/rankings/term/">Term insurer ranking</a>
       </div></div>
-      <a class="btn sm" href="https://health.sortmoney.co" target="_blank" rel="noopener">Health insurance policy analyzer</a>
+      <a class="btn sm" href="/policy-analyzer/">Health insurance policy analyzer</a>
     </nav>
   </div>
 </header>
@@ -380,14 +378,14 @@ footer p{max-width:70ch;line-height:1.8}
   <section class="early-band"><svg class="wave" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 12C90 4 170 3 270 8S430 18 540 14 690 2 800 5s170 14 260 11 100-9 140-8V24H0Z"></path><path class="wave-dots" d="M0 18C90 10 170 9 270 14S430 24 540 20 690 8 800 11s170 14 260 11 100-9 140-8"></path></svg>
     <div class="wrap early-in">
       <div><h2>Numbers are the <span class="accent">easy part.</span></h2><p>A plan that joins your SIPs, loans, tax and cover is where the difference is.</p></div>
-      <div class="early-links"><a class="btn white" href="/#next">Join the waitlist</a><a class="btn on-purple" href="https://difference.sortmoney.co" target="_blank" rel="noopener">See your difference</a></div>
+      <div class="early-links"><a class="btn white" href="/#next">Join the waitlist</a><a class="btn on-purple" href="/difference/">See your difference</a></div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <div class="links"><a href="https://difference.sortmoney.co" target="_blank" rel="noopener">The difference we make</a><a href="https://risk.sortmoney.co" target="_blank" rel="noopener">Risk profile</a><a href="https://funds.sortmoney.co" target="_blank" rel="noopener">Fund scorecard</a><a href="/">Home</a></div>
+    <div class="links"><a href="/difference/">The difference we make</a><a href="https://risk.sortmoney.co" target="_blank" rel="noopener">Risk profile</a><a href="https://funds.sortmoney.co" target="_blank" rel="noopener">Fund scorecard</a><a href="/">Home</a></div>
     <p>sortmoney offers financial education and self-guided tools. We are not registered with SEBI as an investment adviser and do not provide personalised investment advice. Calculator results are estimates based on the figures and assumptions you enter.</p>
   </div>
   <div class="wordmark" aria-hidden="true">sort<em>money</em></div>

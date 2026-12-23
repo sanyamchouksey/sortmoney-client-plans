@@ -9,3 +9,8 @@ compatibility_date = "2026-11-01"
 binding = "PLANS"
 database_name = "sortmoney-client-plans"
 database_id = "f34ac827-3d05-4a0b-92e1-286e1b4d955b"
+
+# /policy-request hands uploaded policies to the mail Worker (source: mailer/ in the sortmoney-health repo).
+[[services]]
+binding = "MAILER"
+service = "sortmoney-health-mailer"

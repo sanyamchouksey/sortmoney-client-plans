@@ -6,6 +6,8 @@
      GET  /sample1, /sample2, /sample3 → review versions of the home page (noindex)
      GET  /calculators/  → the free calculators (source SortMomey/calculators, published by its publish.sh)
      GET  /difference/   → how much more the same money could become (source SortMomey/difference, node build.mjs)
+     GET  /rankings/health/, /rankings/term/, /policy-analyzer/ → insurer rankings and the policy upload form (source SortMomey/insurance)
+     POST /policy-request ← that form (server/policy.js)
      POST /early-list    ← { email, phone, mind } from the "Join the early list" form → D1 table early_list
      POST /home-event    ← an event name (text) → D1 table home_events, one counter per name per day.
                            No cookies, no IP addresses, nothing personal.
@@ -15,6 +17,8 @@
    Read the list in the Cloudflare dashboard (D1 → sortmoney-client-plans → Console):
      SELECT * FROM early_list ORDER BY created_at DESC;
      SELECT * FROM home_events ORDER BY day DESC, name; */
+
+import { policyRequest } from './policy.js';
 
 const EVENTS = new Set(['why_10000_open', 'scooter_open', 'mind_q_1', 'mind_q_2', 'mind_q_3', 'see_numbers_click', 'early_list_submit', 'how_it_works_open']);
 const MINDS = new Set(['', 'Spending and saving each month', 'Paying less in charges', 'Insurance and family protection', 'Loans', 'Tax', 'Investing for a goal', 'Something else',
@@ -36,6 +40,7 @@ export function isHome(path) {
   return path === '/' || path === '/early-list' || path === '/home-event' || /^\/home\/[\w.-]+$/.test(path) || path === '/home/'
     || path === '/calculators' || path === '/calculators/' || /^\/calculators\/[\w.-]+$/.test(path)
     || path === '/difference' || path === '/difference/' || /^\/difference\/[\w.-]+$/.test(path)
+    || /^\/rankings(\/((health|term)(\/([\w.-]+)?)?)?)?$/.test(path) || /^\/policy-analyzer(\/([\w.-]+)?)?$/.test(path) || path === '/policy-request'
     || /^\/sample[123]\/?$/.test(path);
 }
 
@@ -64,6 +69,10 @@ export async function home(request, env, next) {
   if (path.startsWith('/calculators/')) return next();   // public: SIP, EMI, retirement and income tax calculators
   if (path === '/difference') return Response.redirect(new URL('/difference/', url), 301);
   if (path.startsWith('/difference/')) return next();   // public: the difference page
+  if (path === '/rankings' || path === '/rankings/') return Response.redirect(new URL('/rankings/health/', url), 302);
+  if (/^\/(rankings\/(health|term)|policy-analyzer)$/.test(path)) return Response.redirect(new URL(path + '/', url), 301);
+  if (path.startsWith('/rankings/') || path.startsWith('/policy-analyzer/')) return next();   // public: insurer rankings, policy upload form
+  if (path === '/policy-request') return policyRequest(request, env);
 
   if (request.method !== 'POST') return new Response('Not allowed', { status: 405 });
   if (request.headers.get('Origin') && request.headers.get('Origin') !== url.origin) return json({ error: 'Not allowed.' }, 403);
