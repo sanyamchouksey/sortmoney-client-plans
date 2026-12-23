@@ -580,7 +580,7 @@ table.insp td{padding-top:6px;padding-bottom:6px}
 .assumed b{margin-right:4px;font-weight:600;color:#fff}
 .assumed span{padding:6px 12px;color:#fff;background:#ffffff1a;border:1px solid #ffffff3d;border-radius:var(--r-pill)}
 
-/* page and the row of areas */
+/* page, and the areas: a left column on wide screens, a row above the page on smaller ones */
 .page{position:relative;z-index:1;padding:24px 0 88px;background:var(--cream) var(--grain)}
 .areas{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:22px}
 .areas button{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;font-size:13.5px;font-weight:600;line-height:1.4;white-space:nowrap;color:var(--ink);background:#fff;border:1px solid var(--line-2);border-radius:var(--r-sm);box-shadow:0 3px 0 var(--line-2);cursor:pointer}
@@ -588,7 +588,11 @@ table.insp td{padding-top:6px;padding-bottom:6px}
 .areas button.on{color:#fff;background:var(--purple);border-color:var(--purple-edge);box-shadow:0 3px 0 var(--purple-edge)}
 .areas i{width:9px;height:9px;border-radius:50%}
 .areas .on i{box-shadow:0 0 0 2px #fff}
-.areas .all::before{content:'';width:7px;height:7px;border-left:2px solid var(--purple);border-bottom:2px solid var(--purple);transform:rotate(45deg)}
+@media (min-width:1000px){
+  .cols{display:grid;grid-template-columns:224px minmax(0,1fr);gap:28px;align-items:start}
+  .cols .areas{position:sticky;top:calc(var(--chrome-h) + 18px);flex-direction:column;flex-wrap:nowrap;margin:0}
+  .cols .areas button{gap:10px;width:100%;padding:11px 14px;text-align:left}
+}
 #content{font-size:15px;line-height:1.6}
 #content>*+*{margin-top:16px}
 #content h2,#content h3{font-family:var(--font);letter-spacing:-.015em}
@@ -609,7 +613,7 @@ table.insp td{padding-top:6px;padding-bottom:6px}
 /* what applies to you: one height, one line each */
 .pick{padding:18px 22px 20px}
 .pick h2{font-size:18px}
-.picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}
+.picks{display:grid;grid-template-columns:repeat(4,auto);gap:9px;margin-top:12px}
 .picks button{display:flex;align-items:center;gap:9px;min-width:0;height:36px;padding:0 12px;font-size:13.5px;line-height:1;white-space:nowrap;color:var(--ink);background:#fff;border:1px solid var(--line-2);border-radius:var(--r-xs);cursor:pointer}
 .picks button b{font-weight:600;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
 .picks button i{flex:0 0 18px;height:18px;display:grid;place-items:center;border:1.5px solid var(--field);border-radius:5px}
@@ -618,6 +622,8 @@ table.insp td{padding-top:6px;padding-bottom:6px}
 .picks .on i{background:var(--purple);border-color:var(--purple)}
 .picks .on i::after{content:'';width:5px;height:9px;margin-top:-2px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .picks button:not(.on){color:var(--ink-3)}
+
+@media (min-width:760px) and (max-width:1140px){.picks{grid-template-columns:repeat(3,auto)}}
 
 /* the difference */
 .res-t{font-size:19px;font-weight:600}
@@ -749,8 +755,8 @@ table.insp td{padding-top:6px;padding-bottom:6px}
     </div>
   </section>
   <section class="page"><svg class="wave" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 12C90 4 170 3 270 8S430 18 540 14 690 2 800 5s170 14 260 11 100-9 140-8V24H0Z"></path><path class="wave-dots" d="M0 18C90 10 170 9 270 14S430 24 540 20 690 8 800 11s170 14 260 11 100-9 140-8"></path></svg>
-    <div class="wrap">
-      <nav class="areas" id="areas" aria-label="Areas" hidden></nav>
+    <div class="wrap cols">
+      <nav class="areas" id="areas" aria-label="Areas"></nav>
       <div id="content"><noscript>This page needs JavaScript to work out the figures.</noscript></div>
     </div>
   </section>
@@ -764,6 +770,6 @@ table.insp td{padding-top:6px;padding-bottom:6px}
   </div>
   <div class="wordmark" aria-hidden="true">sort<em>money</em></div>
 </footer>
-<script type="module" src="/difference/app.js?v=5113527c"></script>
+<script type="module" src="/difference/app.js?v=43eff049"></script>
 </body>
 </html>
