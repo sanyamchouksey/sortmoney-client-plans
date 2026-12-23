@@ -323,7 +323,7 @@ footer p{max-width:70ch;line-height:1.8}
 .foldbody.grid2,.foldbody .grid2{grid-template-columns:1fr 1fr}
 .foldbody>*,.sub-card>*{min-width:0}
 .sub-card{display:grid;gap:12px;align-content:start;min-width:0}
-#content .group{margin-top:34px;scroll-margin-top:80px}
+#content .inner{gap:10px}#content .inner .fold{margin:0}
 .sc .flag{border-radius:var(--r-xs);color:var(--ink-2)}
 .sc .foldbody{padding:18px}
 .sc .foldbody .explain{margin:0}
@@ -337,9 +337,9 @@ footer p{max-width:70ch;line-height:1.8}
 
 /* form */
 .formwrap{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start}
-.formwrap .f label:not(.drop),.formwrap .lab{display:block;margin-bottom:6px;font-size:14px;font-weight:600;color:var(--ink)}
+.formwrap .f label:not(.drop,.chk),.formwrap .lab{display:block;margin-bottom:6px;font-size:14px;font-weight:600;color:var(--ink)}
 .formwrap .lab small{font-size:12.5px;font-weight:400;color:var(--ink-3)}
-.f input:not([type=file]){width:100%;height:46px;padding:0 14px;color:var(--ink);background:#fff;border:1px solid var(--field);border-radius:var(--r-xs)}
+.f input:not([type=file],[type=checkbox]){width:100%;height:46px;padding:0 14px;color:var(--ink);background:#fff;border:1px solid var(--field);border-radius:var(--r-xs)}
 .f input:focus{outline:2px solid var(--purple);outline-offset:0}
 .drop{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:84px;padding:16px;color:var(--purple-edge);background:var(--purple-tint);border:1.5px dashed var(--purple);border-radius:var(--r-sm);cursor:pointer}
 .drop input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
@@ -350,6 +350,7 @@ footer p{max-width:70ch;line-height:1.8}
 .files button{padding:0;font-weight:600;color:var(--purple-edge);background:none;border:0;cursor:pointer}
 .hp{position:absolute;left:-9999px}
 .chk{display:flex;gap:10px;font-size:13px;line-height:1.5;cursor:pointer}.chk input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--purple)}
+.drop[hidden],.files[hidden]{display:none}.formwrap .f .later{display:flex;margin:12px 0 0;font-size:14.5px;font-weight:600}
 .msg{font-size:14px;font-weight:600;color:#c4005d}.msg:empty{display:none}
 #send{width:100%}
 .what ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:16px}
@@ -412,25 +413,21 @@ footer p{max-width:70ch;line-height:1.8}
   <p class="note">Claims are individual death claims on all life policies; IRDAI does not publish term-only claims. Insurers that fail a rule are shown in grey, with the reason.</p>
   <div class="actions"><button class="btn light sm" type="button" id="csvRank">Download ranking (CSV)</button><button class="btn light sm" type="button" id="csvRaw">Download yearly data (CSV)</button></div>
 </section>
-<details class="fold" id="flags"><summary>Which insurers need a closer look?</summary><div class="foldbody grid2">
-  <div class="sub-card"><h3>Red flags <small>failed a rule, weakest first</small></h3><div class="flags" id="redList"></div></div>
-  <div class="sub-card"><h3>Caution and avoid <small>passed the rules, highest first</small></h3><div class="flags" id="cautList"></div></div>
-</div></details>
-<details class="fold"><summary>How the 25 insurers split, and who leads each measure</summary><div class="foldbody"><div class="tiles" id="tiles"></div><div class="best" id="best"></div><p class="note" id="basis"></p></div></details>
-<details class="fold"><summary>What the data says</summary><div class="foldbody"><dl class="find" id="findings"></dl></div></details>
 <details class="fold" id="insurer"><summary>One insurer, year by year</summary><div class="foldbody"><div class="dd-head"><select id="insSel" aria-label="Choose an insurer"></select><div id="ddBadge"></div></div><div id="ddBody" class="annual"></div></div></details>
 <details class="fold" id="weights"><summary>Set your own weights and rules</summary><div class="foldbody"><div class="grid2">
   <div class="sub-card"><h3>Score weights</h3><div id="weightRows"></div></div>
   <div class="sub-card"><h3>Red-flag rules <small>failing one removes the insurer</small></h3><div class="scroll"><table class="mini" id="flagTable"></table></div><h3>Result rules</h3><div class="scroll"><table class="mini" id="verdictTable"></table></div></div></div>
   <div class="sub-card"><h3>Scoring ranges <small>0 at the worst end, 1 at the best end</small></h3><div class="scroll"><table class="mini" id="rangeTable"></table></div></div>
 </div></details>
-<h2 class="group" id="sources">How the numbers are made</h2>
+<details class="fold"><summary>How the 25 insurers split, and who leads each measure</summary><div class="foldbody"><div class="tiles" id="tiles"></div><div class="best" id="best"></div><p class="note" id="basis"></p></div></details>
+<details class="fold" id="sources"><summary>How the numbers are made</summary><div class="foldbody inner">
 <details class="fold"><summary>How each measure is worked out</summary><div class="foldbody dbody" id="howPanel"></div></details>
 <details class="fold"><summary>Sources</summary><div class="foldbody dbody" id="srcPanel"></div></details>
 <details class="fold"><summary>All insurers, year by year</summary><div class="foldbody dbody"><div class="seg" id="rawSeg"></div><div class="tbl"><table id="rawTable"></table></div><p class="note" id="rawNote"></p></div></details>
 <details class="fold"><summary>Industry figures</summary><div class="foldbody dbody" id="indPanel"></div></details>
 <details class="fold"><summary>What is not included</summary><div class="foldbody dbody" id="cavPanel"></div></details>
 <details class="fold"><summary>Checks on the figures</summary><div class="foldbody dbody" id="checkPanel"></div></details>
+</div></details>
 <section class="card cta"><div><h2>How much term cover do you need?</h2><p>Work out the cover for your family from your income, loans and savings.</p></div><a class="btn" href="/calculators/#term">Term insurance calculator</a></section>
 </div>
     </div>
@@ -445,6 +442,6 @@ footer p{max-width:70ch;line-height:1.8}
   </div>
   <div class="wordmark" aria-hidden="true">sort<em>money</em></div>
 </footer>
-<script defer src="/rankings/term/app.js?v=1098f7f5"></script>
+<script defer src="/rankings/term/app.js?v=5f39e0ca"></script>
 </body>
 </html>

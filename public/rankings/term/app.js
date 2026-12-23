@@ -100,7 +100,7 @@ function flagText(f){
 let R;
 function render(){
   R = compute();
-  renderPresetBar(); renderTop(); renderRank(); renderLists(); renderFindings(); renderDeep();
+  renderPresetBar(); renderTop(); renderRank(); renderDeep();
 }
 function currentPreset(){
   const w={}; state.METRICS.forEach(m=>w[m.key]=+m.w);
@@ -179,30 +179,6 @@ function renderRank(){
     renderRank();
   }));
 }
-function weakest(r){
-  return r.contrib.filter(c=>c.s!=null && +c.m.w>0).sort((a,b)=>a.s-b.s).slice(0,2).map(c=>`${c.m.label.toLowerCase()} ${fmt(r.ins[c.m.key],c.m.fmt)}`).join(', ');
-}
-function renderLists(){
-  $('#redList').innerHTML = R.red.slice().sort((a,b)=>a.score-b.score).map(r=>`<div class="flag bad"><b>${esc(r.ins.name)}</b><span class="why">${r.flags.map(f=>esc(flagText(f))+' ('+fmt(metricValue(r.ins,f.id), f.unit==='pct'?'pct2':f.unit==='x'?'x':f.unit==='n'?'n1':'int')+')').join(', ')}</span><span class="num">${(r.score*100).toFixed(0)}%</span></div>`).join('') || '<p class="note">No insurer fails a filter with these settings.</p>';
-  const ca = R.ranked.filter(r=>r.verdict!=='SHORTLIST');
-  $('#cautList').innerHTML = ca.map(r=>`<div class="flag ${r.verdict==='AVOID'?'avoid':'warn'}"><b>${esc(r.ins.name)}</b><span class="why">${r.verdict==='AVOID'?'Avoid. ':''}Weakest: ${esc(weakest(r))}</span><span class="num">${(r.score*100).toFixed(0)}%</span></div>`).join('') || '<p class="note">Every insurer that passes the filters is on the shortlist.</p>';
-}
-function renderFindings(){
-  const sl = R.ranked.filter(r=>r.verdict==='SHORTLIST');
-  const g = id => DATA.insurers.find(i=>i.id===id);
-  const ind = DATA.industry.Industry.FY25;
-  const items = [
-    ['Shortlist', sl.length? `${sl.length} insurers clear every test with your settings: ${sl.map(r=>`${r.ins.name} (${(r.score*100).toFixed(0)}%)`).join(', ')}.` : 'No insurer reaches the shortlist bar with your settings.'],
-    ['Count vs amount', `Claim settlement ratios are close together (most insurers pay 98–99.7% of the claims they decide), but the share of <i>money</i> paid varies far more. Shriram Life paid ${fmt(g('Shriram Life').csr,'pct2')} of decided claims by count over three years but only ${fmt(g('Shriram Life').asr,'pct2')} by amount, so the claims it rejects are the big ones. Bajaj Life shows the same pattern in milder form (${fmt(g('Bajaj Allianz Life').csr,'pct2')} vs ${fmt(g('Bajaj Allianz Life').asr,'pct2')}). For a large term cover, amount settlement matters more than the headline CSR.`],
-    ['Weakest claims record', `Generali Central Life (formerly Future Generali) has the lowest claim settlement in the group (${fmt(g('Future Generali Life').csr,'pct2')} by count, ${fmt(g('Future Generali Life').asr,'pct2')} by amount over three years). Its FY25 figures improved (${fmt(g('Future Generali Life').years.FY25.csr,'pct2')} / ${fmt(g('Future Generali Life').years.FY25.asr,'pct2')}); one good year is not yet a record.`],
-    ['Complaints', `Bharti AXA Life logged ${fmt(g('Bharti AXA Life').cpt,'n1')} grievances per 10,000 policies in force, the most of any insurer and about ${Math.round(g('Bharti AXA Life').cpt/g('HDFC Life').cpt)}× HDFC Life's ${fmt(g('HDFC Life').cpt,'n1')}. It also has the thinnest capital among established insurers (solvency ${fmt(g('Bharti AXA Life').solv,'x')} against the 1.5x minimum).`],
-    ['LIC', `LIC handled ${inr(g('LIC').years.FY25.claims)} individual death claims in FY25, about ${Math.round(g('LIC').years.FY25.claims/ind.claims*100)}% of the industry. Its claim settlement (${fmt(g('LIC').csr,'pct2')}) trails the best private insurers, but its amount settlement (${fmt(g('LIC').asr,'pct2')}) and grievance rate (${fmt(g('LIC').cpt,'n1')} per 10k policies) are among the best. Its 13th-month persistency of ${fmt(g('LIC').p13,'p0')} is the lowest of the large insurers.`],
-    ['Speed', `HDFC Life paid ${fmt(g('HDFC Life').d30,'pct1')} of claims within 30 days over three years; IndiaFirst Life (${fmt(g('IndiaFirst Life').d30,'pct1')}) and Reliance Nippon Life (${fmt(g('Reliance Nippon Life').d30,'pct1')}) were the slowest.`],
-    ['Industry FY25', `Life insurers received ${inr(ind.claims)} individual death claims, paid ${inr(ind.paid)} (${fmt(ind.irdai,'pct2')} of all claims, ${fmt(ind.csr,'pct2')} of decided claims), repudiated ${inr(ind.rep)} and rejected ${inr(ind.rej)}. By amount, ₹${inr(ind.paidAmt)} Cr of ₹${inr(ind.amt)} Cr claimed was paid.`]
-  ];
-  $('#findings').innerHTML = items.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('');
-}
-
 /* ---------- editor ---------- */
 function renderEditor(){
   $('#weightRows').innerHTML = state.METRICS.map((m,i)=>`

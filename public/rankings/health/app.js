@@ -197,8 +197,6 @@ function renderSummary(){
   const limits=["70 points or more","50 to under 70","Under 50 points","Failed a screen","Outside ranking"];
   $("counts").innerHTML=verdicts.map((v,i)=>`<div class="tile t-${classes[i]}"><div class="l">${v}</div><div class="v num">${rows.filter(r=>r.verdict===v).length}</div><div class="s">${limits[i]}</div></div>`).join("");
   renderMetricLeaders(ranked);
-  renderFlags("redList",rows.filter(r=>r.verdict==="Red flag").reverse(),true);
-  renderFlags("cautionList",ranked.filter(r=>["Caution","Avoid"].includes(r.verdict)),false);
   const period=`${state.period}-year averages, Settlement and complaints ${fy(2027-state.period)} to ${fy(2026)}, ICR (${basisName(state.icrBasis)}) ${fy(2026-state.period)} to ${fy(2025)}.`;
   $("periodLabel").textContent=period;
   $("icrHead").textContent=icrLabel(state.icrBasis);
@@ -402,7 +400,7 @@ $("empty").addEventListener("click",e=>{
   if(e.target.id==="clearFilter")clearTableFilters();
 });
 
-  for(const id of ["picks","redList","cautionList"]){
+  for(const id of ["picks"]){
     $(id).addEventListener("click",event=>{
       const b=event.target.closest("[data-insurer]");
       if(b)showProfile(+b.dataset.insurer,"score",b);
@@ -434,7 +432,7 @@ $("profile").addEventListener("click",e=>{
 $("profileBody").addEventListener("click",e=>{
   if(e.target.id!=="jumpSegment")return;
   $("segName").value=DATA.insurers[selectedIndex].name;$("segType").value="Individual";renderSector();
-  $("segName").closest("details").open=true;opener=$("segName");$("profile").close();$("segName").scrollIntoView({block:"center"});
+  $("sources").open=$("segName").closest("details").open=true;opener=$("segName");$("profile").close();$("segName").scrollIntoView({block:"center"});
 });
 $("segName").addEventListener("change",renderSector);$("segType").addEventListener("change",renderSector);
 $("industryYear").addEventListener("change",renderIndustry);
