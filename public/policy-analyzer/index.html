@@ -142,7 +142,7 @@ footer p{max-width:70ch;line-height:1.8}
 .picks{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .sc .pick{padding:24px 26px;background:#fff;border:1px solid var(--purple-line);border-radius:var(--r);box-shadow:0 18px 44px #2a1e5c12}
 .sc .pick.p2{background:#fff}
-.sc .pick::before{height:4px}
+.sc .pick::before{display:none}
 .sc .pick .rk,.sc .pick.p2 .rk{display:flex;align-items:center;gap:9px;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink-3)}
 .sc .pick .nm{font-size:22px;color:var(--ink)}
 .sc .pick .big{font:400 56px/1 var(--serif);letter-spacing:0;color:var(--ink)}
@@ -151,7 +151,7 @@ footer p{max-width:70ch;line-height:1.8}
 .sc .kv4 .l,.sc .tile .l,.sc .best .l{font-size:12px;font-weight:500;line-height:1.35;letter-spacing:0;text-transform:none;color:var(--ink-3)}
 .sc .kv4>div{display:flex;flex-direction:column;justify-content:space-between;gap:4px}
 .sc .kv4 .v{color:var(--ink)}
-.sc .best>div{border-top-width:3px;background:#fff}.sc .best .n,.sc .tile .v{color:var(--ink)}
+#content.sc .best>div{border-top:1px solid var(--line);background:#fff}.sc .best .n,.sc .tile .v{color:var(--ink)}
 .sc .chip{font-size:11.5px;letter-spacing:0;text-transform:capitalize}
 .sc .chip:not([style]){text-transform:lowercase}.sc .chip:not([style])::first-letter{text-transform:uppercase}
 .sc .tbl,.sc .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-sm)}
