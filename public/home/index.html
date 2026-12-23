@@ -47,6 +47,7 @@ svg text{font-family:var(--font)}
 .hdr-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:66px}
 .logo{display:inline-flex;align-items:center;text-decoration:none;flex-shrink:0}
 .nav{display:flex;align-items:center;gap:6px}
+.nav>.btn{white-space:nowrap}
 .nav>a:not(.btn),.ddbtn{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;font-size:13.5px;font-weight:600;color:var(--ink);background:none;border:0;text-decoration:none;cursor:pointer;border-bottom:2px solid transparent}
 .nav>a:not(.btn):hover,.ddbtn:hover,.dd.open .ddbtn{border-bottom-color:var(--purple);color:var(--purple)}
 .dd{position:relative}
@@ -325,17 +326,6 @@ footer a:hover{color:var(--green)}
     <nav class="nav" id="mainnav">
       <!-- MENU: add or change links here. An item with class="soon" and no href shows "Coming soon". -->
       <div class="dd">
-        <button class="ddbtn" type="button">Calculators ▾</button>
-        <div class="ddpanel">
-          <p class="ddhead">Work out the numbers</p>
-          <a href="/calculators/#sip">SIP calculator <em>Free</em></a>
-          <a href="/calculators/#emi">EMI calculator <em>Free</em></a>
-          <a href="/calculators/#retirement">Retirement calculator <em>Free</em></a>
-          <a href="/calculators/#term">Term insurance calculator <em>Free</em></a>
-          <a href="/calculators/#tax">Income tax: old or new regime <em>Free</em></a>
-        </div>
-      </div>
-      <div class="dd">
         <button class="ddbtn" type="button">Check your money ▾</button>
         <div class="ddpanel">
           <p class="ddhead">Check what you have</p>
@@ -344,28 +334,7 @@ footer a:hover{color:var(--green)}
           <a href="https://funds.sortmoney.co" target="_blank" rel="noopener">Portfolio overlap <em>Free</em></a>
         </div>
       </div>
-      <div class="dd">
-        <button class="ddbtn" type="button">Your difference ▾</button>
-        <div class="ddpanel wide">
-          <p class="ddhead">The difference we make, all together</p>
-          <a href="https://difference.sortmoney.co" target="_blank" rel="noopener">See your difference <em>Free</em></a>
-          <p class="ddhead">Or one area at a time</p>
-          <a href="https://difference.sortmoney.co/#funds" target="_blank" rel="noopener">Better investments <em>Free</em></a>
-          <a href="https://difference.sortmoney.co/#taxes" target="_blank" rel="noopener">Smarter taxes <em>Free</em></a>
-          <a href="https://difference.sortmoney.co/#harvest" target="_blank" rel="noopener">Booking gains on time <em>Free</em></a>
-          <a href="https://difference.sortmoney.co/#cash" target="_blank" rel="noopener">Idle cash <em>Free</em></a>
-          <a href="https://difference.sortmoney.co/#loans" target="_blank" rel="noopener">Costly loans <em>Free</em></a>
-          <a href="https://difference.sortmoney.co/#insurance" target="_blank" rel="noopener">Insurance policies <em>Free</em></a>
-          <a href="https://difference.sortmoney.co/#small" target="_blank" rel="noopener">Small savings <em>Free</em></a>
-        </div>
-      </div>
-      <div class="dd">
-        <button class="ddbtn" type="button">Insurance analysis ▾</button>
-        <div class="ddpanel">
-          <a class="soon" aria-disabled="true">Health insurance policy review <em class="paid">Coming soon</em></a>
-        </div>
-      </div>
-      <a class="btn sm" href="#next">Join the waitlist</a>
+      <a class="btn sm" href="https://health.sortmoney.co" target="_blank" rel="noopener">Health insurance policy analyzer</a>
     </nav>
   </div>
 </header>
